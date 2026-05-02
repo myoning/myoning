@@ -1,0 +1,64 @@
+defmodule MyoningApiWeb.OwnerStoreController do
+  @moduledoc """
+  POST /api/owner/stores         — create your first/next store.
+  GET  /api/owner/stores         — list mine.
+  POST /api/owner/stores/:id/products — add a product to your store.
+
+  Auth: Bearer JWT (MyoningApiWeb.Plugs.Authenticate).
+  Used by: Flutter onboarding (`AuthenticatedRepository.createStore`).
+  Contract: API_CONTRACTS.md#post-owner-stores
+  """
+  use MyoningApiWeb, :controller
+
+  alias MyoningApi.Owner
+
+  def index(conn, _params) do
+    stores = Owner.list_stores(conn.assigns.current_owner)
+    json(conn, %{data: Enum.map(stores, &MyoningApiWeb.StoreJSON.show(%{store: &1}).data)})
+  end
+
+  def create(conn, params) do
+    case Owner.create_store(conn.assigns.current_owner, params) do
+      {:ok, store} ->
+        conn
+        |> put_status(:created)
+        |> json(%{data: MyoningApiWeb.StoreJSON.show(%{store: store}).data})
+
+      {:error, %Ecto.Changeset{} = changeset} ->
+        conn
+        |> put_status(:unprocessable_entity)
+        |> json(%{error: "invalid", details: changeset_errors(changeset)})
+    end
+  end
+
+  def create_product(conn, %{"store_id" => store_id} = params) do
+    owner = conn.assigns.current_owner
+    body = Map.drop(params, ["store_id"])
+
+    with {:ok, store} <- Owner.get_owned_store(owner, store_id),
+         {:ok, product} <- Owner.create_product(store, body) do
+      conn
+      |> put_status(:created)
+      |> json(%{data: %{id: product.id, name: product.name, price: product.price}})
+    else
+      {:error, :not_found} ->
+        conn |> put_status(:not_found) |> json(%{error: "not_found"})
+
+      {:error, :forbidden} ->
+        conn |> put_status(:forbidden) |> json(%{error: "forbidden"})
+
+      {:error, %Ecto.Changeset{} = changeset} ->
+        conn
+        |> put_status(:unprocessable_entity)
+        |> json(%{error: "invalid", details: changeset_errors(changeset)})
+    end
+  end
+
+  defp changeset_errors(changeset) do
+    Ecto.Changeset.traverse_errors(changeset, fn {msg, opts} ->
+      Enum.reduce(opts, msg, fn {key, value}, acc ->
+        String.replace(acc, "%{#{key}}", to_string(value))
+      end)
+    end)
+  end
+end

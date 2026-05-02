@@ -16,6 +16,6 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: MyoningApp()));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.text('myoning'), findsOneWidget);
-    expect(find.text('Crear mi tienda'), findsOneWidget);
+    expect(find.text('Entrar / crear mi tienda'), findsOneWidget);
   });
 }

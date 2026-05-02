@@ -26,6 +26,8 @@ defmodule MyoningApi.Storefront.Store do
     field :policy, :string
     field :bio, :string
 
+    belongs_to :owner, MyoningApi.Auth.Owner
+
     has_many :products, MyoningApi.Storefront.Product
     has_many :reviews, MyoningApi.Storefront.Review
 
@@ -35,7 +37,7 @@ defmodule MyoningApi.Storefront.Store do
   @required ~w(slug name)a
   @optional ~w(emoji description city building whatsapp_phone rating review_count
                sales_count years_active bg_color is_paused leads_used leads_cap
-               opening_days pickup_hours policy bio)a
+               opening_days pickup_hours policy bio owner_id)a
 
   def changeset(store, attrs) do
     store

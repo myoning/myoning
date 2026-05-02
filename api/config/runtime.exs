@@ -23,6 +23,15 @@ end
 config :myoning_api, MyoningApiWeb.Endpoint,
   http: [port: String.to_integer(System.get_env("PORT", "4000"))]
 
+config :myoning_api,
+  jwt_secret:
+    System.get_env("JWT_SECRET") ||
+      "dev-only-jwt-secret-rotate-in-prod-via-env-var-please"
+
+config :myoning_api, :whatsapp,
+  access_token: System.get_env("WHATSAPP_ACCESS_TOKEN"),
+  phone_number_id: System.get_env("WHATSAPP_PHONE_NUMBER_ID")
+
 if config_env() == :prod do
   database_url =
     System.get_env("DATABASE_URL") ||

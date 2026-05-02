@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../services/owner_api.dart';
 import '../../theme/colors.dart';
 import '../../theme/spacing.dart';
 import '../../theme/typography.dart';
@@ -33,6 +34,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   late final TextEditingController slugCtl;
   late final TextEditingController productNameCtl;
   late final TextEditingController productPriceCtl;
+  bool _publishing = false;
+  String? _publishError;
 
   @override
   void initState() {
@@ -267,6 +270,59 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     );
   }
 
+  String _humanError(Object? e) {
+    switch (e) {
+      case 'invalid':
+        return 'Faltan datos o el slug ya está en uso. Intenta con otro link.';
+      case 'unauthorized':
+        return 'Tu sesión expiró. Vuelve a entrar.';
+      default:
+        return 'No pudimos publicar la tienda. Inténtalo de nuevo.';
+    }
+  }
+
+  Future<void> _publish(OnboardingDraft draft) async {
+    setState(() {
+      _publishing = true;
+      _publishError = null;
+    });
+    final api = ref.read(ownerApiProvider);
+    final result = await api.createStore(CreateStorePayload(
+      slug: draft.slug,
+      name: draft.storeName,
+      emoji: draft.emoji,
+      bgColor: '#${draft.bgColor.toARGB32().toRadixString(16).substring(2).toUpperCase()}',
+    ));
+    if (!mounted) return;
+
+    if (result.error != null) {
+      setState(() {
+        _publishing = false;
+        _publishError = _humanError(result.error);
+      });
+      return;
+    }
+
+    final storeId = result.store?['id'] as String?;
+    final productName = productNameCtl.text.trim();
+    final priceStr = productPriceCtl.text.trim().replaceAll(RegExp(r'[^0-9]'), '');
+    if (storeId != null && productName.isNotEmpty && priceStr.isNotEmpty) {
+      await api.createProduct(
+        storeId,
+        CreateProductPayload(
+          name: productName,
+          price: int.parse(priceStr),
+        ),
+      );
+    }
+    draft.firstProductName = productName;
+    draft.firstProductPrice = priceStr;
+
+    if (!mounted) return;
+    setState(() => _publishing = false);
+    context.go('/onboarding/4');
+  }
+
   Widget _step3(OnboardingDraft draft) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -296,13 +352,26 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ),
           onChanged: (v) => draft.firstProductPrice = v,
         ),
+        if (_publishError != null) ...[
+          const SizedBox(height: MoSp.x3),
+          Container(
+            padding: const EdgeInsets.all(MoSp.x3),
+            decoration: BoxDecoration(
+              color: MoColors.dangerBg,
+              borderRadius: BorderRadius.circular(MoR.md),
+            ),
+            child: Text(_publishError!,
+                style: MoType.ui(12)
+                    .copyWith(color: MoColors.dangerInk)),
+          ),
+        ],
         const Spacer(),
         MoButton(
-          label: 'Publicar tienda',
+          label: _publishing ? 'Publicando…' : 'Publicar tienda',
           expand: true,
-          onPressed: productNameCtl.text.trim().isEmpty
+          onPressed: _publishing || productNameCtl.text.trim().isEmpty
               ? null
-              : () => context.go('/onboarding/4'),
+              : () => _publish(draft),
         ),
       ],
     );

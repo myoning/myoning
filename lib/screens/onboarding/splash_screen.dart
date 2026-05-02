@@ -50,18 +50,8 @@ class SplashScreen extends StatelessWidget {
                       .copyWith(color: MoColors.inkSoft)),
               const Spacer(),
               ElevatedButton(
-                onPressed: () => context.go('/onboarding/1'),
-                child: const Text('Crear mi tienda'),
-              ),
-              const SizedBox(height: MoSp.x2),
-              OutlinedButton(
-                onPressed: () => context.go('/admin'),
-                child: const Text('Ya tengo una tienda · entrar'),
-              ),
-              const SizedBox(height: MoSp.x4),
-              TextButton(
-                onPressed: () => context.go('/vero'),
-                child: const Text('Ver tienda demo'),
+                onPressed: () => context.go('/login'),
+                child: const Text('Entrar / crear mi tienda'),
               ),
             ],
           ),

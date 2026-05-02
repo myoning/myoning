@@ -6,6 +6,10 @@ defmodule MyoningApiWeb.Router do
     plug MyoningApiWeb.Plugs.Cors
   end
 
+  pipeline :authenticated do
+    plug MyoningApiWeb.Plugs.Authenticate
+  end
+
   scope "/", MyoningApiWeb do
     pipe_through :api
 
@@ -16,9 +20,24 @@ defmodule MyoningApiWeb.Router do
   scope "/api", MyoningApiWeb do
     pipe_through :api
 
+    # Public buyer-side reads
     get "/stores/:slug", StoreController, :show
     get "/stores/:slug/products", StoreController, :products
     get "/stores/:slug/reviews", StoreController, :reviews
+
+    # Auth (public — these mint the JWT)
+    post "/auth/request-otp", AuthController, :request_otp
+    post "/auth/verify-otp", AuthController, :verify_otp
+  end
+
+  scope "/api", MyoningApiWeb do
+    pipe_through [:api, :authenticated]
+
+    # Owner-only
+    get "/auth/me", AuthController, :me
+    get "/owner/stores", OwnerStoreController, :index
+    post "/owner/stores", OwnerStoreController, :create
+    post "/owner/stores/:store_id/products", OwnerStoreController, :create_product
   end
 
   if Application.compile_env(:myoning_api, :dev_routes) do

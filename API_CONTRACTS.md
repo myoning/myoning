@@ -155,11 +155,96 @@ Open, no auth, returns service liveness JSON. Used by ops only.
 - 404 means the resource doesn't exist for that public path. Errors use
   `{"error": "..."}` shape; validation errors add `{"details": {...}}`.
 
+## post-auth-request-otp
+
+```
+POST /api/auth/request-otp
+```
+
+- **Auth**: none.
+- **Body**: `{"phone": "+56..."}` (E.164).
+- **Response 200**: `{"status": "sent"}`. Code is delivered as a
+  WhatsApp text by Meta Cloud API. 5-minute expiry, max 5 attempts,
+  rate-limited to one request per phone per 30 seconds.
+- **Response 422**: `{"error": "invalid_phone"}`.
+- **Response 429**: `{"error": "rate_limited"}`.
+- **Response 502**: `{"error": "whatsapp_failed", "details": "..."}`.
+- **Server**: [`AuthController.request_otp/2`](api/lib/myoning_api_web/controllers/auth_controller.ex)
+- **Client**: [`AuthService.requestOtp`](lib/services/auth_service.dart)
+
+## post-auth-verify-otp
+
+```
+POST /api/auth/verify-otp
+```
+
+- **Auth**: none.
+- **Body**: `{"phone": "+56...", "code": "123456"}`.
+- **Response 200**:
+  ```json
+  {
+    "token": "eyJhbGciOi...",
+    "owner": { "id": "uuid", "phone_e164": "+56...", "display_name": null }
+  }
+  ```
+  Token is HS256, signed with `JWT_SECRET`, 90-day expiry. Client
+  stores it in `shared_preferences` under `auth_token`.
+- **Response 401**: `{"error": "invalid_code" | "no_active_code"}`.
+- **Response 429**: `{"error": "too_many_attempts"}`.
+- **Server**: [`AuthController.verify_otp/2`](api/lib/myoning_api_web/controllers/auth_controller.ex)
+- **Client**: [`AuthService.verifyOtp`](lib/services/auth_service.dart)
+
+## get-auth-me
+
+```
+GET /api/auth/me
+```
+
+- **Auth**: Bearer JWT.
+- **Response 200**: `{"owner": { ... }}`. Used to validate a stored
+  token at app start.
+- **Response 401**: `{"error": "unauthorized"}`.
+- **Server**: [`AuthController.me/2`](api/lib/myoning_api_web/controllers/auth_controller.ex)
+- **Client**: [`AuthService.build`](lib/services/auth_service.dart)
+
+## post-owner-stores
+
+```
+POST /api/owner/stores
+```
+
+- **Auth**: Bearer JWT.
+- **Body**: subset of Store fields. Required: `slug`, `name`. Optional:
+  `emoji`, `description`, `city`, `building`, `bg_color`, etc. If
+  `whatsapp_phone` is omitted, the server uses the authenticated owner's
+  phone — the whole point of phone auth.
+- **Response 201**: `{"data": { ... store ... }}`.
+- **Response 422**: `{"error": "invalid", "details": { ... }}` (slug
+  collision, format violation, etc).
+- **Server**: [`OwnerStoreController.create/2`](api/lib/myoning_api_web/controllers/owner_store_controller.ex)
+- **Client**: [`OwnerApi.createStore`](lib/services/owner_api.dart)
+
+## post-owner-stores-products
+
+```
+POST /api/owner/stores/:store_id/products
+```
+
+- **Auth**: Bearer JWT, owner must own the store.
+- **Body**: `{"name": "...", "price": 18000, "description": "...",
+  "gradient": ["#...", "#..."]}`.
+- **Response 201**: `{"data": {"id": "uuid", "name": "...", "price": 18000}}`.
+- **Response 403**: `{"error": "forbidden"}` if the store belongs to
+  someone else.
+- **Server**: [`OwnerStoreController.create_product/2`](api/lib/myoning_api_web/controllers/owner_store_controller.ex)
+- **Client**: [`OwnerApi.createProduct`](lib/services/owner_api.dart)
+
 ## Pending (no contract yet)
 
 - Owner-side reads (orders, customers, open carts, metrics).
-- Owner write endpoints (CRUD on stores/products/variants).
-- Owner auth (magic link or other).
+- Update / delete endpoints for stores and products.
 - Real-time order notifications to Vero.
+- Production WhatsApp number (replaces the Meta test number) +
+  AUTHENTICATION-category template instead of free-form text for OTPs.
 
 These will be added in subsequent sprints with the same three-places rule.

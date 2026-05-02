@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../screens/admin/admin_shell.dart';
+import '../screens/auth/otp_verify_screen.dart';
+import '../screens/auth/phone_login_screen.dart';
 import '../screens/buyer/empty_store.dart';
 import '../screens/buyer/storefront_screen.dart';
 import '../screens/onboarding/onboarding_screen.dart';
@@ -16,6 +18,16 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/',
       builder: (_, _) => const SplashScreen(),
+    ),
+    GoRoute(
+      path: '/login',
+      builder: (_, _) => const PhoneLoginScreen(),
+    ),
+    GoRoute(
+      path: '/login/verify',
+      builder: (_, state) => OtpVerifyScreen(
+        phone: state.uri.queryParameters['phone'] ?? '',
+      ),
     ),
     GoRoute(
       path: '/onboarding/:step',
