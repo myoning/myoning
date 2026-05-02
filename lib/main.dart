@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
 
 import 'router/app_router.dart';
 import 'theme/colors.dart';
@@ -8,6 +9,9 @@ import 'theme/mo_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  // Drop the leading `#/` from web URLs so myoning.com/vero stays
+  // myoning.com/vero instead of myoning.com/vero#/vero.
+  usePathUrlStrategy();
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
