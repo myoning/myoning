@@ -6,10 +6,11 @@ import 'models/product.dart';
 import 'models/review.dart';
 import 'models/store.dart';
 import 'repositories/cache_policy.dart';
+import 'repositories/http_store_repository.dart';
 import 'repositories/store_repository.dart';
 
 final storeRepositoryProvider = Provider<StoreRepository>((ref) {
-  return MockStoreRepository();
+  return HttpStoreRepository();
 });
 
 final storeProvider =
