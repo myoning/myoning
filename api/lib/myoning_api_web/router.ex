@@ -3,7 +3,6 @@ defmodule MyoningApiWeb.Router do
 
   pipeline :api do
     plug :accepts, ["json"]
-    plug MyoningApiWeb.Plugs.Cors
   end
 
   pipeline :authenticated do

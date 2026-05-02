@@ -40,8 +40,11 @@ defmodule MyoningApiWeb.Plugs.Cors do
     conn
     |> put_resp_header("access-control-allow-origin", origin)
     |> put_resp_header("vary", "origin")
-    |> put_resp_header("access-control-allow-methods", "GET, OPTIONS")
-    |> put_resp_header("access-control-allow-headers", "content-type, accept")
+    |> put_resp_header("access-control-allow-methods", "GET, POST, OPTIONS")
+    |> put_resp_header(
+      "access-control-allow-headers",
+      "content-type, accept, authorization"
+    )
     |> put_resp_header("access-control-max-age", "600")
   end
 end

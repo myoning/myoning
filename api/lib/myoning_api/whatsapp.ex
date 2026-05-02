@@ -2,18 +2,23 @@ defmodule MyoningApi.Whatsapp do
   @behaviour MyoningApi.WhatsappBehaviour
 
   @moduledoc """
-  Minimal WhatsApp Cloud API client. Sends OTP codes during the
-  test-number phase using a free-form text message inside the 24h
-  customer-service window.
+  WhatsApp Cloud API client for OTP delivery.
 
-  Limitations of the test-number setup (documented for the migration to
-  a production number):
-    - Recipients must be in the allow-list configured in Meta dashboard.
-    - Free-form text only works inside the 24h window opened by a
-      template message. The first time we ever message a recipient, we
-      send `hello_world` to open that window, then the OTP body.
-    - On production, replace the free-form text with an approved
-      AUTHENTICATION template (e.g., `myoning_otp` with one variable).
+  Single delivery path: send a Meta-approved AUTHENTICATION template
+  whose name is configured via `WHATSAPP_OTP_TEMPLATE`. Templates work
+  cold (no 24h customer-service window required), which is the only
+  way to reliably reach a user who hasn't messaged us first.
+
+  We do NOT fall back to free-form text. Earlier code did, on the
+  premise that sending a template would re-open the 24h window — that
+  premise is wrong (only inbound user messages open the window). The
+  fallback was a parche that masked deliverability failures.
+
+  Required Meta dashboard work, once per WABA:
+    - Create AUTHENTICATION template `myoning_otp` (or whatever name
+      you set in `WHATSAPP_OTP_TEMPLATE`) with a single body variable
+      for the code, and a Copy Code button. AUTH templates auto-approve
+      in minutes for verified WABAs. See `docs/whatsapp_otp_template.md`.
   """
 
   require Logger
@@ -21,19 +26,11 @@ defmodule MyoningApi.Whatsapp do
   @endpoint "https://graph.facebook.com/v22.0"
 
   @doc """
-  Send a one-time code to the given E.164 phone via WhatsApp.
-
-  Delivery strategy, in order:
-
-    1. If `WHATSAPP_OTP_TEMPLATE` env var is set, send that approved
-       AUTHENTICATION template with `code` as the body parameter.
-       Works even cold (no 24h customer-service window required) and
-       is the production-grade path.
-    2. Otherwise, send free-form text. Works inside an active 24h
-       window; outside it, opens the window with `hello_world` and
-       retries. Test-number fallback only.
-
-  Returns `:ok` if Meta accepted, `{:error, reason}` otherwise.
+  Send a one-time code to the given E.164 phone via the configured
+  AUTHENTICATION template. Returns `:ok` if Meta accepted, or a
+  structured error otherwise. `:no_template` means the env var isn't
+  set — the caller should treat that as a configuration error, not a
+  transient failure.
   """
   @impl true
   def send_otp(phone_e164, code) when is_binary(phone_e164) and is_binary(code) do
@@ -42,26 +39,12 @@ defmodule MyoningApi.Whatsapp do
         post_otp_template(phone_e164, code, name)
 
       _ ->
-        post_otp_text(phone_e164, code)
-    end
-  end
+        Logger.error(
+          "WHATSAPP_OTP_TEMPLATE is not set. Approve a Meta AUTHENTICATION " <>
+            "template and configure the env var before requesting OTPs."
+        )
 
-  defp post_otp_text(phone, code) do
-    body =
-      "Tu código myoning es: *#{code}*\n\nVence en 5 minutos. No lo compartas con nadie."
-
-    case post_text(phone, body) do
-      :ok ->
-        :ok
-
-      {:error, :outside_window} ->
-        with :ok <- post_template(phone, "hello_world", "en_US"),
-             :ok <- post_text(phone, body) do
-          :ok
-        end
-
-      {:error, _} = err ->
-        err
+        {:error, :no_template}
     end
   end
 
@@ -96,28 +79,6 @@ defmodule MyoningApi.Whatsapp do
 
   defp otp_template_language,
     do: Application.get_env(:myoning_api, :whatsapp)[:otp_template_language] || "es"
-
-  defp post_text(phone, text) do
-    payload = %{
-      "messaging_product" => "whatsapp",
-      "to" => phone,
-      "type" => "text",
-      "text" => %{"body" => text}
-    }
-
-    request(payload)
-  end
-
-  defp post_template(phone, name, lang) do
-    payload = %{
-      "messaging_product" => "whatsapp",
-      "to" => phone,
-      "type" => "template",
-      "template" => %{"name" => name, "language" => %{"code" => lang}}
-    }
-
-    request(payload)
-  end
 
   defp request(payload) do
     cfg = config()

@@ -49,5 +49,11 @@ defmodule MyoningApiWeb.Endpoint do
   plug Plug.MethodOverride
   plug Plug.Head
   plug Plug.Session, @session_options
+
+  # CORS lives at the endpoint level so OPTIONS preflight requests get
+  # answered even on URLs that have no matching route. Inside the
+  # router pipeline a 404 would short-circuit before our plug ran.
+  plug MyoningApiWeb.Plugs.Cors
+
   plug MyoningApiWeb.Router
 end
