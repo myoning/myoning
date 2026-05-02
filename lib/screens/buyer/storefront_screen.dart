@@ -402,15 +402,16 @@ class _ProductCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: MoType.ui(13, weight: FontWeight.w600)),
                   const SizedBox(height: 4),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(clp(product.price),
-                          style:
-                              MoType.display(15, weight: FontWeight.w700)),
-                      MoStatusBadge(status: product.status),
-                    ],
-                  ),
+                  // Badge above the price avoids the cramped row on
+                  // narrow cards. Default `available` doesn't get a badge —
+                  // the absence is the signal.
+                  if (product.status != MoStatus.available) ...[
+                    MoStatusBadge(status: product.status),
+                    const SizedBox(height: 4),
+                  ],
+                  Text(clp(product.price),
+                      style:
+                          MoType.display(15, weight: FontWeight.w700)),
                 ],
               ),
             ),
