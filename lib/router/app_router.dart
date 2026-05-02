@@ -1,0 +1,36 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../screens/admin/admin_shell.dart';
+import '../screens/buyer/empty_store.dart';
+import '../screens/buyer/storefront_screen.dart';
+import '../screens/onboarding/onboarding_screen.dart';
+import '../screens/onboarding/splash_screen.dart';
+
+final appRouter = GoRouter(
+  initialLocation: '/',
+  errorBuilder: (ctx, state) => Scaffold(
+    body: EmptyStore.notFound(slug: state.uri.toString()),
+  ),
+  routes: [
+    GoRoute(
+      path: '/',
+      builder: (_, _) => const SplashScreen(),
+    ),
+    GoRoute(
+      path: '/onboarding/:step',
+      builder: (_, state) => OnboardingScreen(
+        step: int.tryParse(state.pathParameters['step'] ?? '1') ?? 1,
+      ),
+    ),
+    GoRoute(
+      path: '/admin',
+      builder: (_, _) => const AdminShell(),
+    ),
+    GoRoute(
+      path: '/:slug',
+      builder: (_, state) =>
+          StorefrontScreen(slug: state.pathParameters['slug']!),
+    ),
+  ],
+);

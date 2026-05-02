@@ -1,0 +1,48 @@
+name: myoning
+description: "myoning · plataforma de catálogos digitales (no marketplace)"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Routing — deep links: myoning.com/<slug>
+  go_router: ^14.6.1
+
+  # State management
+  flutter_riverpod: ^2.6.1
+
+  # Typography (Fraunces + Inter + JetBrains Mono)
+  google_fonts: ^6.2.1
+
+  # Local cache (repository pattern persistence)
+  shared_preferences: ^2.3.3
+
+  # External link launching (WhatsApp wa.me)
+  url_launcher: ^6.3.1
+
+  # QR generation (owner share/print screen)
+  qr_flutter: ^4.1.0
+
+  # Cached network images (lazy load + shimmer-friendly)
+  cached_network_image: ^3.4.1
+
+  # Shimmer placeholder (Always fresh, never blank)
+  shimmer: ^3.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/

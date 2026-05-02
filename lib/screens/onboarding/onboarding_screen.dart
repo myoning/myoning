@@ -1,0 +1,367 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../theme/colors.dart';
+import '../../theme/spacing.dart';
+import '../../theme/typography.dart';
+import '../../widgets/mo_button.dart';
+
+/// Stub onboarding for the beta — collects local-only state.
+/// Real auth + backend persistence comes later.
+class OnboardingDraft {
+  String storeName = '';
+  String slug = '';
+  String emoji = '🍰';
+  Color bgColor = MoColors.caramelSoft;
+  String firstProductName = '';
+  String firstProductPrice = '';
+}
+
+final onboardingDraftProvider = Provider<OnboardingDraft>((_) => OnboardingDraft());
+
+class OnboardingScreen extends ConsumerStatefulWidget {
+  final int step;
+  const OnboardingScreen({super.key, required this.step});
+
+  @override
+  ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
+  late final TextEditingController nameCtl;
+  late final TextEditingController slugCtl;
+  late final TextEditingController productNameCtl;
+  late final TextEditingController productPriceCtl;
+
+  @override
+  void initState() {
+    super.initState();
+    final d = ref.read(onboardingDraftProvider);
+    nameCtl = TextEditingController(text: d.storeName);
+    slugCtl = TextEditingController(text: d.slug);
+    productNameCtl = TextEditingController(text: d.firstProductName);
+    productPriceCtl = TextEditingController(text: d.firstProductPrice);
+  }
+
+  @override
+  void dispose() {
+    nameCtl.dispose();
+    slugCtl.dispose();
+    productNameCtl.dispose();
+    productPriceCtl.dispose();
+    super.dispose();
+  }
+
+  String _slugify(String name) {
+    return name
+        .toLowerCase()
+        .replaceAll(RegExp(r'[áàä]'), 'a')
+        .replaceAll(RegExp(r'[éèë]'), 'e')
+        .replaceAll(RegExp(r'[íìï]'), 'i')
+        .replaceAll(RegExp(r'[óòö]'), 'o')
+        .replaceAll(RegExp(r'[úùü]'), 'u')
+        .replaceAll(RegExp(r'ñ'), 'n')
+        .replaceAll(RegExp(r'[^a-z0-9]+'), '-')
+        .replaceAll(RegExp(r'^-+|-+$'), '');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final draft = ref.read(onboardingDraftProvider);
+    return Scaffold(
+      appBar: AppBar(
+        leading: widget.step > 1
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () => context.go('/onboarding/${widget.step - 1}'),
+              )
+            : IconButton(
+                icon: const Icon(Icons.close),
+                onPressed: () => context.go('/'),
+              ),
+        title: Text('Paso ${widget.step} de 4'),
+        actions: [
+          TextButton(
+            onPressed: () => context.go('/admin'),
+            child: const Text('Saltar'),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(MoSp.x4),
+          child: switch (widget.step) {
+            1 => _step1(draft),
+            2 => _step2(draft),
+            3 => _step3(draft),
+            4 => _step4(draft),
+            _ => _step1(draft),
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _step1(OnboardingDraft draft) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('Empezamos!\n¿Cómo se llama tu tienda?',
+            style: MoType.display(22, weight: FontWeight.w600)),
+        const SizedBox(height: MoSp.x5),
+        TextField(
+          controller: nameCtl,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: const InputDecoration(
+            hintText: 'Las tortas de Vero',
+          ),
+          onChanged: (v) {
+            draft.storeName = v;
+            slugCtl.text = _slugify(v);
+            draft.slug = slugCtl.text;
+            setState(() {});
+          },
+        ),
+        const SizedBox(height: MoSp.x3),
+        Text('Tu link público',
+            style: MoType.ui(11, weight: FontWeight.w600)
+                .copyWith(color: MoColors.inkSoft)),
+        const SizedBox(height: 4),
+        Container(
+          padding: const EdgeInsets.symmetric(
+              horizontal: MoSp.x3, vertical: MoSp.x3),
+          decoration: BoxDecoration(
+            color: MoColors.creamSoft,
+            borderRadius: BorderRadius.circular(MoR.md),
+          ),
+          child: Row(children: [
+            Text('myoning.com/',
+                style: MoType.mono(13)
+                    .copyWith(color: MoColors.inkMuted)),
+            Expanded(
+              child: TextField(
+                controller: slugCtl,
+                style: MoType.mono(13, weight: FontWeight.w700),
+                decoration: const InputDecoration(
+                  isDense: true,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  filled: false,
+                ),
+                onChanged: (v) => draft.slug = v,
+              ),
+            ),
+          ]),
+        ),
+        const Spacer(),
+        MoButton(
+          label: 'Siguiente',
+          expand: true,
+          onPressed: nameCtl.text.trim().isEmpty
+              ? null
+              : () => context.go('/onboarding/2'),
+        ),
+      ],
+    );
+  }
+
+  Widget _step2(OnboardingDraft draft) {
+    final emojis = ['🧁', '🍰', '🥖', '🌮', '💇', '🪡', '🎨', '☕', '🍕', '🍫'];
+    final colors = [
+      MoColors.caramelSoft,
+      const Color(0xFFE8C547),
+      const Color(0xFFE8B4D2),
+      const Color(0xFFA9CDB1),
+      const Color(0xFFB6C8E0),
+      const Color(0xFFEAD9C9),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('Elige una emoji y un color',
+            style: MoType.display(22, weight: FontWeight.w600)),
+        const SizedBox(height: MoSp.x4),
+        Container(
+          padding: const EdgeInsets.all(MoSp.x4),
+          decoration: BoxDecoration(
+            color: draft.bgColor,
+            borderRadius: BorderRadius.circular(MoR.md),
+          ),
+          child: Row(children: [
+            Text(draft.emoji, style: const TextStyle(fontSize: 36)),
+            const SizedBox(width: MoSp.x3),
+            Expanded(
+              child: Text(
+                draft.storeName.isEmpty ? 'Mi tienda' : draft.storeName,
+                style: MoType.display(19, weight: FontWeight.w600),
+              ),
+            ),
+          ]),
+        ),
+        const SizedBox(height: MoSp.x4),
+        Text('EMOJI',
+            style: MoType.ui(9, weight: FontWeight.w700)
+                .copyWith(color: MoColors.inkMuted, letterSpacing: 1.2)),
+        const SizedBox(height: MoSp.x2),
+        Wrap(
+          spacing: MoSp.x2,
+          runSpacing: MoSp.x2,
+          children: emojis.map((e) {
+            final selected = e == draft.emoji;
+            return GestureDetector(
+              onTap: () => setState(() => draft.emoji = e),
+              child: Container(
+                width: 48,
+                height: 48,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: MoColors.white,
+                  border: Border.all(
+                    color:
+                        selected ? MoColors.caramelDark : MoColors.border,
+                    width: selected ? 1.5 : 1,
+                  ),
+                  borderRadius: BorderRadius.circular(MoR.md),
+                ),
+                child: Text(e, style: const TextStyle(fontSize: 24)),
+              ),
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: MoSp.x4),
+        Text('COLOR',
+            style: MoType.ui(9, weight: FontWeight.w700)
+                .copyWith(color: MoColors.inkMuted, letterSpacing: 1.2)),
+        const SizedBox(height: MoSp.x2),
+        Wrap(
+          spacing: MoSp.x2,
+          runSpacing: MoSp.x2,
+          children: colors.map((c) {
+            final selected = c.toARGB32() == draft.bgColor.toARGB32();
+            return GestureDetector(
+              onTap: () => setState(() => draft.bgColor = c),
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: c,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: selected ? MoColors.ink : MoColors.border,
+                    width: selected ? 2 : 1,
+                  ),
+                ),
+              ),
+            );
+          }).toList(),
+        ),
+        const Spacer(),
+        MoButton(
+          label: 'Siguiente',
+          expand: true,
+          onPressed: () => context.go('/onboarding/3'),
+        ),
+      ],
+    );
+  }
+
+  Widget _step3(OnboardingDraft draft) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('Tu primer producto',
+            style: MoType.display(22, weight: FontWeight.w600)),
+        const SizedBox(height: MoSp.x2),
+        Text('Puedes agregar más después.',
+            style: MoType.ui(13).copyWith(color: MoColors.inkSoft)),
+        const SizedBox(height: MoSp.x5),
+        TextField(
+          controller: productNameCtl,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: const InputDecoration(
+            labelText: 'Nombre del producto',
+            hintText: 'Tres leches de chocolate',
+          ),
+          onChanged: (v) => draft.firstProductName = v,
+        ),
+        const SizedBox(height: MoSp.x3),
+        TextField(
+          controller: productPriceCtl,
+          keyboardType: TextInputType.number,
+          decoration: const InputDecoration(
+            labelText: 'Precio (CLP)',
+            hintText: '18000',
+          ),
+          onChanged: (v) => draft.firstProductPrice = v,
+        ),
+        const Spacer(),
+        MoButton(
+          label: 'Publicar tienda',
+          expand: true,
+          onPressed: productNameCtl.text.trim().isEmpty
+              ? null
+              : () => context.go('/onboarding/4'),
+        ),
+      ],
+    );
+  }
+
+  Widget _step4(OnboardingDraft draft) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Spacer(),
+        Center(
+          child: Container(
+            width: 80,
+            height: 80,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: MoColors.successBg,
+            ),
+            child: const Icon(Icons.check, size: 40, color: MoColors.successInk),
+          ),
+        ),
+        const SizedBox(height: MoSp.x4),
+        Text('Tu tienda está lista',
+            textAlign: TextAlign.center,
+            style: MoType.display(26, weight: FontWeight.w700)),
+        const SizedBox(height: MoSp.x4),
+        Container(
+          padding: const EdgeInsets.all(MoSp.x4),
+          decoration: BoxDecoration(
+            color: MoColors.creamSoft,
+            borderRadius: BorderRadius.circular(MoR.md),
+          ),
+          child: Center(
+            child: Text(
+              'myoning.com/${draft.slug.isEmpty ? "tu-tienda" : draft.slug}',
+              style: MoType.mono(14, weight: FontWeight.w700),
+            ),
+          ),
+        ),
+        const Spacer(),
+        MoButtonWA(
+          label: 'Compartir por WhatsApp',
+          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Aquí abriríamos WhatsApp con tu link.')),
+          ),
+        ),
+        const SizedBox(height: MoSp.x2),
+        OutlinedButton(
+          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Generador de QR llega en la próxima entrega.')),
+          ),
+          child: const Text('Generar QR para imprimir'),
+        ),
+        const SizedBox(height: MoSp.x2),
+        TextButton(
+          onPressed: () => context.go('/admin'),
+          child: const Text('Ir al panel'),
+        ),
+      ],
+    );
+  }
+}
