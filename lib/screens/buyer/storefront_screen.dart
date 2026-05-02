@@ -94,7 +94,7 @@ class _StorefrontScreenState extends ConsumerState<StorefrontScreen> {
                               crossAxisCount: 2,
                               crossAxisSpacing: MoSp.x3,
                               mainAxisSpacing: MoSp.x3,
-                              childAspectRatio: 0.74,
+                              childAspectRatio: 0.66,
                             ),
                             delegate: SliverChildBuilderDelegate(
                               (ctx, i) {
@@ -388,14 +388,29 @@ class _ProductCard extends StatelessWidget {
         padding: EdgeInsets.zero,
         onTap: notAvailable ? null : onTap,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            MoProductImageGrid(
-                url: product.imageUrl, gradient: product.gradient),
+            // Image takes whatever vertical space is left after the
+            // text block claims its natural height. The text block
+            // always fits — image just becomes shorter on narrow viewports.
+            Expanded(
+              child: ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(MoR.md),
+                ),
+                child: MoProductImage(
+                  url: product.imageUrl,
+                  gradient: product.gradient,
+                  size: double.infinity,
+                  borderRadius: BorderRadius.zero,
+                ),
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.all(MoSp.x3),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(product.name,
                       maxLines: 2,
