@@ -17,7 +17,9 @@ defmodule MyoningApi.Auth do
   import Ecto.Query, warn: false
   alias MyoningApi.Repo
   alias MyoningApi.Auth.{Otp, Owner, Token}
-  alias MyoningApi.Whatsapp
+
+  defp whatsapp_impl,
+    do: Application.get_env(:myoning_api, :whatsapp_impl, MyoningApi.Whatsapp)
 
   @code_lifetime_minutes 5
   @max_attempts 5
@@ -55,7 +57,7 @@ defmodule MyoningApi.Auth do
           })
           |> Repo.insert()
 
-        case Whatsapp.send_otp(phone, code) do
+        case whatsapp_impl().send_otp(phone, code) do
           :ok -> {:ok, :sent}
           {:error, reason} -> {:error, {:whatsapp, reason}}
         end

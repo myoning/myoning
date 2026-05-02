@@ -31,6 +31,24 @@ defmodule MyoningApiWeb.OwnerStoreController do
     end
   end
 
+  @doc """
+  GET /api/owner/stores/:store_id/products — products for a store
+  the owner controls. 403 if the store belongs to someone else.
+  """
+  def products(conn, %{"store_id" => store_id}) do
+    case MyoningApi.Owner.get_owned_store(conn.assigns.current_owner, store_id) do
+      {:ok, store} ->
+        products = MyoningApi.Owner.list_products(store)
+        json(conn, MyoningApiWeb.StoreJSON.products(%{products: products}))
+
+      {:error, :not_found} ->
+        conn |> put_status(:not_found) |> json(%{error: "not_found"})
+
+      {:error, :forbidden} ->
+        conn |> put_status(:forbidden) |> json(%{error: "forbidden"})
+    end
+  end
+
   def create_product(conn, %{"store_id" => store_id} = params) do
     owner = conn.assigns.current_owner
     body = Map.drop(params, ["store_id"])

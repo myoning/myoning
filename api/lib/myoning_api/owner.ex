@@ -50,4 +50,35 @@ defmodule MyoningApi.Owner do
     |> Product.changeset(attrs)
     |> Repo.insert()
   end
+
+  @doc "Visible products for the owner's store."
+  def list_products(%Store{} = store) do
+    Product
+    |> where(store_id: ^store.id)
+    |> order_by(asc: :position, asc: :inserted_at)
+    |> preload([:variants, :pickup_slots])
+    |> Repo.all()
+  end
+
+  @doc """
+  Aggregate the owner's home view in one go: owner identity + their
+  stores with simple counts. Drives the admin dashboard so the client
+  doesn't fan out to multiple endpoints on first load.
+  """
+  def me_dashboard(%Owner{} = owner) do
+    stores = list_stores(owner)
+
+    enriched =
+      Enum.map(stores, fn store ->
+        product_count =
+          Repo.aggregate(
+            from(p in Product, where: p.store_id == ^store.id and p.visible == true),
+            :count
+          )
+
+        Map.put(store, :product_count, product_count)
+      end)
+
+    %{owner: owner, stores: enriched}
+  end
 end

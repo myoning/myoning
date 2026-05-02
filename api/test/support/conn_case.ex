@@ -35,4 +35,18 @@ defmodule MyoningApiWeb.ConnCase do
     MyoningApi.DataCase.setup_sandbox(tags)
     {:ok, conn: Phoenix.ConnTest.build_conn()}
   end
+
+  @doc "Insert an owner and return a {conn, owner} authenticated with a JWT."
+  def login_owner(conn, attrs \\ %{}) do
+    phone = Map.get(attrs, :phone_e164, "+56999990000")
+
+    {:ok, owner} =
+      %MyoningApi.Auth.Owner{}
+      |> MyoningApi.Auth.Owner.changeset(Map.merge(%{phone_e164: phone}, attrs))
+      |> MyoningApi.Repo.insert()
+
+    jwt = MyoningApi.Auth.Token.sign(owner.id)
+    conn = Plug.Conn.put_req_header(conn, "authorization", "Bearer #{jwt}")
+    {conn, owner}
+  end
 end

@@ -38,6 +38,19 @@ defmodule MyoningApi.Storefront do
   end
 
   @doc """
+  Public availability check for an owner picking a slug. Returns true
+  when the slug is well-formed and not already taken.
+  """
+  def slug_available?(slug) when is_binary(slug) do
+    if String.length(slug) in 2..64 and
+         Regex.match?(~r/^[a-z0-9][a-z0-9-]*[a-z0-9]$/, slug) do
+      not Repo.exists?(from s in Store, where: s.slug == ^slug)
+    else
+      false
+    end
+  end
+
+  @doc """
   GET /api/stores/:slug/reviews — most recent first.
   """
   def list_reviews_for_slug(slug) when is_binary(slug) do

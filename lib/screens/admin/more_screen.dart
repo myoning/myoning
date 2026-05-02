@@ -2,12 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../data/mock/mock_data.dart';
+import '../../data/models/owned_store.dart';
+import '../../services/auth_service.dart';
+import '../../services/owner_api.dart';
 import '../../theme/colors.dart';
 import '../../theme/spacing.dart';
 import '../../theme/typography.dart';
+import '../../util/initials.dart';
 import '../../widgets/mo_avatar.dart';
 import '../../widgets/mo_card.dart';
+import '../../widgets/mo_shimmer.dart';
 import 'qr_screen.dart';
 
 class MoreScreen extends ConsumerWidget {
@@ -15,105 +19,145 @@ class MoreScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final dashboardAsync = ref.watch(ownerDashboardProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('Más')),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(MoSp.x4),
-          children: [
-            MoCard(
+        child: dashboardAsync.when(
+          loading: () => ListView(
+            padding: const EdgeInsets.all(MoSp.x4),
+            children: [
+              MoShimmer.orderCard(),
+              const SizedBox(height: MoSp.x3),
+              MoShimmer.orderCard(),
+            ],
+          ),
+          error: (e, _) => _err(),
+          data: (dashboard) {
+            return ListView(
               padding: const EdgeInsets.all(MoSp.x4),
-              child: Row(children: [
-                MoAvatar(initials: 'VG', size: MoAvatarSize.large),
-                const SizedBox(width: MoSp.x3),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(MockData.vero.name,
-                          style: MoType.ui(14, weight: FontWeight.w700)),
-                      Text('Plan Tiendita',
-                          style: MoType.ui(11)
-                              .copyWith(color: MoColors.inkMuted)),
-                    ],
-                  ),
+              children: [
+                _OwnerCard(
+                  ownerPhone: dashboard?.owner.phoneE164 ?? '',
+                  storeName: dashboard?.firstStore?.name,
                 ),
-                const Icon(Icons.chevron_right, color: MoColors.inkMuted),
-              ]),
-            ),
-            const SizedBox(height: MoSp.x3),
-            Container(
-              padding: const EdgeInsets.all(MoSp.x4),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [MoColors.caramel, MoColors.caramelDark],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(MoR.md),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('PLAN TIENDITA',
-                      style: MoType.ui(9, weight: FontWeight.w700)
-                          .copyWith(
-                              color: Colors.white.withValues(alpha: 0.85),
-                              letterSpacing: 1.2)),
-                  const SizedBox(height: MoSp.x2),
-                  Text(
-                      '${MockData.vero.leadsUsed} / ${MockData.vero.leadsCap} leads este mes',
-                      style: MoType.display(17, weight: FontWeight.w700)
-                          .copyWith(color: Colors.white)),
-                  const SizedBox(height: MoSp.x3),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(MoR.pill),
-                    child: LinearProgressIndicator(
-                      value: MockData.vero.leadsUsed /
-                          MockData.vero.leadsCap,
-                      minHeight: 6,
-                      backgroundColor: Colors.white.withValues(alpha: 0.25),
-                      valueColor: const AlwaysStoppedAnimation(Colors.white),
-                    ),
-                  ),
-                  const SizedBox(height: MoSp.x3),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: MoColors.caramelDark,
-                    ),
-                    onPressed: () {},
-                    child: const Text('Cambiar a Pro'),
-                  ),
+                const SizedBox(height: MoSp.x3),
+                if (dashboard?.firstStore != null) ...[
+                  _PlanCard(store: dashboard!.firstStore!),
+                  const SizedBox(height: MoSp.x4),
                 ],
-              ),
-            ),
-            const SizedBox(height: MoSp.x4),
-            ..._items(context).map((it) => Padding(
-                  padding: const EdgeInsets.only(bottom: MoSp.x2),
-                  child: _MenuItem(item: it),
-                )),
-          ],
+                ..._items(context, ref, dashboard?.firstStore).map(
+                  (it) => Padding(
+                    padding: const EdgeInsets.only(bottom: MoSp.x2),
+                    child: _MenuItem(item: it),
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
   }
 
-  List<_MenuItemData> _items(BuildContext context) => [
-        _MenuItemData('🎫', 'Cupones', 'Pro', () {}),
-        _MenuItemData('👥', 'Clientes', 'Tus mejores y los flagged', () {}),
-        _MenuItemData('⭐', 'Reseñas', 'Responder y moderar', () {}),
+  Widget _err() => Center(
+        child: Text('No pudimos cargar tu cuenta',
+            style: MoType.ui(13).copyWith(color: MoColors.inkSoft)),
+      );
+
+  List<_MenuItemData> _items(
+      BuildContext context, WidgetRef ref, OwnedStore? store) {
+    return [
+      if (store != null)
         _MenuItemData('📷', 'QR y compartir',
-            'Imprime un cartel para tu edificio', () {
-          Navigator.push(context,
-              MaterialPageRoute(builder: (_) => const QrScreen()));
+            'Imprime un cartel con tu link', () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => QrScreen(store: store)),
+          );
         }),
-        _MenuItemData(
-            '🏪', 'Editar tienda', 'Nombre, color, horarios', () {}),
-        _MenuItemData('⚙️', 'Configuración', 'Cuenta y notifs', () {}),
-        _MenuItemData('💬', 'Ayuda', '¿Cómo funciona myoning?', () {}),
-        _MenuItemData('↩', 'Volver al inicio', '', () => context.go('/')),
-      ];
+      _MenuItemData('💬', 'Ayuda', '¿Cómo funciona myoning?', () {}),
+      _MenuItemData('🚪', 'Cerrar sesión', '', () async {
+        await ref.read(authServiceProvider.notifier).logout();
+        if (context.mounted) context.go('/');
+      }),
+      _MenuItemData('↩', 'Volver al inicio', '', () => context.go('/')),
+    ];
+  }
+}
+
+class _OwnerCard extends StatelessWidget {
+  final String ownerPhone;
+  final String? storeName;
+  const _OwnerCard({required this.ownerPhone, this.storeName});
+
+  @override
+  Widget build(BuildContext context) {
+    final label = storeName ?? 'Tu cuenta';
+    return MoCard(
+      padding: const EdgeInsets.all(MoSp.x4),
+      child: Row(children: [
+        MoAvatar(initials: initials(label), size: MoAvatarSize.large),
+        const SizedBox(width: MoSp.x3),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: MoType.ui(14, weight: FontWeight.w700)),
+              if (ownerPhone.isNotEmpty)
+                Text(ownerPhone,
+                    style: MoType.mono(11)
+                        .copyWith(color: MoColors.inkMuted)),
+            ],
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+class _PlanCard extends StatelessWidget {
+  final OwnedStore store;
+  const _PlanCard({required this.store});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(MoSp.x4),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [MoColors.caramel, MoColors.caramelDark],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(MoR.md),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('PLAN TIENDITA',
+              style: MoType.ui(9, weight: FontWeight.w700).copyWith(
+                  color: Colors.white.withValues(alpha: 0.85),
+                  letterSpacing: 1.2)),
+          const SizedBox(height: MoSp.x2),
+          Text('${store.leadsUsed} / ${store.leadsCap} leads este mes',
+              style: MoType.display(17, weight: FontWeight.w700)
+                  .copyWith(color: Colors.white)),
+          const SizedBox(height: MoSp.x3),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(MoR.pill),
+            child: LinearProgressIndicator(
+              value:
+                  store.leadsCap == 0 ? 0 : store.leadsUsed / store.leadsCap,
+              minHeight: 6,
+              backgroundColor: Colors.white.withValues(alpha: 0.25),
+              valueColor: const AlwaysStoppedAnimation(Colors.white),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _MenuItemData {

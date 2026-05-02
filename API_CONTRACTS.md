@@ -105,6 +105,20 @@ GET /api/stores/:slug/products
 - **Server**: [`StoreController.products/2`](api/lib/myoning_api_web/controllers/store_controller.ex)
 - **Client**: [`HttpStoreRepository.getProducts`](lib/data/repositories/http_store_repository.dart)
 
+## get-stores-slug-available
+
+```
+GET /api/stores/:slug/available
+```
+
+- **Auth**: none.
+- **Body**: none.
+- **Response 200**: `{"slug": "...", "available": true|false}`. Returns
+  `false` for malformed slugs (length < 2, uppercase, etc.) and slugs
+  already in use.
+- **Server**: [`StoreController.slug_available/2`](api/lib/myoning_api_web/controllers/store_controller.ex)
+- **Client**: [`OwnerApi.slugAvailable`](lib/services/owner_api.dart)
+
 ## get-stores-slug-reviews
 
 ```
@@ -206,6 +220,44 @@ GET /api/auth/me
 - **Response 401**: `{"error": "unauthorized"}`.
 - **Server**: [`AuthController.me/2`](api/lib/myoning_api_web/controllers/auth_controller.ex)
 - **Client**: [`AuthService.build`](lib/services/auth_service.dart)
+
+## get-owner-me
+
+```
+GET /api/owner/me
+```
+
+- **Auth**: Bearer JWT.
+- **Body**: none.
+- **Response 200**:
+  ```json
+  {
+    "owner": { "id": "uuid", "phone_e164": "+56...", "display_name": null },
+    "stores": [
+      {
+        "id": "uuid", "slug": "vero", "name": "...", ...,
+        "product_count": 1
+      }
+    ]
+  }
+  ```
+  Single round-trip used by the admin shell on first paint. Empty
+  array means "no store yet" → the client renders the create-first
+  state.
+- **Server**: [`OwnerController.me/2`](api/lib/myoning_api_web/controllers/owner_controller.ex)
+- **Client**: [`OwnerApi.loadMe`](lib/services/owner_api.dart)
+
+## get-owner-stores-products
+
+```
+GET /api/owner/stores/:store_id/products
+```
+
+- **Auth**: Bearer JWT, owner must own the store.
+- **Response 200**: `{"data": [...products...]}`.
+- **Response 403**: `{"error": "forbidden"}`.
+- **Server**: [`OwnerStoreController.products/2`](api/lib/myoning_api_web/controllers/owner_store_controller.ex)
+- **Client**: [`OwnerApi.listProducts`](lib/services/owner_api.dart)
 
 ## post-owner-stores
 

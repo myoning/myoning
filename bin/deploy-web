@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# One-command web deploy. Fail-fast: any step that errors stops the run.
+#
+# Steps:
+#   1. flutter analyze + test (gates).
+#   2. flutter build web --release --pwa-strategy=none.
+#   3. Install the kill-switch service worker over Flutter's empty default.
+#   4. rsync to the VPS, fix ownership.
+#   5. Purge Cloudflare so the edge serves the new bundle immediately.
+#
+# Secrets come from ~/.myoning/secrets.env (CLOUDFLARE_API_TOKEN, ZONE_ID).
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+if [[ ! -f "$HOME/.myoning/secrets.env" ]]; then
+  echo "✗ ~/.myoning/secrets.env missing — see STATE.md for required vars" >&2
+  exit 1
+fi
+# shellcheck disable=SC1091
+source "$HOME/.myoning/secrets.env"
+
+: "${CLOUDFLARE_API_TOKEN:?must be set in ~/.myoning/secrets.env}"
+: "${CLOUDFLARE_ZONE_ID:?must be set in ~/.myoning/secrets.env}"
+
+VPS="${MYONING_VPS:-root@<VPS_IP>}"
+WEB_ROOT="${MYONING_WEB_ROOT:-/var/www/myoning-app}"
+
+echo "→ flutter analyze (no warnings allowed)"
+flutter analyze --no-fatal-infos
+
+echo "→ flutter test"
+flutter test
+
+echo "→ flutter build web"
+flutter build web --release --pwa-strategy=none
+
+echo "→ install kill-switch service worker"
+cp web/sw_kill_switch.js build/web/flutter_service_worker.js
+
+echo "→ rsync to ${VPS}:${WEB_ROOT}"
+rsync -azq --delete build/web/ "${VPS}:${WEB_ROOT}/"
+ssh "${VPS}" "chown -R www-data:www-data ${WEB_ROOT}"
+
+echo "→ purge Cloudflare zone"
+curl -sS --fail \
+  -X POST "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
+  -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+  -H "Content-Type: application/json" \
+  --data '{"purge_everything":true}' >/dev/null
+
+echo "✓ web deployed: https://myoning.com"

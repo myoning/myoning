@@ -1,7 +1,20 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/models/owned_store.dart';
+import '../data/models/product.dart';
+import '../data/repositories/http_store_repository.dart';
 import 'auth_service.dart';
+
+class OwnerDashboard {
+  final AuthOwner owner;
+  final List<OwnedStore> stores;
+
+  const OwnerDashboard({required this.owner, required this.stores});
+
+  bool get hasStore => stores.isNotEmpty;
+  OwnedStore? get firstStore => stores.isEmpty ? null : stores.first;
+}
 
 class CreateStorePayload {
   final String slug;
@@ -54,33 +67,65 @@ class CreateProductPayload {
       };
 }
 
-/// Owner-only HTTP calls. Pulls the JWT from `AuthService` and sets the
-/// Authorization header automatically. Errors return the error string from
-/// the API or `null` on success.
+/// HTTP boundary for owner-side calls. Pulls JWT from `AuthService` and
+/// stamps the Authorization header on every request. Errors return the
+/// API's error string or null on success.
 class OwnerApi {
   final Ref ref;
+  static const _baseUrl = 'https://api.myoning.com';
+
   OwnerApi(this.ref);
 
-  Future<({String? error, Map<String, dynamic>? store})> createStore(
-      CreateStorePayload payload) async {
+  Dio _authedDio() {
     final token = ref.read(authServiceProvider).valueOrNull?.token;
-    if (token == null) return (error: 'unauthorized', store: null);
-
-    final dio = Dio(BaseOptions(
-      baseUrl: 'https://api.myoning.com',
+    return Dio(BaseOptions(
+      baseUrl: _baseUrl,
       headers: {
-        'authorization': 'Bearer $token',
+        if (token != null) 'authorization': 'Bearer $token',
         'accept': 'application/json',
       },
+      connectTimeout: const Duration(seconds: 8),
+      receiveTimeout: const Duration(seconds: 10),
       validateStatus: (s) => s != null && s < 500,
     ));
+  }
 
-    final res = await dio.post<Map<String, dynamic>>(
-      '/api/owner/stores',
-      data: payload.toJson(),
+  /// GET /api/owner/me — owner identity + their stores with counts.
+  Future<OwnerDashboard?> loadMe() async {
+    final res = await _authedDio().get<Map<String, dynamic>>('/api/owner/me');
+    if (res.statusCode != 200 || res.data == null) return null;
+    return OwnerDashboard(
+      owner: AuthOwner.fromJson(res.data!['owner'] as Map<String, dynamic>),
+      stores: ((res.data!['stores'] as List?) ?? [])
+          .cast<Map<String, dynamic>>()
+          .map(OwnedStore.fromJson)
+          .toList(),
     );
-    if (res.statusCode == 201) {
-      return (error: null, store: res.data?['data'] as Map<String, dynamic>?);
+  }
+
+  /// GET /api/stores/:slug/available — public, no auth needed.
+  Future<bool> slugAvailable(String slug) async {
+    if (slug.isEmpty) return false;
+    final dio = Dio(BaseOptions(
+      baseUrl: _baseUrl,
+      headers: {'accept': 'application/json'},
+      validateStatus: (s) => s != null && s < 500,
+    ));
+    final res = await dio.get<Map<String, dynamic>>('/api/stores/$slug/available');
+    if (res.statusCode != 200 || res.data == null) return false;
+    return (res.data!['available'] as bool?) ?? false;
+  }
+
+  /// POST /api/owner/stores — returns ({error, store}).
+  Future<({String? error, OwnedStore? store})> createStore(
+      CreateStorePayload payload) async {
+    final res = await _authedDio()
+        .post<Map<String, dynamic>>('/api/owner/stores', data: payload.toJson());
+    if (res.statusCode == 201 && res.data?['data'] != null) {
+      return (
+        error: null,
+        store: OwnedStore.fromJson(res.data!['data'] as Map<String, dynamic>)
+      );
     }
     return (
       error: (res.data?['error'] as String?) ?? 'unknown_error',
@@ -88,35 +133,44 @@ class OwnerApi {
     );
   }
 
-  Future<({String? error, Map<String, dynamic>? product})> createProduct(
+  /// GET /api/owner/stores/:id/products
+  Future<List<Product>> listProducts(String storeId) async {
+    final res = await _authedDio()
+        .get<Map<String, dynamic>>('/api/owner/stores/$storeId/products');
+    if (res.statusCode != 200) return const [];
+    final list = (res.data?['data'] as List?) ?? const [];
+    final repo = HttpStoreRepository();
+    return list
+        .cast<Map<String, dynamic>>()
+        .map((j) => repo.productFromJson(j))
+        .toList(growable: false);
+  }
+
+  /// POST /api/owner/stores/:id/products
+  Future<({String? error})> createProduct(
       String storeId, CreateProductPayload payload) async {
-    final token = ref.read(authServiceProvider).valueOrNull?.token;
-    if (token == null) return (error: 'unauthorized', product: null);
-
-    final dio = Dio(BaseOptions(
-      baseUrl: 'https://api.myoning.com',
-      headers: {
-        'authorization': 'Bearer $token',
-        'accept': 'application/json',
-      },
-      validateStatus: (s) => s != null && s < 500,
-    ));
-
-    final res = await dio.post<Map<String, dynamic>>(
+    final res = await _authedDio().post<Map<String, dynamic>>(
       '/api/owner/stores/$storeId/products',
       data: payload.toJson(),
     );
-    if (res.statusCode == 201) {
-      return (
-        error: null,
-        product: res.data?['data'] as Map<String, dynamic>?
-      );
-    }
-    return (
-      error: (res.data?['error'] as String?) ?? 'unknown_error',
-      product: null
-    );
+    if (res.statusCode == 201) return (error: null);
+    return (error: (res.data?['error'] as String?) ?? 'unknown_error');
   }
 }
 
 final ownerApiProvider = Provider<OwnerApi>((ref) => OwnerApi(ref));
+
+/// Loads /api/owner/me. Auto-refreshes whenever auth state changes (login
+/// or logout). Used by the admin shell + onboarding "ya tienes tienda"
+/// detection.
+final ownerDashboardProvider = FutureProvider<OwnerDashboard?>((ref) async {
+  final auth = ref.watch(authServiceProvider).valueOrNull;
+  if (auth == null || !auth.isAuthenticated) return null;
+  return ref.read(ownerApiProvider).loadMe();
+});
+
+/// Loads products of the active owner's first store.
+final ownerProductsProvider =
+    FutureProvider.family<List<Product>, String>((ref, storeId) {
+  return ref.read(ownerApiProvider).listProducts(storeId);
+});

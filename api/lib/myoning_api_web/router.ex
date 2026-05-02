@@ -24,6 +24,7 @@ defmodule MyoningApiWeb.Router do
     get "/stores/:slug", StoreController, :show
     get "/stores/:slug/products", StoreController, :products
     get "/stores/:slug/reviews", StoreController, :reviews
+    get "/stores/:slug/available", StoreController, :slug_available
 
     # Auth (public — these mint the JWT)
     post "/auth/request-otp", AuthController, :request_otp
@@ -35,8 +36,10 @@ defmodule MyoningApiWeb.Router do
 
     # Owner-only
     get "/auth/me", AuthController, :me
+    get "/owner/me", OwnerController, :me
     get "/owner/stores", OwnerStoreController, :index
     post "/owner/stores", OwnerStoreController, :create
+    get "/owner/stores/:store_id/products", OwnerStoreController, :products
     post "/owner/stores/:store_id/products", OwnerStoreController, :create_product
   end
 

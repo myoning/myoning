@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# One-command Phoenix backend deploy. Builds the release on the VPS so the
+# Erlang/OTP version matches the runtime — building locally with newer OTP
+# breaks the release on the older OTP installed on the VPS.
+#
+# Steps:
+#   1. rsync source (excluding _build, deps, secrets, crash dumps).
+#   2. mix deps.get / ecto.migrate / mix release on the VPS.
+#   3. systemctl restart, then smoke-test /health.
+#
+# .env.prod on the VPS holds DATABASE_URL, JWT_SECRET, WHATSAPP_*, etc.
+# It is NOT touched by this script.
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+VPS="${MYONING_VPS:-root@<VPS_IP>}"
+APP_DIR="${MYONING_API_DIR:-/opt/myoning-storefront-api/source}"
+SVC="${MYONING_API_SVC:-myoning-storefront-api.service}"
+
+echo "→ rsync api/ to ${VPS}:${APP_DIR}"
+rsync -azq \
+  --exclude=_build \
+  --exclude=deps \
+  --exclude=erl_crash.dump \
+  --exclude=.env.prod \
+  --exclude=.elixir_ls \
+  api/ "${VPS}:${APP_DIR}/"
+
+echo "→ deps + migrate + release on VPS"
+ssh "${VPS}" "set -e; \
+  cd ${APP_DIR} && \
+  set -a && source .env.prod && set +a && \
+  export MIX_ENV=prod && \
+  mix deps.get --only prod >/dev/null && \
+  mix ecto.migrate >/dev/null && \
+  mix release --overwrite >/dev/null"
+
+echo "→ restart ${SVC}"
+ssh "${VPS}" "systemctl restart ${SVC}"
+
+echo "→ smoke /health"
+sleep 2
+curl -sS --fail https://api.myoning.com/health
+echo
+
+echo "✓ api deployed: https://api.myoning.com"

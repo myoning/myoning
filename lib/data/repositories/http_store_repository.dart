@@ -147,6 +147,10 @@ class HttpStoreRepository implements StoreRepository {
         bio: (j['bio'] as String?) ?? '',
       );
 
+  /// Public alias so other layers (OwnerApi list-products) can reuse the
+  /// same JSON decoder without re-implementing it.
+  Product productFromJson(Map<String, dynamic> j) => _productFromJson(j);
+
   Product _productFromJson(Map<String, dynamic> j) {
     final gradientHex = ((j['gradient'] as List?) ?? const [])
         .cast<String>()

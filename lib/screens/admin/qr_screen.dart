@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-import '../../data/mock/mock_data.dart';
+import '../../data/models/owned_store.dart';
 import '../../theme/colors.dart';
 import '../../theme/spacing.dart';
 import '../../theme/typography.dart';
 import '../../widgets/mo_button.dart';
 
 class QrScreen extends StatelessWidget {
-  const QrScreen({super.key});
+  final OwnedStore store;
+  const QrScreen({super.key, required this.store});
 
   @override
   Widget build(BuildContext context) {
-    final url = 'myoning.com/${MockData.vero.slug}';
+    final url = 'myoning.com/${store.slug}';
     return Scaffold(
       appBar: AppBar(title: const Text('QR de tu tienda')),
       body: SafeArea(

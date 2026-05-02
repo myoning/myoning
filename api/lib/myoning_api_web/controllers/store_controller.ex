@@ -47,4 +47,16 @@ defmodule MyoningApiWeb.StoreController do
     reviews = Storefront.list_reviews_for_slug(slug)
     render(conn, :reviews, reviews: reviews)
   end
+
+  @doc """
+  GET /api/stores/:slug/available
+  Auth: none.
+  Body: none.
+  Response: {"slug": "...", "available": true|false}
+  Used by: Flutter onboarding step 1 inline validator.
+  Contract: API_CONTRACTS.md#get-stores-slug-available
+  """
+  def slug_available(conn, %{"slug" => slug}) do
+    json(conn, %{slug: slug, available: Storefront.slug_available?(slug)})
+  end
 end

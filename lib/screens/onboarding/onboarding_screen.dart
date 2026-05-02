@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -29,6 +31,8 @@ class OnboardingScreen extends ConsumerStatefulWidget {
   ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
+enum _SlugStatus { idle, checking, available, taken, invalid }
+
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   late final TextEditingController nameCtl;
   late final TextEditingController slugCtl;
@@ -36,6 +40,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   late final TextEditingController productPriceCtl;
   bool _publishing = false;
   String? _publishError;
+
+  Timer? _slugDebounce;
+  _SlugStatus _slugStatus = _SlugStatus.idle;
 
   @override
   void initState() {
@@ -49,11 +56,47 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   void dispose() {
+    _slugDebounce?.cancel();
     nameCtl.dispose();
     slugCtl.dispose();
     productNameCtl.dispose();
     productPriceCtl.dispose();
     super.dispose();
+  }
+
+  void _onSlugChanged(String value) {
+    final draft = ref.read(onboardingDraftProvider);
+    draft.slug = value;
+    _slugDebounce?.cancel();
+
+    if (value.isEmpty) {
+      setState(() => _slugStatus = _SlugStatus.idle);
+      return;
+    }
+
+    final pattern = RegExp(r'^[a-z0-9][a-z0-9-]*[a-z0-9]$');
+    if (value.length < 2 || value.length > 64 || !pattern.hasMatch(value)) {
+      setState(() => _slugStatus = _SlugStatus.invalid);
+      return;
+    }
+
+    setState(() => _slugStatus = _SlugStatus.checking);
+    _slugDebounce = Timer(const Duration(milliseconds: 350), () async {
+      final captured = value;
+      try {
+        final available =
+            await ref.read(ownerApiProvider).slugAvailable(captured);
+        if (!mounted) return;
+        if (slugCtl.text != captured) return; // user kept typing
+        setState(() {
+          _slugStatus =
+              available ? _SlugStatus.available : _SlugStatus.taken;
+        });
+      } catch (_) {
+        if (!mounted) return;
+        setState(() => _slugStatus = _SlugStatus.idle);
+      }
+    });
   }
 
   String _slugify(String name) {
@@ -72,6 +115,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final draft = ref.read(onboardingDraftProvider);
+
+    // Owner already has a store → don't let them create a duplicate
+    // by mistake. Drop them at the admin instead.
+    final dashboard = ref.watch(ownerDashboardProvider).valueOrNull;
+    if (widget.step == 1 && dashboard?.hasStore == true) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) context.go('/admin');
+      });
+      return const Scaffold(body: SizedBox.shrink());
+    }
+
     return Scaffold(
       appBar: AppBar(
         leading: widget.step > 1
@@ -121,9 +175,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ),
           onChanged: (v) {
             draft.storeName = v;
-            slugCtl.text = _slugify(v);
-            draft.slug = slugCtl.text;
-            setState(() {});
+            final auto = _slugify(v);
+            slugCtl.text = auto;
+            _onSlugChanged(auto);
           },
         ),
         const SizedBox(height: MoSp.x3),
@@ -137,6 +191,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           decoration: BoxDecoration(
             color: MoColors.creamSoft,
             borderRadius: BorderRadius.circular(MoR.md),
+            border: Border.all(
+              color: switch (_slugStatus) {
+                _SlugStatus.taken || _SlugStatus.invalid =>
+                  MoColors.dangerInk,
+                _SlugStatus.available => MoColors.successInk,
+                _ => Colors.transparent,
+              },
+              width: 1.5,
+            ),
           ),
           child: Row(children: [
             Text('myoning.com/',
@@ -153,21 +216,67 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   focusedBorder: InputBorder.none,
                   filled: false,
                 ),
-                onChanged: (v) => draft.slug = v,
+                onChanged: _onSlugChanged,
               ),
             ),
+            _slugStatusIndicator(),
           ]),
         ),
+        const SizedBox(height: 6),
+        Text(_slugHelpText(),
+            style: MoType.ui(11).copyWith(
+              color: switch (_slugStatus) {
+                _SlugStatus.taken || _SlugStatus.invalid =>
+                  MoColors.dangerInk,
+                _SlugStatus.available => MoColors.successInk,
+                _ => MoColors.inkMuted,
+              },
+            )),
         const Spacer(),
         MoButton(
           label: 'Siguiente',
           expand: true,
-          onPressed: nameCtl.text.trim().isEmpty
-              ? null
-              : () => context.go('/onboarding/2'),
+          onPressed:
+              nameCtl.text.trim().isEmpty || _slugStatus != _SlugStatus.available
+                  ? null
+                  : () => context.go('/onboarding/2'),
         ),
       ],
     );
+  }
+
+  Widget _slugStatusIndicator() {
+    switch (_slugStatus) {
+      case _SlugStatus.checking:
+        return const SizedBox(
+          width: 16, height: 16,
+          child: CircularProgressIndicator(strokeWidth: 2),
+        );
+      case _SlugStatus.available:
+        return const Icon(Icons.check_circle,
+            size: 18, color: MoColors.successInk);
+      case _SlugStatus.taken:
+      case _SlugStatus.invalid:
+        return const Icon(Icons.error_outline,
+            size: 18, color: MoColors.dangerInk);
+      case _SlugStatus.idle:
+        return const SizedBox.shrink();
+    }
+  }
+
+  String _slugHelpText() {
+    switch (_slugStatus) {
+      case _SlugStatus.idle:
+        return 'Letras minúsculas, números y guiones. Ej: las-tortas-de-vero.';
+      case _SlugStatus.checking:
+        return 'Verificando disponibilidad...';
+      case _SlugStatus.available:
+        return '¡Disponible! Tu link va a ser myoning.com/${slugCtl.text}.';
+      case _SlugStatus.taken:
+        return 'Ese link ya está en uso. Prueba con otro.';
+      case _SlugStatus.invalid:
+        return 'Sólo letras minúsculas, números y guiones. Mínimo 2 caracteres.';
+    }
   }
 
   Widget _step2(OnboardingDraft draft) {
@@ -303,7 +412,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       return;
     }
 
-    final storeId = result.store?['id'] as String?;
+    final storeId = result.store?.id;
     final productName = productNameCtl.text.trim();
     final priceStr = productPriceCtl.text.trim().replaceAll(RegExp(r'[^0-9]'), '');
     if (storeId != null && productName.isNotEmpty && priceStr.isNotEmpty) {
@@ -317,6 +426,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     }
     draft.firstProductName = productName;
     draft.firstProductPrice = priceStr;
+
+    // Refresh the owner dashboard so the admin reflects the new store
+    // immediately when "Ir al panel" is pressed in step 4.
+    ref.invalidate(ownerDashboardProvider);
 
     if (!mounted) return;
     setState(() => _publishing = false);

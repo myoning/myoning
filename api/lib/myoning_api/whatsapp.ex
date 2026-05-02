@@ -1,4 +1,6 @@
 defmodule MyoningApi.Whatsapp do
+  @behaviour MyoningApi.WhatsappBehaviour
+
   @moduledoc """
   Minimal WhatsApp Cloud API client. Sends OTP codes during the
   test-number phase using a free-form text message inside the 24h
@@ -21,20 +23,40 @@ defmodule MyoningApi.Whatsapp do
   @doc """
   Send a one-time code to the given E.164 phone via WhatsApp.
 
-  Returns `:ok` if Meta accepted the message, `{:error, reason}`
-  otherwise.
-  """
-  def send_otp(phone_e164, code) when is_binary(phone_e164) and is_binary(code) do
-    body = "Tu código myoning es: *#{code}*\n\nVence en 5 minutos. No lo compartas con nadie."
+  Delivery strategy, in order:
 
-    case post_text(phone_e164, body) do
+    1. If `WHATSAPP_OTP_TEMPLATE` env var is set, send that approved
+       AUTHENTICATION template with `code` as the body parameter.
+       Works even cold (no 24h customer-service window required) and
+       is the production-grade path.
+    2. Otherwise, send free-form text. Works inside an active 24h
+       window; outside it, opens the window with `hello_world` and
+       retries. Test-number fallback only.
+
+  Returns `:ok` if Meta accepted, `{:error, reason}` otherwise.
+  """
+  @impl true
+  def send_otp(phone_e164, code) when is_binary(phone_e164) and is_binary(code) do
+    case otp_template_name() do
+      name when is_binary(name) and byte_size(name) > 0 ->
+        post_otp_template(phone_e164, code, name)
+
+      _ ->
+        post_otp_text(phone_e164, code)
+    end
+  end
+
+  defp post_otp_text(phone, code) do
+    body =
+      "Tu código myoning es: *#{code}*\n\nVence en 5 minutos. No lo compartas con nadie."
+
+    case post_text(phone, body) do
       :ok ->
         :ok
 
       {:error, :outside_window} ->
-        # Re-open the 24h window with the trigger template, then retry.
-        with :ok <- post_template(phone_e164, "hello_world", "en_US"),
-             :ok <- post_text(phone_e164, body) do
+        with :ok <- post_template(phone, "hello_world", "en_US"),
+             :ok <- post_text(phone, body) do
           :ok
         end
 
@@ -42,6 +64,38 @@ defmodule MyoningApi.Whatsapp do
         err
     end
   end
+
+  defp post_otp_template(phone, code, name) do
+    payload = %{
+      "messaging_product" => "whatsapp",
+      "to" => phone,
+      "type" => "template",
+      "template" => %{
+        "name" => name,
+        "language" => %{"code" => otp_template_language()},
+        "components" => [
+          %{
+            "type" => "body",
+            "parameters" => [%{"type" => "text", "text" => code}]
+          },
+          %{
+            "type" => "button",
+            "sub_type" => "url",
+            "index" => "0",
+            "parameters" => [%{"type" => "text", "text" => code}]
+          }
+        ]
+      }
+    }
+
+    request(payload)
+  end
+
+  defp otp_template_name,
+    do: Application.get_env(:myoning_api, :whatsapp)[:otp_template]
+
+  defp otp_template_language,
+    do: Application.get_env(:myoning_api, :whatsapp)[:otp_template_language] || "es"
 
   defp post_text(phone, text) do
     payload = %{
