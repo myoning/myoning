@@ -13,6 +13,7 @@ defmodule MyoningApiWeb.Plugs.Cors do
   @allowed_origins [
     "https://myoning.com",
     "https://www.myoning.com",
+    "https://staging.myoning.com",
     "http://localhost:8080",
     "http://localhost:5000",
     "http://localhost:3000",
