@@ -2,6 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../config.dart';
+
 class AuthOwner {
   final String id;
   final String phoneE164;
@@ -43,7 +45,7 @@ class AuthService extends AsyncNotifier<AuthState> {
 
   Dio _build() {
     return Dio(BaseOptions(
-      baseUrl: 'https://api.myoning.com',
+      baseUrl: kApiBaseUrl,
       connectTimeout: const Duration(seconds: 8),
       receiveTimeout: const Duration(seconds: 10),
       headers: {'accept': 'application/json'},

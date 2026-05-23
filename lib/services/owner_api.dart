@@ -5,6 +5,7 @@ import '../data/models/owned_store.dart';
 import '../data/models/product.dart';
 import '../data/repositories/http_store_repository.dart';
 import 'auth_service.dart';
+import '../config.dart';
 
 class OwnerDashboard {
   final AuthOwner owner;
@@ -72,7 +73,7 @@ class CreateProductPayload {
 /// API's error string or null on success.
 class OwnerApi {
   final Ref ref;
-  static const _baseUrl = 'https://api.myoning.com';
+  static const _baseUrl = kApiBaseUrl;
 
   OwnerApi(this.ref);
 

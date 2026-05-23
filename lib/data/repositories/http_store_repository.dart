@@ -10,6 +10,7 @@ import '../models/store.dart';
 import '../mock/mock_data.dart';
 import 'cache_policy.dart';
 import 'store_repository.dart';
+import '../../config.dart';
 
 /// Talks to the Phoenix storefront API at `api.myoning.com`.
 ///
@@ -18,7 +19,7 @@ import 'store_repository.dart';
 class HttpStoreRepository implements StoreRepository {
   final Dio _dio;
 
-  HttpStoreRepository({Dio? dio, String baseUrl = 'https://api.myoning.com'})
+  HttpStoreRepository({Dio? dio, String baseUrl = kApiBaseUrl})
       : _dio = dio ??
             Dio(BaseOptions(
               baseUrl: baseUrl,
