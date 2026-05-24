@@ -31,6 +31,27 @@
 
   <title>myoning</title>
   <link rel="manifest" href="manifest.json">
+
+  <script>
+    // pwa-strategy=none: myoning ships NO caching service worker. Any SW on
+    // this device is a stale legacy one that could keep serving an old bundle
+    // — and on mobile there is no hard-refresh to escape it. index.html is
+    // served no-store, so this runs fresh on every load and removes any SW +
+    // its caches. Combined with the per-build ?v= cache-bust on the entry
+    // scripts, a normal reload always lands the latest build.
+    (function () {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (r) { r.unregister(); });
+        }).catch(function () {});
+      }
+      if (window.caches && caches.keys) {
+        caches.keys().then(function (keys) {
+          keys.forEach(function (k) { caches.delete(k); });
+        }).catch(function () {});
+      }
+    })();
+  </script>
 </head>
 <body>
   <!--
