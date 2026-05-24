@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../data/models/product.dart';
 import '../../data/models/store.dart';
@@ -18,7 +19,6 @@ import '../../widgets/mo_stars.dart';
 import '../../widgets/mo_status_badge.dart';
 import 'cart_sheet.dart';
 import 'empty_store.dart';
-import 'product_detail_screen.dart';
 import 'storefront_desktop.dart';
 
 class StorefrontScreen extends ConsumerStatefulWidget {
@@ -258,12 +258,9 @@ class _StorefrontScreenState extends ConsumerState<StorefrontScreen> {
   }
 
   void _openDetail(BuildContext context, Store store, Product p) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => ProductDetailScreen(store: store, product: p),
-      ),
-    );
+    // Pushed as a go_router sub-route (URL becomes /<slug>/p/<id>) so the
+    // browser / edge-swipe back returns to the storefront cleanly.
+    context.push('/${store.slug}/p/${p.id}', extra: (store, p));
   }
 }
 

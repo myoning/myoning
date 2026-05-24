@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../data/models/cart.dart';
 import '../../data/models/product.dart';
@@ -20,7 +21,6 @@ import '../../widgets/mo_stars.dart';
 import '../../widgets/mo_status_badge.dart';
 import 'cart_sheet.dart';
 import 'empty_store.dart';
-import 'product_detail_screen.dart';
 
 /// The storefront switches to this desktop layout at or above this width.
 /// Matches the admin/directory breakpoint so the whole app flips together.
@@ -427,11 +427,7 @@ class _StorefrontDesktopViewState extends ConsumerState<StorefrontDesktopView> {
     // simple products get a one-tap quick-add. (Detail-on-desktop polish is a
     // follow-up — the demo catalog is all simple products.)
     if (p.hasVariants || p.hasSlots) {
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => ProductDetailScreen(store: store, product: p),
-        ),
-      );
+      context.push('/${store.slug}/p/${p.id}', extra: (store, p));
       return;
     }
     ref.read(cartProvider.notifier).add(p);
