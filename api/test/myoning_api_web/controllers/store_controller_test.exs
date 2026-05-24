@@ -50,4 +50,31 @@ defmodule MyoningApiWeb.StoreControllerTest do
       assert json_response(conn, 200)["available"] == false
     end
   end
+
+  # A non-binary slug (e.g. ?slug[]=x parsed into a list/map) must not reach the
+  # Storefront context, whose functions are guarded by is_binary and would
+  # otherwise raise a FunctionClauseError → 500. The controller guards return a
+  # clean 404. We invoke the actions directly to feed the non-binary param, as
+  # the router's path param always wins over a colliding query param.
+  describe "non-binary slug params return 404, not 500" do
+    test "show", %{conn: conn} do
+      conn = MyoningApiWeb.StoreController.show(conn, %{"slug" => ["x"]})
+      assert json_response(conn, 404)["error"] == "not_found"
+    end
+
+    test "products", %{conn: conn} do
+      conn = MyoningApiWeb.StoreController.products(conn, %{"slug" => ["x"]})
+      assert json_response(conn, 404)["error"] == "not_found"
+    end
+
+    test "reviews", %{conn: conn} do
+      conn = MyoningApiWeb.StoreController.reviews(conn, %{"slug" => %{"a" => "b"}})
+      assert json_response(conn, 404)["error"] == "not_found"
+    end
+
+    test "slug_available", %{conn: conn} do
+      conn = MyoningApiWeb.StoreController.slug_available(conn, %{"slug" => ["x"]})
+      assert json_response(conn, 404)["error"] == "not_found"
+    end
+  end
 end

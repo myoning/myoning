@@ -839,7 +839,7 @@ defmodule MyoningApi.Storefront.Showcase do
   # changeset map (slug is injected here). `product_specs` is a list of
   # `{attrs, image_url}` tuples produced by `products/3`; `opts[:reviews]` is
   # an optional list of review attr maps.
-  defp ensure(slug, attrs, product_specs \\ [], opts \\ []) do
+  defp ensure(slug, attrs, product_specs, opts) do
     case Repo.get_by(Store, slug: slug) do
       nil ->
         store =

@@ -137,4 +137,38 @@ defmodule MyoningApi.AuthTest do
       assert Repo.aggregate(Owner, :count) == 1
     end
   end
+
+  describe "Token.verify_jwt/1" do
+    test "accepts a freshly signed token" do
+      jwt = Token.sign("11111111-1111-1111-1111-111111111111")
+      assert {:ok, "11111111-1111-1111-1111-111111111111"} = Token.verify_jwt(jwt)
+    end
+
+    test "rejects a token with a tampered signature (constant-time compare)" do
+      jwt = Token.sign("22222222-2222-2222-2222-222222222222")
+      [h, p, _sig] = String.split(jwt, ".", parts: 3)
+      forged = Enum.join([h, p, "deadbeefdeadbeefdeadbeef"], ".")
+
+      assert {:error, :invalid_token} = Token.verify_jwt(forged)
+    end
+
+    test "rejects a token whose payload was swapped under a stale signature" do
+      good = Token.sign("33333333-3333-3333-3333-333333333333")
+      [_h, _p, sig] = String.split(good, ".", parts: 3)
+
+      other = Token.sign("44444444-4444-4444-4444-444444444444")
+      [h2, p2, _sig2] = String.split(other, ".", parts: 3)
+
+      # Right structure, but the signature doesn't match this header/payload.
+      forged = Enum.join([h2, p2, sig], ".")
+      assert {:error, :invalid_token} = Token.verify_jwt(forged)
+    end
+
+    test "rejects malformed and non-binary tokens" do
+      assert {:error, :invalid_token} = Token.verify_jwt("not-a-jwt")
+      assert {:error, :invalid_token} = Token.verify_jwt("only.two")
+      assert {:error, :invalid_token} = Token.verify_jwt(12_345)
+      assert {:error, :invalid_token} = Token.verify_jwt(nil)
+    end
+  end
 end

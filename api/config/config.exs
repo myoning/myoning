@@ -30,6 +30,18 @@ config :logger, :default_formatter,
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 
+# Rate limiting (fixed-window, ETS-backed — see MyoningApi.RateLimiter).
+# Tune here; windows are in seconds. OTP sends cost money, so those limits
+# are deliberately conservative and layered (per-IP, per-phone, global).
+config :myoning_api, :rate_limits,
+  # POST /api/auth/request-otp
+  otp_ip_per_minute: {5, 60},
+  otp_ip_per_hour: {30, 3600},
+  otp_phone_per_day: {5, 86_400},
+  otp_global_per_hour: {200, 3600},
+  # Public storefront reads (per IP)
+  public_reads: {60, 60}
+
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
 import_config "#{config_env()}.exs"

@@ -33,7 +33,7 @@ defmodule MyoningApi.Auth do
   WhatsApp failure.
   """
   def request_otp(phone) when is_binary(phone) do
-    phone = normalize_phone(phone)
+    phone = do_normalize_phone(phone)
 
     cond do
       not valid_e164?(phone) ->
@@ -68,7 +68,7 @@ defmodule MyoningApi.Auth do
   Verify a code. On success, returns `{:ok, owner, jwt}`.
   """
   def verify_otp(phone, code) when is_binary(phone) and is_binary(code) do
-    phone = normalize_phone(phone)
+    phone = do_normalize_phone(phone)
     now = DateTime.utc_now() |> DateTime.truncate(:second)
 
     otp =
@@ -102,6 +102,13 @@ defmodule MyoningApi.Auth do
 
   @doc "Look up an owner by id (for plug)."
   def get_owner(id), do: Repo.get(Owner, id)
+
+  @doc """
+  Normalize a phone string (trim + strip whitespace) so the same number keys
+  consistently across storage and rate-limit buckets. Exposed for the OTP
+  controller's per-phone cap; the OTP flow normalizes internally too.
+  """
+  def normalize_phone(phone) when is_binary(phone), do: do_normalize_phone(phone)
 
   # ---- helpers ---------------------------------------------------------
 
@@ -139,7 +146,7 @@ defmodule MyoningApi.Auth do
     |> Repo.exists?()
   end
 
-  defp normalize_phone(phone) do
+  defp do_normalize_phone(phone) do
     phone
     |> String.trim()
     |> String.replace(~r/\s+/, "")

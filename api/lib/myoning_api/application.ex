@@ -12,8 +12,9 @@ defmodule MyoningApi.Application do
       MyoningApi.Repo,
       {DNSCluster, query: Application.get_env(:myoning_api, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: MyoningApi.PubSub},
-      # Start a worker by calling: MyoningApi.Worker.start_link(arg)
-      # {MyoningApi.Worker, arg},
+      # Owns the ETS table for rate limiting; must start before the endpoint
+      # serves requests so the table exists for the first hit.
+      MyoningApi.RateLimiter,
       # Start to serve requests, typically the last entry
       MyoningApiWeb.Endpoint
     ]

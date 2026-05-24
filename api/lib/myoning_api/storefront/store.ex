@@ -39,9 +39,35 @@ defmodule MyoningApi.Storefront.Store do
                sales_count years_active bg_color is_paused leads_used leads_cap
                opening_days pickup_hours policy bio owner_id)a
 
+  # Fields an authenticated owner is allowed to set on their own store. This is
+  # deliberately a strict subset of @optional: trust/plan fields (rating,
+  # review_count, sales_count, years_active, leads_used, leads_cap, is_paused)
+  # are excluded so an owner can't fake their reputation or lift their own plan
+  # limits. `owner_id` is also excluded — it's assigned server-side from the
+  # session (see `MyoningApi.Owner.create_store/2`), never from client input,
+  # so an owner can neither claim someone else's store nor give theirs away.
+  @owner_editable ~w(slug name emoji description city building whatsapp_phone
+                     opening_days pickup_hours policy bio)a
+
   def changeset(store, attrs) do
     store
     |> cast(attrs, @required ++ @optional)
+    |> validate()
+  end
+
+  @doc """
+  Changeset for the authenticated-owner write path (create/update via the
+  owner API). Casts only owner-editable fields — never the trust/plan columns.
+  Internal callers (seeds, `Showcase`, `Scenarios`) keep using `changeset/2`.
+  """
+  def owner_changeset(store, attrs) do
+    store
+    |> cast(attrs, @owner_editable)
+    |> validate()
+  end
+
+  defp validate(changeset) do
+    changeset
     |> validate_required(@required)
     |> validate_format(:slug, ~r/^[a-z0-9][a-z0-9-]*[a-z0-9]?$/,
       message: "must be lowercase letters, digits, hyphens")

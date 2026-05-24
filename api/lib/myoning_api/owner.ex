@@ -23,13 +23,13 @@ defmodule MyoningApi.Owner do
   auth: the messages go to the same number you logged in with.
   """
   def create_store(%Owner{} = owner, attrs) do
-    attrs =
-      attrs
-      |> Map.put("owner_id", owner.id)
-      |> Map.put_new("whatsapp_phone", owner.phone_e164)
+    attrs = Map.put_new(attrs, "whatsapp_phone", owner.phone_e164)
 
+    # owner_id is assigned here from the session, never cast from client input
+    # (owner_changeset doesn't accept it), so it can't be spoofed.
     %Store{}
-    |> Store.changeset(attrs)
+    |> Store.owner_changeset(attrs)
+    |> Ecto.Changeset.put_change(:owner_id, owner.id)
     |> Repo.insert()
   end
 
@@ -91,7 +91,7 @@ defmodule MyoningApi.Owner do
   @doc "Update the owner's store settings."
   def update_store(%Store{} = store, attrs) do
     store
-    |> Store.changeset(attrs)
+    |> Store.owner_changeset(attrs)
     |> Repo.update()
   end
 

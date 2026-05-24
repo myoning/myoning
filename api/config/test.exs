@@ -32,3 +32,14 @@ config :phoenix,
 
 # WhatsApp delivery: stub during tests, never hits Meta.
 config :myoning_api, :whatsapp_impl, MyoningApi.WhatsappStub
+
+# Rate limits are effectively disabled by default in tests so feature tests
+# aren't throttled by shared, async traffic against one in-memory window.
+# The dedicated rate-limit tests drive the limiter directly (explicit args) or
+# temporarily lower these via Application.put_env.
+config :myoning_api, :rate_limits,
+  otp_ip_per_minute: {1_000_000, 60},
+  otp_ip_per_hour: {1_000_000, 3600},
+  otp_phone_per_day: {1_000_000, 86_400},
+  otp_global_per_hour: {1_000_000, 3600},
+  public_reads: {1_000_000, 60}

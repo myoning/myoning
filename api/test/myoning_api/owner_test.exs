@@ -49,6 +49,46 @@ defmodule MyoningApi.OwnerTest do
 
       assert {"has already been taken", _} = changeset.errors[:slug]
     end
+
+    test "ignores owner-supplied trust/plan fields (mass-assignment guard)" do
+      owner = insert_owner("+56988880021")
+
+      {:ok, store} =
+        Owner.create_store(owner, %{
+          "slug" => "no-cheating",
+          "name" => "Honest",
+          # All of these are owner-controllable input and must be ignored:
+          "rating" => "5.0",
+          "review_count" => 999,
+          "sales_count" => 999,
+          "years_active" => 50,
+          "leads_used" => 0,
+          "leads_cap" => 1_000_000,
+          "is_paused" => true
+        })
+
+      # Schema defaults, not the attacker-supplied values.
+      assert Decimal.equal?(store.rating, Decimal.new(0))
+      assert store.review_count == 0
+      assert store.sales_count == 0
+      assert store.years_active == 0
+      assert store.leads_cap == 1000
+      assert store.is_paused == false
+    end
+
+    test "cannot hijack owner_id via params; it's set from the session" do
+      victim = insert_owner("+56988880022")
+      attacker = insert_owner("+56988880023")
+
+      {:ok, store} =
+        Owner.create_store(attacker, %{
+          "slug" => "owner-hijack",
+          "name" => "Nope",
+          "owner_id" => victim.id
+        })
+
+      assert store.owner_id == attacker.id
+    end
   end
 
   describe "get_owned_store/2" do
@@ -177,6 +217,62 @@ defmodule MyoningApi.OwnerTest do
 
       assert {:error, %Ecto.Changeset{}} =
                Owner.update_store(store, %{"slug" => "BAD SLUG"})
+    end
+
+    test "ignores owner-supplied trust/plan fields on update" do
+      owner = insert_owner("+56988880024")
+      {:ok, store} = Owner.create_store(owner, %{"slug" => "upd-guard", "name" => "Guard"})
+
+      {:ok, updated} =
+        Owner.update_store(store, %{
+          "name" => "Renamed",
+          "rating" => "5.0",
+          "review_count" => 500,
+          "leads_cap" => 999_999,
+          "is_paused" => true
+        })
+
+      assert updated.name == "Renamed"
+      assert Decimal.equal?(updated.rating, Decimal.new(0))
+      assert updated.review_count == 0
+      assert updated.leads_cap == 1000
+      assert updated.is_paused == false
+    end
+
+    test "cannot reassign owner_id via update" do
+      owner = insert_owner("+56988880025")
+      other = insert_owner("+56988880026")
+      {:ok, store} = Owner.create_store(owner, %{"slug" => "keep-owner", "name" => "Keep"})
+
+      {:ok, updated} = Owner.update_store(store, %{"owner_id" => other.id, "name" => "Keep2"})
+
+      assert updated.owner_id == owner.id
+      assert updated.name == "Keep2"
+    end
+  end
+
+  describe "Store.changeset/2 (internal callers)" do
+    test "still casts trust/plan fields so seeds and showcase keep working" do
+      # Internal/seed path must remain able to set reputation/plan values that
+      # the owner path forbids.
+      changeset =
+        Store.changeset(%Store{}, %{
+          slug: "seed-store",
+          name: "Seed",
+          rating: Decimal.new("4.9"),
+          review_count: 87,
+          sales_count: 412,
+          years_active: 6,
+          leads_cap: 5000,
+          is_paused: true
+        })
+
+      assert changeset.valid?
+      assert Ecto.Changeset.get_change(changeset, :review_count) == 87
+      assert Ecto.Changeset.get_change(changeset, :sales_count) == 412
+      assert Ecto.Changeset.get_change(changeset, :years_active) == 6
+      assert Ecto.Changeset.get_change(changeset, :leads_cap) == 5000
+      assert Ecto.Changeset.get_change(changeset, :is_paused) == true
     end
   end
 end

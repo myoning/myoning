@@ -33,8 +33,8 @@ defmodule MyoningApi.Auth.Token do
 
   def verify_jwt(token) when is_binary(token) do
     with [h, p, s] <- String.split(token, ".", parts: 3),
-         expected when expected == s <-
-           b64url(:crypto.mac(:hmac, :sha256, secret(), "#{h}.#{p}")),
+         expected = b64url(:crypto.mac(:hmac, :sha256, secret(), "#{h}.#{p}")),
+         true <- Plug.Crypto.secure_compare(expected, s),
          {:ok, payload_json} <- Base.url_decode64(p, padding: false),
          {:ok, %{"sub" => sub, "exp" => exp}} <- Jason.decode(payload_json),
          true <- exp > DateTime.utc_now() |> DateTime.to_unix() do
