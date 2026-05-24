@@ -47,6 +47,11 @@ dev_dependencies:
 
   flutter_lints: ^6.0.0
 
+  # Used by the e2e checkout test to fake the url_launcher platform and capture
+  # the wa.me URL without launching anything. It's already present transitively
+  # (via url_launcher); pinned here so the direct import in tests is declared.
+  url_launcher_platform_interface: ^2.3.2
+
 flutter:
   uses-material-design: true
   assets:
