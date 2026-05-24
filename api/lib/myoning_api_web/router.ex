@@ -40,6 +40,9 @@ defmodule MyoningApiWeb.Router do
     post "/owner/stores", OwnerStoreController, :create
     get "/owner/stores/:store_id/products", OwnerStoreController, :products
     post "/owner/stores/:store_id/products", OwnerStoreController, :create_product
+    patch "/owner/stores/:store_id/products/:id", OwnerStoreController, :update_product
+    delete "/owner/stores/:store_id/products/:id", OwnerStoreController, :delete_product
+    patch "/owner/stores/:store_id", OwnerStoreController, :update_store
   end
 
   if Application.compile_env(:myoning_api, :dev_routes) do

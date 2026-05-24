@@ -96,4 +96,87 @@ defmodule MyoningApi.OwnerTest do
       %{owner: ^owner, stores: []} = Owner.me_dashboard(owner)
     end
   end
+
+  describe "update_product/3" do
+    test "updates a product in the owner's store" do
+      owner = insert_owner("+56988880011")
+      {:ok, store} = Owner.create_store(owner, %{"slug" => "upd-shop", "name" => "Upd"})
+      {:ok, product} = Owner.create_product(store, %{"name" => "Galleta", "price" => 1500})
+
+      assert {:ok, updated} =
+               Owner.update_product(store, product.id, %{"price" => 2000, "status" => "soldout"})
+
+      assert updated.price == 2000
+      assert updated.status == "soldout"
+    end
+
+    test "forbids editing a product from another owner's store" do
+      a = insert_owner("+56988880012")
+      b = insert_owner("+56988880013")
+      {:ok, sa} = Owner.create_store(a, %{"slug" => "a-shop", "name" => "A"})
+      {:ok, sb} = Owner.create_store(b, %{"slug" => "b-shop", "name" => "B"})
+      {:ok, product} = Owner.create_product(sa, %{"name" => "X", "price" => 1000})
+
+      assert {:error, :forbidden} = Owner.update_product(sb, product.id, %{"price" => 9})
+    end
+
+    test "not_found for an unknown product id" do
+      owner = insert_owner("+56988880014")
+      {:ok, store} = Owner.create_store(owner, %{"slug" => "nf-shop", "name" => "NF"})
+
+      assert {:error, :not_found} =
+               Owner.update_product(store, "00000000-0000-0000-0000-000000000000", %{"price" => 1})
+    end
+
+    test "invalid attrs return a changeset error" do
+      owner = insert_owner("+56988880015")
+      {:ok, store} = Owner.create_store(owner, %{"slug" => "inv-shop", "name" => "Inv"})
+      {:ok, product} = Owner.create_product(store, %{"name" => "X", "price" => 1000})
+
+      assert {:error, %Ecto.Changeset{}} =
+               Owner.update_product(store, product.id, %{"price" => -5})
+    end
+  end
+
+  describe "delete_product/2" do
+    test "deletes a product in the owner's store" do
+      owner = insert_owner("+56988880016")
+      {:ok, store} = Owner.create_store(owner, %{"slug" => "del-shop", "name" => "Del"})
+      {:ok, product} = Owner.create_product(store, %{"name" => "X", "price" => 1000})
+
+      assert {:ok, _} = Owner.delete_product(store, product.id)
+      assert Owner.list_products(store) == []
+    end
+
+    test "forbids deleting another owner's product" do
+      a = insert_owner("+56988880017")
+      b = insert_owner("+56988880018")
+      {:ok, sa} = Owner.create_store(a, %{"slug" => "a2-shop", "name" => "A"})
+      {:ok, sb} = Owner.create_store(b, %{"slug" => "b2-shop", "name" => "B"})
+      {:ok, product} = Owner.create_product(sa, %{"name" => "X", "price" => 1000})
+
+      assert {:error, :forbidden} = Owner.delete_product(sb, product.id)
+    end
+  end
+
+  describe "update_store/2" do
+    test "updates store settings" do
+      owner = insert_owner("+56988880019")
+      {:ok, store} = Owner.create_store(owner, %{"slug" => "set-shop", "name" => "Set"})
+
+      assert {:ok, updated} =
+               Owner.update_store(store, %{"name" => "Nuevo nombre", "city" => "Providencia"})
+
+      assert updated.name == "Nuevo nombre"
+      assert updated.city == "Providencia"
+    end
+
+    test "rejects an invalid slug" do
+      owner = insert_owner("+56988880020")
+      {:ok, store} = Owner.create_store(owner, %{"slug" => "valid-shop", "name" => "V"})
+
+      assert {:error, %Ecto.Changeset{}} =
+               Owner.update_store(store, %{"slug" => "BAD SLUG"})
+    end
+  end
 end

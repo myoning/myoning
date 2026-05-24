@@ -60,6 +60,41 @@ defmodule MyoningApi.Owner do
     |> Repo.all()
   end
 
+  @doc "Update a product the owner controls (forbidden/not_found if not theirs)."
+  def update_product(%Store{id: store_id}, product_id, attrs) do
+    case Repo.get(Product, product_id) do
+      %Product{store_id: ^store_id} = product ->
+        product |> Product.changeset(attrs) |> Repo.update()
+
+      %Product{} ->
+        {:error, :forbidden}
+
+      nil ->
+        {:error, :not_found}
+    end
+  end
+
+  @doc "Delete a product the owner controls."
+  def delete_product(%Store{id: store_id}, product_id) do
+    case Repo.get(Product, product_id) do
+      %Product{store_id: ^store_id} = product ->
+        Repo.delete(product)
+
+      %Product{} ->
+        {:error, :forbidden}
+
+      nil ->
+        {:error, :not_found}
+    end
+  end
+
+  @doc "Update the owner's store settings."
+  def update_store(%Store{} = store, attrs) do
+    store
+    |> Store.changeset(attrs)
+    |> Repo.update()
+  end
+
   @doc """
   Aggregate the owner's home view in one go: owner identity + their
   stores with simple counts. Drives the admin dashboard so the client
