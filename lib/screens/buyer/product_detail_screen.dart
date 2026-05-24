@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../data/models/product.dart';
 import '../../data/models/store.dart';
@@ -37,8 +38,10 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
   void initState() {
     super.initState();
     if (widget.product.hasVariants) {
-      selectedVariant = widget.product.variants
-          .firstWhere((v) => v.isDefault, orElse: () => widget.product.variants.first);
+      selectedVariant = widget.product.variants.firstWhere(
+        (v) => v.isDefault,
+        orElse: () => widget.product.variants.first,
+      );
     }
     if (widget.product.hasSlots) {
       selectedSlot = widget.product.pickupSlots.first;
@@ -53,9 +56,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
   Widget build(BuildContext context) {
     final p = widget.product;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(p.name, overflow: TextOverflow.ellipsis),
-      ),
+      appBar: AppBar(title: Text(p.name, overflow: TextOverflow.ellipsis)),
       body: SafeArea(
         bottom: false,
         child: ListView(
@@ -71,9 +72,10 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
-                        child: Text(p.name,
-                            style: MoType.display(22,
-                                weight: FontWeight.w600)),
+                        child: Text(
+                          p.name,
+                          style: MoType.display(22, weight: FontWeight.w600),
+                        ),
                       ),
                       MoStatusBadge(status: p.status),
                     ],
@@ -83,9 +85,10 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(clp(unitPrice),
-                          style: MoType.display(22,
-                              weight: FontWeight.w700)),
+                      Text(
+                        clp(unitPrice),
+                        style: MoType.display(22, weight: FontWeight.w700),
+                      ),
                       _Stepper(
                         value: qty,
                         max: p.stock > 0 ? p.stock : 1,
@@ -94,9 +97,12 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                     ],
                   ),
                   const SizedBox(height: MoSp.x4),
-                  Text(p.description,
-                      style: MoType.ui(13)
-                          .copyWith(color: MoColors.inkSoft, height: 1.5)),
+                  Text(
+                    p.description,
+                    style: MoType.ui(
+                      13,
+                    ).copyWith(color: MoColors.inkSoft, height: 1.5),
+                  ),
                   if (p.hasVariants) ...[
                     const SizedBox(height: MoSp.x5),
                     _SectionLabel('Tamaño'),
@@ -127,7 +133,12 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
       bottomNavigationBar: SafeArea(
         top: false,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(MoSp.x4, MoSp.x3, MoSp.x4, MoSp.x4),
+          padding: const EdgeInsets.fromLTRB(
+            MoSp.x4,
+            MoSp.x3,
+            MoSp.x4,
+            MoSp.x4,
+          ),
           decoration: const BoxDecoration(
             color: MoColors.cream,
             border: Border(top: BorderSide(color: MoColors.border)),
@@ -140,7 +151,9 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
             onPressed: p.status == MoStatus.soldout
                 ? null
                 : () {
-                    ref.read(cartProvider.notifier).add(
+                    ref
+                        .read(cartProvider.notifier)
+                        .add(
                           p,
                           variant: selectedVariant,
                           slot: selectedSlot,
@@ -153,7 +166,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                         duration: const Duration(seconds: 2),
                       ),
                     );
-                    Navigator.pop(context);
+                    context.pop();
                   },
           ),
         ),
@@ -168,9 +181,13 @@ class _SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(label.toUpperCase(),
-        style: MoType.ui(9, weight: FontWeight.w700)
-            .copyWith(color: MoColors.inkMuted, letterSpacing: 1.2));
+    return Text(
+      label.toUpperCase(),
+      style: MoType.ui(
+        9,
+        weight: FontWeight.w700,
+      ).copyWith(color: MoColors.inkMuted, letterSpacing: 1.2),
+    );
   }
 }
 
@@ -179,7 +196,11 @@ class _Stepper extends StatelessWidget {
   final int max;
   final ValueChanged<int> onChange;
 
-  const _Stepper({required this.value, required this.max, required this.onChange});
+  const _Stepper({
+    required this.value,
+    required this.max,
+    required this.onChange,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -189,17 +210,22 @@ class _Stepper extends StatelessWidget {
         borderRadius: BorderRadius.circular(MoR.md),
         color: MoColors.white,
       ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        _btn(Icons.remove, value > 1 ? () => onChange(value - 1) : null),
-        SizedBox(
-          width: 32,
-          child: Center(
-            child: Text('$value',
-                style: MoType.ui(14, weight: FontWeight.w700)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _btn(Icons.remove, value > 1 ? () => onChange(value - 1) : null),
+          SizedBox(
+            width: 32,
+            child: Center(
+              child: Text(
+                '$value',
+                style: MoType.ui(14, weight: FontWeight.w700),
+              ),
+            ),
           ),
-        ),
-        _btn(Icons.add, value < max ? () => onChange(value + 1) : null),
-      ]),
+          _btn(Icons.add, value < max ? () => onChange(value + 1) : null),
+        ],
+      ),
     );
   }
 
@@ -212,9 +238,11 @@ class _Stepper extends StatelessWidget {
         child: SizedBox(
           width: 36,
           height: 36,
-          child: Icon(icon,
-              size: 16,
-              color: onTap == null ? MoColors.inkMuted : MoColors.ink),
+          child: Icon(
+            icon,
+            size: 16,
+            color: onTap == null ? MoColors.inkMuted : MoColors.ink,
+          ),
         ),
       ),
     );
@@ -243,7 +271,9 @@ class _VariantPills extends StatelessWidget {
           onTap: v.inStock ? () => onSelect(v) : null,
           child: Container(
             padding: const EdgeInsets.symmetric(
-                horizontal: MoSp.x4, vertical: MoSp.x2),
+              horizontal: MoSp.x4,
+              vertical: MoSp.x2,
+            ),
             decoration: BoxDecoration(
               color: isSelected ? MoColors.caramelSoft : MoColors.white,
               border: Border.all(
@@ -256,12 +286,13 @@ class _VariantPills extends StatelessWidget {
               v.priceDelta == 0
                   ? v.name
                   : '${v.name} ${v.priceDelta > 0 ? '+' : '−'}${clp(v.priceDelta.abs())}',
-              style: MoType.ui(12,
-                      weight: isSelected ? FontWeight.w700 : FontWeight.w500)
-                  .copyWith(
-                color:
-                    isSelected ? MoColors.caramelDark : MoColors.ink,
-              ),
+              style:
+                  MoType.ui(
+                    12,
+                    weight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  ).copyWith(
+                    color: isSelected ? MoColors.caramelDark : MoColors.ink,
+                  ),
             ),
           ),
         );
@@ -296,7 +327,9 @@ class _SlotPills extends StatelessWidget {
             onTap: s.available ? () => onSelect(s) : null,
             child: Container(
               padding: const EdgeInsets.symmetric(
-                  horizontal: MoSp.x3, vertical: MoSp.x2),
+                horizontal: MoSp.x3,
+                vertical: MoSp.x2,
+              ),
               decoration: BoxDecoration(
                 color: isSelected ? MoColors.caramelSoft : MoColors.white,
                 border: Border.all(
@@ -309,15 +342,16 @@ class _SlotPills extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(s.dayLabel,
-                      style: MoType.ui(11, weight: FontWeight.w700)
-                          .copyWith(
-                              color: isSelected
-                                  ? MoColors.caramelDark
-                                  : MoColors.ink)),
-                  Text(s.hours,
-                      style: MoType.ui(11)
-                          .copyWith(color: MoColors.inkSoft)),
+                  Text(
+                    s.dayLabel,
+                    style: MoType.ui(11, weight: FontWeight.w700).copyWith(
+                      color: isSelected ? MoColors.caramelDark : MoColors.ink,
+                    ),
+                  ),
+                  Text(
+                    s.hours,
+                    style: MoType.ui(11).copyWith(color: MoColors.inkSoft),
+                  ),
                 ],
               ),
             ),
