@@ -60,6 +60,11 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
   Widget build(BuildContext context) {
     final cart = ref.watch(cartProvider);
     final storeSnap = ref.watch(storeProvider(widget.slug));
+    final store = storeSnap.valueOrNull?.data;
+    final phoneOk =
+        store != null &&
+        store.whatsappPhone.replaceAll(RegExp(r'\D'), '').isNotEmpty;
+    final canSend = store != null && !store.leadsExhausted && phoneOk;
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.85,
@@ -79,11 +84,17 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                  MoSp.x4, MoSp.x2, MoSp.x4, MoSp.x3),
+                MoSp.x4,
+                MoSp.x2,
+                MoSp.x4,
+                MoSp.x3,
+              ),
               child: Row(
                 children: [
-                  Text('Confirmar pedido',
-                      style: MoType.display(19, weight: FontWeight.w600)),
+                  Text(
+                    'Confirmar pedido',
+                    style: MoType.display(19, weight: FontWeight.w600),
+                  ),
                   const Spacer(),
                   IconButton(
                     icon: const Icon(Icons.close),
@@ -102,17 +113,13 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
                   TextField(
                     controller: nameCtl,
                     textCapitalization: TextCapitalization.words,
-                    decoration: const InputDecoration(
-                      hintText: 'Camila Rojas',
-                    ),
+                    decoration: const InputDecoration(hintText: 'Camila Rojas'),
                   ),
                   const SizedBox(height: MoSp.x4),
                   _label('Departamento'),
                   TextField(
                     controller: aptCtl,
-                    decoration: const InputDecoration(
-                      hintText: 'Dpto 808',
-                    ),
+                    decoration: const InputDecoration(hintText: 'Dpto 808'),
                   ),
                   const SizedBox(height: MoSp.x4),
                   _label('Mensaje (opcional)'),
@@ -134,36 +141,52 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Resumen',
-                            style: MoType.ui(11, weight: FontWeight.w700)
-                                .copyWith(
-                                    color: MoColors.inkMuted,
-                                    letterSpacing: 1.2)),
+                        Text(
+                          'Resumen',
+                          style: MoType.ui(11, weight: FontWeight.w700)
+                              .copyWith(
+                                color: MoColors.inkMuted,
+                                letterSpacing: 1.2,
+                              ),
+                        ),
                         const SizedBox(height: MoSp.x2),
                         for (final item in cart.items)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 4),
-                            child: Row(children: [
-                              Expanded(
-                                child: Text(
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
                                     '${item.qty}× ${item.displayName}',
-                                    style: MoType.ui(12)
-                                        .copyWith(color: MoColors.ink)),
-                              ),
-                              Text(clp(item.lineTotal),
-                                  style: MoType.ui(12,
-                                      weight: FontWeight.w600)),
-                            ]),
+                                    style: MoType.ui(
+                                      12,
+                                    ).copyWith(color: MoColors.ink),
+                                  ),
+                                ),
+                                Text(
+                                  clp(item.lineTotal),
+                                  style: MoType.ui(12, weight: FontWeight.w600),
+                                ),
+                              ],
+                            ),
                           ),
                         const Divider(height: MoSp.x4),
-                        Row(children: [
-                          Text('Total',
-                              style: MoType.ui(13, weight: FontWeight.w700)),
-                          const Spacer(),
-                          Text(clp(cart.subtotal),
-                              style: MoType.display(15,
-                                  weight: FontWeight.w700)),
-                        ]),
+                        Row(
+                          children: [
+                            Text(
+                              'Total',
+                              style: MoType.ui(13, weight: FontWeight.w700),
+                            ),
+                            const Spacer(),
+                            Text(
+                              clp(cart.subtotal),
+                              style: MoType.display(
+                                15,
+                                weight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
                       ],
                     ),
                   ),
@@ -176,14 +199,13 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
                 padding: const EdgeInsets.all(MoSp.x4),
                 decoration: const BoxDecoration(
                   color: MoColors.cream,
-                  border:
-                      Border(top: BorderSide(color: MoColors.border)),
+                  border: Border(top: BorderSide(color: MoColors.border)),
                 ),
                 child: MoButtonWA(
-                  label: 'Pedir por WhatsApp',
-                  onPressed: storeSnap.hasValue && storeSnap.value!.data != null
-                      ? () => _send(storeSnap.value!.data!, cart)
-                      : null,
+                  label: store != null && store.leadsExhausted
+                      ? 'Completa este mes'
+                      : 'Pedir por WhatsApp',
+                  onPressed: canSend ? () => _send(store, cart) : null,
                 ),
               ),
             ),
@@ -196,13 +218,39 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
   Widget _label(String l) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
-      child: Text(l,
-          style: MoType.ui(11, weight: FontWeight.w600)
-              .copyWith(color: MoColors.inkSoft)),
+      child: Text(
+        l,
+        style: MoType.ui(
+          11,
+          weight: FontWeight.w600,
+        ).copyWith(color: MoColors.inkSoft),
+      ),
     );
   }
 
   Future<void> _send(Store store, Cart cart) async {
+    // Backstops for the button guard: a store at its monthly lead cap is
+    // "completa", and a store with no WhatsApp number can't receive a pedido.
+    if (store.leadsExhausted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Esta tienda está completa este mes. Vuelve el primero del próximo.',
+          ),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return;
+    }
+    if (store.whatsappPhone.replaceAll(RegExp(r'\D'), '').isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Esta tienda aún no configuró su WhatsApp.'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return;
+    }
     final name = nameCtl.text.trim();
     final apt = aptCtl.text.trim();
     if (name.isEmpty || apt.isEmpty) {
@@ -214,21 +262,25 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
       );
       return;
     }
-    ref.read(buyerProfileProvider.notifier).save(BuyerProfile(name: name, apt: apt));
+    ref
+        .read(buyerProfileProvider.notifier)
+        .save(BuyerProfile(name: name, apt: apt));
 
-    final lines = StringBuffer()..writeln('Hola ${store.name.split(' ').last}! 👋');
+    final lines = StringBuffer()
+      ..writeln('Hola ${store.name.split(' ').last}! 👋');
     lines.writeln('Quiero hacer un pedido:');
     lines.writeln();
     for (final item in cart.items) {
-      lines.writeln('• ${item.qty}× ${item.displayName} · ${clp(item.lineTotal)}');
+      lines.writeln(
+        '• ${item.qty}× ${item.displayName} · ${clp(item.lineTotal)}',
+      );
     }
     lines.writeln();
     lines.writeln('Total: ${clp(cart.subtotal)}');
     lines.writeln();
-    final firstSlot = cart.items.firstWhere(
-      (i) => i.slot != null,
-      orElse: () => cart.items.first,
-    ).slot;
+    final firstSlot = cart.items
+        .firstWhere((i) => i.slot != null, orElse: () => cart.items.first)
+        .slot;
     if (firstSlot != null) {
       lines.writeln('Para retirar: ${firstSlot.dayLabel} · ${firstSlot.hours}');
     }
