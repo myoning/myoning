@@ -19,6 +19,7 @@ import '../../widgets/mo_status_badge.dart';
 import 'cart_sheet.dart';
 import 'empty_store.dart';
 import 'product_detail_screen.dart';
+import 'storefront_desktop.dart';
 
 class StorefrontScreen extends ConsumerStatefulWidget {
   final String slug;
@@ -34,191 +35,235 @@ class _StorefrontScreenState extends ConsumerState<StorefrontScreen> {
   @override
   Widget build(BuildContext context) {
     final storeSnap = ref.watch(storeProvider(widget.slug));
+
+    return storeSnap.when(
+      loading: () => const Scaffold(
+        backgroundColor: MoColors.cream,
+        body: _StorefrontShimmer(),
+      ),
+      error: (e, _) => Scaffold(
+        backgroundColor: MoColors.cream,
+        body: EmptyStore.notFound(slug: widget.slug),
+      ),
+      data: (snap) {
+        final store = snap.data;
+        if (store == null) {
+          return Scaffold(
+            backgroundColor: MoColors.cream,
+            body: EmptyStore.notFound(slug: widget.slug),
+          );
+        }
+        if (store.isPaused) {
+          return Scaffold(
+            backgroundColor: MoColors.cream,
+            body: EmptyStore.paused(store: store),
+          );
+        }
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth >= kStorefrontDesktopBreakpoint) {
+              return StorefrontDesktopView(store: store);
+            }
+            return _mobileScaffold(store);
+          },
+        );
+      },
+    );
+  }
+
+  Widget _mobileScaffold(Store store) {
     final productsSnap = ref.watch(productsProvider(widget.slug));
     final reviewsSnap = ref.watch(reviewsProvider(widget.slug));
     final cart = ref.watch(cartProvider);
 
     return Scaffold(
       backgroundColor: MoColors.cream,
-      body: storeSnap.when(
-        loading: _loading,
-        error: (e, _) => EmptyStore.notFound(slug: widget.slug),
-        data: (snap) {
-          final store = snap.data;
-          if (store == null) return EmptyStore.notFound(slug: widget.slug);
-          if (store.isPaused) return EmptyStore.paused(store: store);
-          return CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(child: _Header(store: store)),
-              SliverPersistentHeader(
-                pinned: true,
-                delegate: _TabsHeader(
-                  current: tab,
-                  reviewCount: store.reviewCount,
-                  onTap: (i) => setState(() => tab = i),
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(child: _Header(store: store)),
+          SliverPersistentHeader(
+            pinned: true,
+            delegate: _TabsHeader(
+              current: tab,
+              reviewCount: store.reviewCount,
+              onTap: (i) => setState(() => tab = i),
+            ),
+          ),
+          if (store.leadsExhausted)
+            SliverToBoxAdapter(child: _LeadsExhaustedBanner()),
+          if (tab == 0)
+            productsSnap.when(
+              loading: () => SliverPadding(
+                padding: const EdgeInsets.all(MoSp.x4),
+                sliver: SliverGrid(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: MoSp.x3,
+                    mainAxisSpacing: MoSp.x3,
+                    childAspectRatio: 0.74,
+                  ),
+                  delegate: SliverChildBuilderDelegate(
+                    (_, _) => MoShimmer.productCard(),
+                    childCount: 4,
+                  ),
                 ),
               ),
-              if (store.leadsExhausted)
-                SliverToBoxAdapter(child: _LeadsExhaustedBanner()),
-              if (tab == 0)
-                productsSnap.when(
-                  loading: () => SliverPadding(
-                    padding: const EdgeInsets.all(MoSp.x4),
-                    sliver: SliverGrid(
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: MoSp.x3,
-                        mainAxisSpacing: MoSp.x3,
-                        childAspectRatio: 0.74,
+              error: (e, _) =>
+                  const SliverToBoxAdapter(child: SizedBox.shrink()),
+              data: (snap) => snap.data.isEmpty
+                  ? SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: EmptyStore.noProducts(store: store),
+                    )
+                  : SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(
+                        MoSp.x4,
+                        MoSp.x4,
+                        MoSp.x4,
+                        120,
                       ),
-                      delegate: SliverChildBuilderDelegate(
-                        (_, _) => MoShimmer.productCard(),
-                        childCount: 4,
-                      ),
-                    ),
-                  ),
-                  error: (e, _) => const SliverToBoxAdapter(
-                      child: SizedBox.shrink()),
-                  data: (snap) => snap.data.isEmpty
-                      ? SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: EmptyStore.noProducts(store: store),
-                        )
-                      : SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(
-                              MoSp.x4, MoSp.x4, MoSp.x4, 120),
-                          sliver: SliverGrid(
-                            gridDelegate:
-                                const SliverGridDelegateWithFixedCrossAxisCount(
+                      sliver: SliverGrid(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 2,
                               crossAxisSpacing: MoSp.x3,
                               mainAxisSpacing: MoSp.x3,
                               childAspectRatio: 0.66,
                             ),
-                            delegate: SliverChildBuilderDelegate(
-                              (ctx, i) {
-                                final p = snap.data[i];
-                                return _ProductCard(
-                                  product: p,
-                                  disabled: store.leadsExhausted,
-                                  onTap: () =>
-                                      _openDetail(context, store, p),
-                                );
-                              },
-                              childCount: snap.data.length,
-                            ),
-                          ),
-                        ),
-                ),
-              if (tab == 1)
-                reviewsSnap.when(
-                  loading: () => const SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.all(MoSp.x4),
-                      child: Column(children: [
-                        SizedBox(height: 12),
-                      ]),
+                        delegate: SliverChildBuilderDelegate((ctx, i) {
+                          final p = snap.data[i];
+                          return _ProductCard(
+                            product: p,
+                            disabled: store.leadsExhausted,
+                            onTap: () => _openDetail(context, store, p),
+                          );
+                        }, childCount: snap.data.length),
+                      ),
                     ),
-                  ),
-                  error: (e, _) =>
-                      const SliverToBoxAdapter(child: SizedBox.shrink()),
-                  data: (snap) => SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(
-                        MoSp.x4, MoSp.x4, MoSp.x4, 120),
-                    sliver: SliverList(
-                      delegate: SliverChildBuilderDelegate(
-                        (ctx, i) {
-                          final r = snap.data[i];
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: MoSp.x3),
-                            child: MoCard(
-                              padding: const EdgeInsets.all(MoSp.x4),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(children: [
-                                    MoAvatar(
-                                      initials: r.authorInitials,
-                                      size: MoAvatarSize.small,
+            ),
+          if (tab == 1)
+            reviewsSnap.when(
+              loading: () => const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.all(MoSp.x4),
+                  child: Column(children: [SizedBox(height: 12)]),
+                ),
+              ),
+              error: (e, _) =>
+                  const SliverToBoxAdapter(child: SizedBox.shrink()),
+              data: (snap) => SliverPadding(
+                padding: const EdgeInsets.fromLTRB(
+                  MoSp.x4,
+                  MoSp.x4,
+                  MoSp.x4,
+                  120,
+                ),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate((ctx, i) {
+                    final r = snap.data[i];
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: MoSp.x3),
+                      child: MoCard(
+                        padding: const EdgeInsets.all(MoSp.x4),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                MoAvatar(
+                                  initials: r.authorInitials,
+                                  size: MoAvatarSize.small,
+                                ),
+                                const SizedBox(width: MoSp.x2),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        r.authorName,
+                                        style: MoType.ui(
+                                          13,
+                                          weight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      Text(
+                                        r.productName,
+                                        style: MoType.ui(
+                                          11,
+                                        ).copyWith(color: MoColors.inkMuted),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                MoStars(rating: r.rating.toDouble()),
+                              ],
+                            ),
+                            const SizedBox(height: MoSp.x3),
+                            Text(
+                              r.text,
+                              style: MoType.ui(
+                                13,
+                              ).copyWith(color: MoColors.inkSoft),
+                            ),
+                            if (r.reply != null) ...[
+                              const SizedBox(height: MoSp.x3),
+                              Container(
+                                padding: const EdgeInsets.all(MoSp.x3),
+                                decoration: BoxDecoration(
+                                  color: MoColors.creamSoft,
+                                  borderRadius: BorderRadius.circular(MoR.sm),
+                                ),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Icon(
+                                      Icons.reply,
+                                      size: 14,
+                                      color: MoColors.inkMuted,
                                     ),
                                     const SizedBox(width: MoSp.x2),
                                     Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(r.authorName,
-                                              style: MoType.ui(13,
-                                                  weight: FontWeight.w600)),
-                                          Text(r.productName,
-                                              style: MoType.ui(11).copyWith(
-                                                  color: MoColors.inkMuted)),
-                                        ],
-                                      ),
-                                    ),
-                                    MoStars(rating: r.rating.toDouble()),
-                                  ]),
-                                  const SizedBox(height: MoSp.x3),
-                                  Text(r.text,
-                                      style: MoType.ui(13).copyWith(
-                                          color: MoColors.inkSoft)),
-                                  if (r.reply != null) ...[
-                                    const SizedBox(height: MoSp.x3),
-                                    Container(
-                                      padding: const EdgeInsets.all(MoSp.x3),
-                                      decoration: BoxDecoration(
-                                        color: MoColors.creamSoft,
-                                        borderRadius:
-                                            BorderRadius.circular(MoR.sm),
-                                      ),
-                                      child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Icon(Icons.reply,
-                                              size: 14,
-                                              color: MoColors.inkMuted),
-                                          const SizedBox(width: MoSp.x2),
-                                          Expanded(
-                                            child: Text(r.reply!,
-                                                style: MoType.ui(12).copyWith(
-                                                    color: MoColors.inkSoft,
-                                                    fontStyle:
-                                                        FontStyle.italic)),
-                                          ),
-                                        ],
+                                      child: Text(
+                                        r.reply!,
+                                        style: MoType.ui(12).copyWith(
+                                          color: MoColors.inkSoft,
+                                          fontStyle: FontStyle.italic,
+                                        ),
                                       ),
                                     ),
                                   ],
-                                ],
+                                ),
                               ),
-                            ),
-                          );
-                        },
-                        childCount: snap.data.length,
+                            ],
+                          ],
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  }, childCount: snap.data.length),
                 ),
-              if (tab == 2)
-                SliverToBoxAdapter(child: _AboutTab(store: store)),
-            ],
-          );
-        },
+              ),
+            ),
+          if (tab == 2) SliverToBoxAdapter(child: _AboutTab(store: store)),
+        ],
       ),
-      bottomSheet: cart.isEmpty ? null : _CartCta(itemCount: cart.itemCount, total: cart.subtotal, slug: widget.slug),
+      bottomSheet: cart.isEmpty
+          ? null
+          : _CartCta(
+              itemCount: cart.itemCount,
+              total: cart.subtotal,
+              slug: widget.slug,
+            ),
     );
   }
 
   void _openDetail(BuildContext context, Store store, Product p) {
-    Navigator.push(context, MaterialPageRoute(
-      builder: (_) => ProductDetailScreen(store: store, product: p),
-    ));
-  }
-
-  Widget _loading() {
-    return const _StorefrontShimmer();
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ProductDetailScreen(store: store, product: p),
+      ),
+    );
   }
 }
 
@@ -235,49 +280,77 @@ class _Header extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [
-            MoAvatar(initials: initials(store.name), size: MoAvatarSize.large),
-            const SizedBox(width: MoSp.x3),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(store.name,
-                      style: MoType.display(22, weight: FontWeight.w600)),
-                  const SizedBox(height: 2),
-                  Row(children: [
-                    Icon(Icons.star, size: 13, color: MoColors.starGold),
-                    const SizedBox(width: 3),
-                    Text('${store.rating}',
-                        style: MoType.ui(11, weight: FontWeight.w600)),
-                    Text('  ·  ${store.salesCount} ventas  ·  ${store.yearsActive} años en el edificio',
-                        style: MoType.ui(11)
-                            .copyWith(color: MoColors.inkSoft)),
-                  ]),
-                ],
+          Row(
+            children: [
+              MoAvatar(
+                initials: initials(store.name),
+                size: MoAvatarSize.large,
               ),
-            ),
-          ]),
+              const SizedBox(width: MoSp.x3),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      store.name,
+                      style: MoType.display(22, weight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 2),
+                    Row(
+                      children: [
+                        Icon(Icons.star, size: 13, color: MoColors.starGold),
+                        const SizedBox(width: 3),
+                        Text(
+                          '${store.rating}',
+                          style: MoType.ui(11, weight: FontWeight.w600),
+                        ),
+                        Text(
+                          '  ·  ${store.salesCount} ventas  ·  ${store.yearsActive} años en el edificio',
+                          style: MoType.ui(
+                            11,
+                          ).copyWith(color: MoColors.inkSoft),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: MoSp.x3),
-          Text(store.description,
-              style: MoType.ui(13).copyWith(color: MoColors.inkSoft)),
+          Text(
+            store.description,
+            style: MoType.ui(13).copyWith(color: MoColors.inkSoft),
+          ),
           const SizedBox(height: MoSp.x3),
           Container(
             padding: const EdgeInsets.symmetric(
-                horizontal: MoSp.x3, vertical: 4),
+              horizontal: MoSp.x3,
+              vertical: 4,
+            ),
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.55),
               borderRadius: BorderRadius.circular(MoR.pill),
             ),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.location_on_outlined, size: 12,
-                  color: MoColors.inkSoft),
-              const SizedBox(width: 4),
-              Text('${store.building} · ${store.city}',
-                  style: MoType.ui(11, weight: FontWeight.w500).copyWith(
-                      color: MoColors.inkSoft)),
-            ]),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.location_on_outlined,
+                  size: 12,
+                  color: MoColors.inkSoft,
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  '${store.building} · ${store.city}',
+                  style: MoType.ui(
+                    11,
+                    weight: FontWeight.w500,
+                  ).copyWith(color: MoColors.inkSoft),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -319,7 +392,9 @@ class _TabsHeader extends SliverPersistentHeaderDelegate {
             onTap: () => onTap(i),
             child: Container(
               padding: const EdgeInsets.symmetric(
-                  horizontal: MoSp.x3, vertical: MoSp.x2),
+                horizontal: MoSp.x3,
+                vertical: MoSp.x2,
+              ),
               margin: const EdgeInsets.only(right: MoSp.x2),
               decoration: BoxDecoration(
                 color: active ? MoColors.caramelSoft : Colors.transparent,
@@ -327,13 +402,13 @@ class _TabsHeader extends SliverPersistentHeaderDelegate {
               ),
               child: Text(
                 labels[i],
-                style: MoType.ui(12,
-                        weight: active
-                            ? FontWeight.w700
-                            : FontWeight.w500)
-                    .copyWith(
-                  color: active ? MoColors.caramelDark : MoColors.inkSoft,
-                ),
+                style:
+                    MoType.ui(
+                      12,
+                      weight: active ? FontWeight.w700 : FontWeight.w500,
+                    ).copyWith(
+                      color: active ? MoColors.caramelDark : MoColors.inkSoft,
+                    ),
               ),
             ),
           );
@@ -354,16 +429,18 @@ class _LeadsExhaustedBanner extends StatelessWidget {
         color: MoColors.warnBg,
         borderRadius: BorderRadius.circular(MoR.md),
       ),
-      child: Row(children: [
-        const Text('⏳', style: TextStyle(fontSize: 18)),
-        const SizedBox(width: MoSp.x2),
-        Expanded(
-          child: Text(
-            'Esta tienda está completa este mes. Vuelve el primero del mes que viene.',
-            style: MoType.ui(12).copyWith(color: MoColors.warnInk),
+      child: Row(
+        children: [
+          const Text('⏳', style: TextStyle(fontSize: 18)),
+          const SizedBox(width: MoSp.x2),
+          Expanded(
+            child: Text(
+              'Esta tienda está completa este mes. Vuelve el primero del mes que viene.',
+              style: MoType.ui(12).copyWith(color: MoColors.warnInk),
+            ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -412,10 +489,12 @@ class _ProductCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(product.name,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: MoType.ui(13, weight: FontWeight.w600)),
+                  Text(
+                    product.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: MoType.ui(13, weight: FontWeight.w600),
+                  ),
                   const SizedBox(height: 4),
                   // Badge above the price avoids the cramped row on
                   // narrow cards. Default `available` doesn't get a badge —
@@ -424,9 +503,10 @@ class _ProductCard extends StatelessWidget {
                     MoStatusBadge(status: product.status),
                     const SizedBox(height: 4),
                   ],
-                  Text(clp(product.price),
-                      style:
-                          MoType.display(15, weight: FontWeight.w700)),
+                  Text(
+                    clp(product.price),
+                    style: MoType.display(15, weight: FontWeight.w700),
+                  ),
                 ],
               ),
             ),
@@ -441,7 +521,11 @@ class _CartCta extends ConsumerWidget {
   final int itemCount;
   final int total;
   final String slug;
-  const _CartCta({required this.itemCount, required this.total, required this.slug});
+  const _CartCta({
+    required this.itemCount,
+    required this.total,
+    required this.slug,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -462,11 +546,13 @@ class _CartCta extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text('Ver carrito · $itemCount items'),
-                Text(clp(total),
-                    style:
-                        MoType.display(14, weight: FontWeight.w700).copyWith(
-                      color: MoColors.white,
-                    )),
+                Text(
+                  clp(total),
+                  style: MoType.display(
+                    14,
+                    weight: FontWeight.w700,
+                  ).copyWith(color: MoColors.white),
+                ),
               ],
             ),
           ),
@@ -489,19 +575,22 @@ class _AboutTab extends StatelessWidget {
         children: [
           Text('Sobre', style: MoType.display(17, weight: FontWeight.w600)),
           const SizedBox(height: MoSp.x3),
-          Text(store.bio,
-              style: MoType.ui(13, weight: FontWeight.w400)
-                  .copyWith(color: MoColors.inkSoft, height: 1.5)),
+          Text(
+            store.bio,
+            style: MoType.ui(
+              13,
+              weight: FontWeight.w400,
+            ).copyWith(color: MoColors.inkSoft, height: 1.5),
+          ),
           const SizedBox(height: MoSp.x5),
-          _aboutSection('Atención',
-              'Días: ${store.openingDays.join(', ')}\nHorario de retiro: ${store.pickupHours}'),
+          _aboutSection(
+            'Atención',
+            'Días: ${store.openingDays.join(', ')}\nHorario de retiro: ${store.pickupHours}',
+          ),
           const SizedBox(height: MoSp.x4),
           _aboutSection('Política', store.policy),
           const SizedBox(height: MoSp.x6),
-          TextButton(
-            onPressed: () {},
-            child: const Text('Reportar tienda'),
-          ),
+          TextButton(onPressed: () {}, child: const Text('Reportar tienda')),
         ],
       ),
     );
@@ -511,9 +600,13 @@ class _AboutTab extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title.toUpperCase(),
-            style: MoType.ui(9, weight: FontWeight.w700)
-                .copyWith(color: MoColors.inkMuted, letterSpacing: 1.2)),
+        Text(
+          title.toUpperCase(),
+          style: MoType.ui(
+            9,
+            weight: FontWeight.w700,
+          ).copyWith(color: MoColors.inkMuted, letterSpacing: 1.2),
+        ),
         const SizedBox(height: 6),
         Text(body, style: MoType.ui(13).copyWith(color: MoColors.inkSoft)),
       ],
@@ -526,43 +619,51 @@ class _StorefrontShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(slivers: [
-      SliverToBoxAdapter(
-        child: Container(
-          color: MoColors.caramelSoft,
-          padding: const EdgeInsets.fromLTRB(
-              MoSp.x4, MoSp.x6, MoSp.x4, MoSp.x4),
-          child: Row(children: [
-            MoShimmer.circle(size: 48),
-            const SizedBox(width: MoSp.x3),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  MoShimmer.line(width: 200, height: 18),
-                  const SizedBox(height: MoSp.x2),
-                  MoShimmer.line(width: 140, height: 11),
-                ],
-              ),
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Container(
+            color: MoColors.caramelSoft,
+            padding: const EdgeInsets.fromLTRB(
+              MoSp.x4,
+              MoSp.x6,
+              MoSp.x4,
+              MoSp.x4,
             ),
-          ]),
-        ),
-      ),
-      SliverPadding(
-        padding: const EdgeInsets.all(MoSp.x4),
-        sliver: SliverGrid(
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: MoSp.x3,
-            mainAxisSpacing: MoSp.x3,
-            childAspectRatio: 0.74,
+            child: Row(
+              children: [
+                MoShimmer.circle(size: 48),
+                const SizedBox(width: MoSp.x3),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      MoShimmer.line(width: 200, height: 18),
+                      const SizedBox(height: MoSp.x2),
+                      MoShimmer.line(width: 140, height: 11),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
-          delegate: SliverChildBuilderDelegate(
-            (_, _) => MoShimmer.productCard(),
-            childCount: 4,
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.all(MoSp.x4),
+          sliver: SliverGrid(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: MoSp.x3,
+              mainAxisSpacing: MoSp.x3,
+              childAspectRatio: 0.74,
+            ),
+            delegate: SliverChildBuilderDelegate(
+              (_, _) => MoShimmer.productCard(),
+              childCount: 4,
+            ),
           ),
         ),
-      ),
-    ]);
+      ],
+    );
   }
 }

@@ -49,9 +49,18 @@ class SplashScreen extends StatelessWidget {
                   style: MoType.ui(14)
                       .copyWith(color: MoColors.inkSoft)),
               const Spacer(),
+              Text('¿Quieres pedir algo rico cerca tuyo, o vender lo que haces?',
+                  textAlign: TextAlign.center,
+                  style: MoType.ui(13).copyWith(color: MoColors.inkSoft)),
+              const SizedBox(height: MoSp.x4),
               ElevatedButton(
+                onPressed: () => context.go('/tiendas'),
+                child: const Text('Vitrinear tiendas'),
+              ),
+              const SizedBox(height: MoSp.x3),
+              OutlinedButton(
                 onPressed: () => context.go('/login'),
-                child: const Text('Entrar / crear mi tienda'),
+                child: const Text('Crear mi tienda'),
               ),
             ],
           ),

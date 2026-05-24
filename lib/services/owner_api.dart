@@ -157,6 +157,35 @@ class OwnerApi {
     if (res.statusCode == 201) return (error: null);
     return (error: (res.data?['error'] as String?) ?? 'unknown_error');
   }
+
+  /// PATCH /api/owner/stores/:id/products/:productId — edit any product field.
+  Future<({String? error})> updateProduct(
+      String storeId, String productId, Map<String, dynamic> fields) async {
+    final res = await _authedDio().patch<Map<String, dynamic>>(
+      '/api/owner/stores/$storeId/products/$productId',
+      data: fields,
+    );
+    if (res.statusCode == 200) return (error: null);
+    return (error: (res.data?['error'] as String?) ?? 'unknown_error');
+  }
+
+  /// DELETE /api/owner/stores/:id/products/:productId
+  Future<({String? error})> deleteProduct(
+      String storeId, String productId) async {
+    final res = await _authedDio()
+        .delete<dynamic>('/api/owner/stores/$storeId/products/$productId');
+    if (res.statusCode == 204 || res.statusCode == 200) return (error: null);
+    return (error: 'unknown_error');
+  }
+
+  /// PATCH /api/owner/stores/:id — edit store settings.
+  Future<({String? error})> updateStore(
+      String storeId, Map<String, dynamic> fields) async {
+    final res = await _authedDio()
+        .patch<Map<String, dynamic>>('/api/owner/stores/$storeId', data: fields);
+    if (res.statusCode == 200) return (error: null);
+    return (error: (res.data?['error'] as String?) ?? 'unknown_error');
+  }
 }
 
 final ownerApiProvider = Provider<OwnerApi>((ref) => OwnerApi(ref));
