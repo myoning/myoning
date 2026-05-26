@@ -5,9 +5,11 @@ defmodule MyoningApi.Owner do
   """
 
   import Ecto.Query, warn: false
-  alias MyoningApi.Repo
+  alias MyoningApi.{Plans, Repo, Slug}
   alias MyoningApi.Storefront.{Store, Product}
   alias MyoningApi.Auth.Owner
+
+  @slug_quarantine_days 30
 
   @doc "Stores belonging to this owner."
   def list_stores(%Owner{id: owner_id}) do
@@ -44,11 +46,22 @@ defmodule MyoningApi.Owner do
 
   @doc "Add a product to the owner's store."
   def create_product(%Store{} = store, attrs) do
-    attrs = Map.put(attrs, "store_id", store.id)
+    if product_limit_reached?(store) do
+      {:error, :plan_limit}
+    else
+      attrs = Map.put(attrs, "store_id", store.id)
 
-    %Product{}
-    |> Product.changeset(attrs)
-    |> Repo.insert()
+      %Product{}
+      |> Product.changeset(attrs)
+      |> Repo.insert()
+    end
+  end
+
+  defp product_limit_reached?(%Store{} = store) do
+    case Plans.product_limit(store.tier) do
+      :infinity -> false
+      max -> Repo.aggregate(from(p in Product, where: p.store_id == ^store.id), :count) >= max
+    end
   end
 
   @doc "Visible products for the owner's store."
@@ -93,6 +106,85 @@ defmodule MyoningApi.Owner do
     store
     |> Store.owner_changeset(attrs)
     |> Repo.update()
+  end
+
+  @doc """
+  Set a store's plan tier (privileged — never cast from owner input). Also syncs
+  the monthly contact cap to the tier. In prod this is reached only through a
+  paid flow; on staging, the free one-click upgrade calls it (gated by
+  `Plans.free_upgrade_enabled?/0`).
+  """
+  def set_tier(%Store{} = store, tier) do
+    if Plans.valid?(tier) do
+      store
+      |> Ecto.Changeset.change(tier: tier, leads_cap: Plans.leads_cap(tier))
+      |> Repo.update()
+    else
+      {:error, :invalid_tier}
+    end
+  end
+
+  @doc """
+  Change a store's public slug.
+
+    * Renaming sends the old slug into a 30-day "moving" window (reserved +
+      redirecting), then it frees for reuse.
+    * You can always bounce back to your slug that's still in its window.
+    * A brand-new (third) slug is only allowed after 30 days without changes.
+
+  Orders are unaffected — they reference the store id, not the slug. Returns
+  `{:ok, store}` or `{:error, :unchanged | :invalid | :taken | :cooldown}`.
+  """
+  def change_slug(%Store{} = store, raw_slug) do
+    new = Slug.slugify(raw_slug)
+    now = DateTime.utc_now() |> DateTime.truncate(:second)
+
+    cond do
+      new == store.slug -> {:error, :unchanged}
+      not Store.valid_slug?(new) -> {:error, :invalid}
+      bounce?(store, new, now) -> apply_slug(store, new, store.slug, now)
+      slug_taken?(new, store, now) -> {:error, :taken}
+      not stable?(store, now) -> {:error, :cooldown}
+      true -> apply_slug(store, new, store.slug, now)
+    end
+  end
+
+  defp bounce?(%Store{former_slug: f, former_slug_until: u}, new, now),
+    do: f == new and not is_nil(u) and DateTime.compare(u, now) == :gt
+
+  defp stable?(%Store{slug_changed_at: nil}, _now), do: true
+
+  defp stable?(%Store{slug_changed_at: at}, now),
+    do: DateTime.diff(now, at, :second) >= @slug_quarantine_days * 86_400
+
+  defp slug_taken?(slug, %Store{id: self_id}, now) do
+    from(s in Store,
+      where:
+        s.id != ^self_id and
+          (s.slug == ^slug or (s.former_slug == ^slug and s.former_slug_until > ^now))
+    )
+    |> Repo.exists?()
+  end
+
+  defp apply_slug(store, new_current, new_former, now) do
+    until = DateTime.add(now, @slug_quarantine_days * 86_400, :second)
+
+    store
+    |> Ecto.Changeset.change(
+      slug: new_current,
+      former_slug: new_former,
+      former_slug_until: until,
+      slug_changed_at: now
+    )
+    |> Ecto.Changeset.unique_constraint(:slug)
+    |> Repo.update()
+    |> case do
+      {:ok, updated} ->
+        {:ok, updated}
+
+      {:error, %Ecto.Changeset{errors: errors}} ->
+        if Keyword.has_key?(errors, :slug), do: {:error, :taken}, else: {:error, :invalid}
+    end
   end
 
   @doc """

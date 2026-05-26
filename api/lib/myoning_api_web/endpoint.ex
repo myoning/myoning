@@ -8,7 +8,10 @@ defmodule MyoningApiWeb.Endpoint do
     store: :cookie,
     key: "_myoning_api_key",
     signing_salt: "qIBgheS4",
-    same_site: "Lax"
+    same_site: "Lax",
+    # Persist ~1 year so a buyer's per-device order history (and an owner's
+    # login) survive closing the browser — no account needed.
+    max_age: 60 * 60 * 24 * 365
   ]
 
   socket "/live", Phoenix.LiveView.Socket,

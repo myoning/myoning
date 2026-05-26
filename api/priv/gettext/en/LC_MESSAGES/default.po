@@ -1,0 +1,1190 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: lib/myoning_api_web/live/directory_live.ex:86
+#, elixir-autogen, elixir-format
+msgid "%{count} tienda"
+msgid_plural "%{count} tiendas"
+msgstr[0] "%{count} store"
+msgstr[1] "%{count} stores"
+
+#: lib/myoning_api_web/live/directory_live.ex:87
+#: lib/myoning_api_web/live/storefront_live.ex:312
+#, elixir-autogen, elixir-format
+msgid "%{count} venta"
+msgid_plural "%{count} ventas"
+msgstr[0] "%{count} sale"
+msgstr[1] "%{count} sales"
+
+#: lib/myoning_api_web/live/directory_live.ex:400
+#, elixir-autogen, elixir-format
+msgid "Abierta"
+msgstr "Open"
+
+#: lib/myoning_api_web/live/directory_live.ex:82
+#, elixir-autogen, elixir-format
+msgid "Abiertas ahora"
+msgstr "Open now"
+
+#: lib/myoning_api_web/live/directory_live.ex:357
+#, elixir-autogen, elixir-format
+msgid "Arma tu tienda y comparte tu link →"
+msgstr "Build your store and share your link →"
+
+#: lib/myoning_api_web/live/directory_live.ex:245
+#, elixir-autogen, elixir-format
+msgid "Buscar tienda, producto, barrio…"
+msgstr "Search stores, products, neighborhoods…"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:200
+#: lib/myoning_api_web/live/directory_live.ex:200
+#, elixir-autogen, elixir-format
+msgid "Categoría"
+msgstr "Category"
+
+#: lib/myoning_api_web/live/directory_live.ex:346
+#, elixir-autogen, elixir-format
+msgid "Cerca tuyo"
+msgstr "Near you"
+
+#: lib/myoning_api_web/live/directory_live.ex:290
+#, elixir-autogen, elixir-format
+msgid "Esta semana"
+msgstr "This week"
+
+#: lib/myoning_api_web/live/directory_live.ex:272
+#, elixir-autogen, elixir-format
+msgid "Limpiar"
+msgstr "Clear"
+
+#: lib/myoning_api_web/live/directory_live.ex:290
+#, elixir-autogen, elixir-format
+msgid "Lo más pedido en tu zona"
+msgstr "Most ordered in your area"
+
+#: lib/myoning_api_web/live/cart_live.ex:88
+#: lib/myoning_api_web/live/directory_live.ex:235
+#: lib/myoning_api_web/live/my_orders_live.ex:21
+#: lib/myoning_api_web/live/my_orders_live.ex:43
+#: lib/myoning_api_web/live/storefront_live.ex:100
+#, elixir-autogen, elixir-format
+msgid "Mis pedidos"
+msgstr "My orders"
+
+#: lib/myoning_api_web/live/directory_live.ex:275
+#, elixir-autogen, elixir-format
+msgid "No encontramos tiendas con eso."
+msgstr "No stores match that."
+
+#: lib/myoning_api_web/live/directory_live.ex:300
+#, elixir-autogen, elixir-format
+msgid "Por barrio"
+msgstr "By neighborhood"
+
+#: lib/myoning_api_web/live/directory_live.ex:324
+#, elixir-autogen, elixir-format
+msgid "Por categoría"
+msgstr "By category"
+
+#: lib/myoning_api_web/live/directory_live.ex:83
+#, elixir-autogen, elixir-format
+msgid "Sin gluten"
+msgstr "Gluten-free"
+
+#: lib/myoning_api_web/live/directory_live.ex:346
+#, elixir-autogen, elixir-format
+msgid "Todas las tiendas"
+msgstr "All stores"
+
+#: lib/myoning_api_web/live/directory_live.ex:211
+#, elixir-autogen, elixir-format
+msgid "Todavía no hay tiendas en esta categoría."
+msgstr "No stores in this category yet."
+
+#: lib/myoning_api_web/live/directory_live.ex:285
+#, elixir-autogen, elixir-format
+msgid "Todavía no hay tiendas publicadas."
+msgstr "No stores published yet."
+
+#: lib/myoning_api_web/live/directory_live.ex:300
+#, elixir-autogen, elixir-format
+msgid "Tu barrio primero"
+msgstr "Your neighborhood first"
+
+#: lib/myoning_api_web/live/directory_live.ex:84
+#, elixir-autogen, elixir-format
+msgid "Vegana"
+msgstr "Vegan"
+
+#: lib/myoning_api_web/live/directory_live.ex:27
+#: lib/myoning_api_web/live/directory_live.ex:226
+#: lib/myoning_api_web/live/my_orders_live.ex:40
+#: lib/myoning_api_web/live/storefront_live.ex:94
+#, elixir-autogen, elixir-format
+msgid "Vitrina"
+msgstr "Showcase"
+
+#: lib/myoning_api_web/live/directory_live.ex:196
+#: lib/myoning_api_web/live/storefront_live.ex:81
+#, elixir-autogen, elixir-format
+msgid "Volver a la vitrina"
+msgstr "Back to the showcase"
+
+#: lib/myoning_api_web/live/directory_live.ex:228
+#, elixir-autogen, elixir-format
+msgid "¿Qué está horneando tu barrio?"
+msgstr "What's your neighborhood baking?"
+
+#: lib/myoning_api_web/live/directory_live.ex:324
+#, elixir-autogen, elixir-format
+msgid "¿Qué te late?"
+msgstr "What sounds good?"
+
+#: lib/myoning_api_web/live/directory_live.ex:356
+#, elixir-autogen, elixir-format
+msgid "¿Vendes algo rico?"
+msgstr "Sell something tasty?"
+
+#: lib/myoning_api_web/live/storefront_live.ex:315
+#, elixir-autogen, elixir-format
+msgid "%{count} año en el edificio"
+msgid_plural "%{count} años en el edificio"
+msgstr[0] "%{count} year in the building"
+msgstr[1] "%{count} years in the building"
+
+#: lib/myoning_api_web/format.ex:155
+#, elixir-autogen, elixir-format
+msgid "%{count} día"
+msgid_plural "%{count} días"
+msgstr[0] "%{count} day"
+msgstr[1] "%{count} days"
+
+#: lib/myoning_api_web/format.ex:156
+#, elixir-autogen, elixir-format
+msgid "%{count} hora"
+msgid_plural "%{count} horas"
+msgstr[0] "%{count} hour"
+msgstr[1] "%{count} hours"
+
+#: lib/myoning_api_web/live/storefront_live.ex:317
+#, elixir-autogen, elixir-format
+msgid "%{count} ítem"
+msgid_plural "%{count} ítems"
+msgstr[0] "%{count} item"
+msgstr[1] "%{count} items"
+
+#: lib/myoning_api_web/format.ex:149
+#, elixir-autogen, elixir-format
+msgid "%{days} y %{hours}"
+msgstr "%{days} and %{hours}"
+
+#: lib/myoning_api_web/format.ex:116
+#: lib/myoning_api_web/live/admin/products_live.ex:22
+#, elixir-autogen, elixir-format
+msgid "Agotado"
+msgstr "Sold out"
+
+#: lib/myoning_api_web/live/product_live.ex:71
+#, elixir-autogen, elixir-format
+msgid "Agregado: %{name}"
+msgstr "Added: %{name}"
+
+#: lib/myoning_api_web/live/product_live.ex:175
+#, elixir-autogen, elixir-format
+msgid "Agregar al carrito"
+msgstr "Add to cart"
+
+#: lib/myoning_api_web/live/storefront_live.ex:181
+#, elixir-autogen, elixir-format
+msgid "Atención"
+msgstr "Hours"
+
+#: lib/myoning_api_web/live/my_orders_live.ex:47
+#, elixir-autogen, elixir-format
+msgid "Aún no has hecho pedidos."
+msgstr "You haven't placed any orders yet."
+
+#: lib/myoning_api_web/live/storefront_live.ex:157
+#, elixir-autogen, elixir-format
+msgid "Aún no hay reseñas. ¡Sé la primera en pedir!"
+msgstr "No reviews yet. Be the first to order!"
+
+#: lib/myoning_api_web/format.ex:130
+#, elixir-autogen, elixir-format
+msgid "Cancelado"
+msgstr "Cancelled"
+
+#: lib/myoning_api_web/live/product_live.ex:158
+#, elixir-autogen, elixir-format
+msgid "Cantidad"
+msgstr "Quantity"
+
+#: lib/myoning_api_web/live/cart_live.ex:17
+#, elixir-autogen, elixir-format
+msgid "Carrito"
+msgstr "Cart"
+
+#: lib/myoning_api_web/format.ex:126
+#, elixir-autogen, elixir-format
+msgid "Confirmado"
+msgstr "Confirmed"
+
+#: lib/myoning_api_web/live/product_live.ex:135
+#, elixir-autogen, elixir-format
+msgid "Cuándo retirar"
+msgstr "When to pick up"
+
+#: lib/myoning_api_web/live/storefront_live.ex:182
+#, elixir-autogen, elixir-format
+msgid "Días:"
+msgstr "Days:"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:269
+#: lib/myoning_api_web/live/cart_live.ex:112
+#, elixir-autogen, elixir-format
+msgid "Eliminar"
+msgstr "Remove"
+
+#: lib/myoning_api_web/format.ex:127
+#, elixir-autogen, elixir-format
+msgid "En espera de pago"
+msgstr "Awaiting payment"
+
+#: lib/myoning_api_web/format.ex:129
+#, elixir-autogen, elixir-format
+msgid "Entregado"
+msgstr "Delivered"
+
+#: lib/myoning_api_web/live/product_live.ex:27
+#, elixir-autogen, elixir-format
+msgid "Ese producto no existe."
+msgstr "That product doesn't exist."
+
+#: lib/myoning_api_web/live/storefront_live.ex:147
+#, elixir-autogen, elixir-format
+msgid "Esta tienda aún no tiene productos publicados."
+msgstr "This store hasn't published any products yet."
+
+#: lib/myoning_api_web/live/storefront_live.ex:141
+#, elixir-autogen, elixir-format
+msgid "Esta tienda está completa este mes. Vuelve el primero del mes que viene."
+msgstr "This store is full this month. Come back on the first of next month."
+
+#: lib/myoning_api_web/live/storefront_live.ex:38
+#: lib/myoning_api_web/live/storefront_live.ex:67
+#, elixir-autogen, elixir-format
+msgid "Esta tienda se mudó"
+msgstr "This store moved"
+
+#: lib/myoning_api_web/live/storefront_live.ex:70
+#, elixir-autogen, elixir-format
+msgid "Este enlace dejará de funcionar en"
+msgstr "This link will stop working in"
+
+#: lib/myoning_api_web/live/my_orders_live.ex:49
+#, elixir-autogen, elixir-format
+msgid "Explorar tiendas"
+msgstr "Explore stores"
+
+#: lib/myoning_api_web/live/storefront_live.ex:190
+#, elixir-autogen, elixir-format
+msgid "Hecho con 🧡 en"
+msgstr "Made with 🧡 in"
+
+#: lib/myoning_api_web/live/storefront_live.ex:183
+#, elixir-autogen, elixir-format
+msgid "Horario de retiro:"
+msgstr "Pickup hours:"
+
+#: lib/myoning_api_web/live/storefront_live.ex:76
+#, elixir-autogen, elixir-format
+msgid "Ir a la tienda →"
+msgstr "Go to the store →"
+
+#: lib/myoning_api_web/format.ex:128
+#, elixir-autogen, elixir-format
+msgid "Listo para retirar"
+msgstr "Ready for pickup"
+
+#: lib/myoning_api_web/live/cart_live.ex:125
+#, elixir-autogen, elixir-format
+msgid "Mensaje para la tienda (opcional)"
+msgstr "Message for the store (optional)"
+
+#: lib/myoning_api_web/live/cart_live.ex:142
+#, elixir-autogen, elixir-format
+msgid "Pedir por WhatsApp"
+msgstr "Order via WhatsApp"
+
+#: lib/myoning_api_web/format.ex:125
+#: lib/myoning_api_web/format.ex:131
+#, elixir-autogen, elixir-format
+msgid "Pendiente"
+msgstr "Pending"
+
+#: lib/myoning_api_web/live/storefront_live.ex:185
+#, elixir-autogen, elixir-format
+msgid "Política"
+msgstr "Policy"
+
+#: lib/myoning_api_web/format.ex:117
+#: lib/myoning_api_web/live/admin/products_live.ex:23
+#, elixir-autogen, elixir-format
+msgid "Por encargo"
+msgstr "Made to order"
+
+#: lib/myoning_api_web/live/product_live.ex:178
+#, elixir-autogen, elixir-format
+msgid "Producto agotado"
+msgstr "Out of stock"
+
+#: lib/myoning_api_web/components/admin_components.ex:63
+#: lib/myoning_api_web/live/admin/products_live.ex:182
+#: lib/myoning_api_web/live/storefront_live.ex:132
+#, elixir-autogen, elixir-format
+msgid "Productos"
+msgstr "Products"
+
+#: lib/myoning_api_web/format.ex:115
+#: lib/myoning_api_web/live/admin/products_live.ex:21
+#, elixir-autogen, elixir-format
+msgid "Quedan pocas"
+msgstr "Few left"
+
+#: lib/myoning_api_web/live/cart_live.ex:64
+#, elixir-autogen, elixir-format
+msgid "Registramos tu pedido 🎉 Te seguirán por WhatsApp."
+msgstr "We saved your order 🎉 They'll follow up on WhatsApp."
+
+#: lib/myoning_api_web/live/storefront_live.ex:186
+#, elixir-autogen, elixir-format
+msgid "Reportar tienda"
+msgstr "Report store"
+
+#: lib/myoning_api_web/live/storefront_live.ex:133
+#, elixir-autogen, elixir-format
+msgid "Reseñas (%{count})"
+msgstr "Reviews (%{count})"
+
+#: lib/myoning_api_web/live/storefront_live.ex:134
+#: lib/myoning_api_web/live/storefront_live.ex:179
+#, elixir-autogen, elixir-format
+msgid "Sobre"
+msgstr "About"
+
+#: lib/myoning_api_web/live/cart_live.ex:116
+#, elixir-autogen, elixir-format
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#: lib/myoning_api_web/live/product_live.ex:113
+#, elixir-autogen, elixir-format
+msgid "Tamaño"
+msgstr "Size"
+
+#: lib/myoning_api_web/live/admin/orders_live.ex:82
+#: lib/myoning_api_web/live/my_orders_live.ex:78
+#, elixir-autogen, elixir-format
+msgid "Total"
+msgstr "Total"
+
+#: lib/myoning_api_web/live/cart_live.ex:86
+#, elixir-autogen, elixir-format
+msgid "Tu carrito"
+msgstr "Your cart"
+
+#: lib/myoning_api_web/live/cart_live.ex:93
+#, elixir-autogen, elixir-format
+msgid "Tu carrito está vacío."
+msgstr "Your cart is empty."
+
+#: lib/myoning_api_web/live/my_orders_live.ex:44
+#, elixir-autogen, elixir-format
+msgid "Tus pedidos desde este dispositivo — no necesitas cuenta."
+msgstr "Your orders from this device — no account needed."
+
+#: lib/myoning_api_web/live/storefront_live.ex:202
+#, elixir-autogen, elixir-format
+msgid "Ver carrito"
+msgstr "View cart"
+
+#: lib/myoning_api_web/live/cart_live.ex:95
+#, elixir-autogen, elixir-format
+msgid "Ver los productos"
+msgstr "See the products"
+
+#: lib/myoning_api_web/live/storefront_live.ex:69
+#, elixir-autogen, elixir-format
+msgid "ahora vive en otro link."
+msgstr "now lives at another link."
+
+#: lib/myoning_api_web/format.ex:151
+#, elixir-autogen, elixir-format
+msgid "menos de una hora"
+msgstr "less than an hour"
+
+#: lib/myoning_api/plans.ex:62
+#, elixir-autogen, elixir-format
+msgid "1.000 contactos al mes"
+msgstr "1,000 contacts per month"
+
+#: lib/myoning_api/plans.ex:46
+#, elixir-autogen, elixir-format
+msgid "10.000 contactos al mes"
+msgstr "10,000 contacts per month"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:207
+#, elixir-autogen, elixir-format
+msgid "A este número llegan los pedidos."
+msgstr "Orders arrive at this number."
+
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:38
+#, elixir-autogen, elixir-format
+msgid "Acabamos de enviarte un código. Espera unos segundos."
+msgstr "We just sent you a code. Wait a few seconds."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:198
+#, elixir-autogen, elixir-format
+msgid "Agrega tu primer producto con su foto y precio."
+msgstr "Add your first product with its photo and price."
+
+#: lib/myoning_api_web/components/admin_components.ex:69
+#: lib/myoning_api_web/live/admin/settings_live.ex:25
+#: lib/myoning_api_web/live/admin/settings_live.ex:132
+#, elixir-autogen, elixir-format
+msgid "Ajustes"
+msgstr "Settings"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:140
+#, elixir-autogen, elixir-format
+msgid "Aquí te llegan los pedidos de tus clientes."
+msgstr "This is where your customers' orders arrive."
+
+#: lib/myoning_api_web/live/admin/metrics_live.ex:90
+#, elixir-autogen, elixir-format
+msgid "Años en el edificio"
+msgstr "Years in the building"
+
+#: lib/myoning_api_web/live/admin/orders_live.ex:55
+#, elixir-autogen, elixir-format
+msgid "Aún no hay pedidos"
+msgstr "No orders yet"
+
+#: lib/myoning_api_web/live/admin/dashboard_live.ex:40
+#, elixir-autogen, elixir-format
+msgid "Aún no tienes una tienda"
+msgstr "You don't have a store yet"
+
+#: lib/myoning_api_web/live/admin/metrics_live.ex:87
+#, elixir-autogen, elixir-format
+msgid "Calificación"
+msgstr "Rating"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:137
+#, elixir-autogen, elixir-format
+msgid "Cambiar"
+msgstr "Change"
+
+#: lib/myoning_api_web/live/admin/metrics_live.ex:77
+#, elixir-autogen, elixir-format
+msgid "Cambiar a %{tier}"
+msgstr "Switch to %{tier}"
+
+#: lib/myoning_api_web/live/admin/orders_live.ex:94
+#, elixir-autogen, elixir-format
+msgid "Cambio inusual: ¿marcar el pedido como %{status}?"
+msgstr "Unusual change: mark the order as %{status}?"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:361
+#: lib/myoning_api_web/live/admin/settings_live.ex:137
+#, elixir-autogen, elixir-format
+msgid "Cancelar"
+msgstr "Cancel"
+
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:83
+#, elixir-autogen, elixir-format
+msgid "Cerraste sesión."
+msgstr "You signed out."
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:131
+#: lib/myoning_api_web/live/admin/settings_live.ex:203
+#, elixir-autogen, elixir-format
+msgid "Comuna"
+msgstr "District"
+
+#: lib/myoning_api/plans.ex:63
+#, elixir-autogen, elixir-format
+msgid "Con sello “Hecho con myoning”"
+msgstr "With “Made with myoning” badge"
+
+#: lib/myoning_api_web/live/admin/metrics_live.ex:89
+#, elixir-autogen, elixir-format
+msgid "Contactos este mes"
+msgstr "Contacts this month"
+
+#: lib/myoning_api/plans.ex:54
+#, elixir-autogen, elixir-format
+msgid "Contactos ilimitados"
+msgstr "Unlimited contacts"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:21
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:87
+#, elixir-autogen, elixir-format
+msgid "Crea tu tienda"
+msgstr "Create your store"
+
+#: lib/myoning_api_web/live/admin/dashboard_live.ex:41
+#, elixir-autogen, elixir-format
+msgid "Crea tu vitrina en un minuto y empieza a recibir pedidos por WhatsApp."
+msgstr "Set up your storefront in a minute and start taking orders on WhatsApp."
+
+#: lib/myoning_api_web/live/admin/dashboard_live.ex:47
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:155
+#, elixir-autogen, elixir-format
+msgid "Crear mi tienda"
+msgstr "Create my store"
+
+#: lib/myoning_api_web/live/admin/orders_live.ex:56
+#, elixir-autogen, elixir-format
+msgid "Cuando un cliente pida por WhatsApp desde tu tienda, el pedido aparecerá aquí."
+msgstr "When a customer orders via WhatsApp from your store, it will show up here."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:320
+#, elixir-autogen, elixir-format
+msgid "Cuéntale al cliente qué es"
+msgstr "Tell the customer what it is"
+
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:29
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:58
+#, elixir-autogen, elixir-format
+msgid "Código"
+msgstr "Code"
+
+#: lib/myoning_api_web/controllers/owner_session_html.ex:77
+#, elixir-autogen, elixir-format
+msgid "Código de 6 dígitos"
+msgstr "6-digit code"
+
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:57
+#, elixir-autogen, elixir-format
+msgid "Código incorrecto o expirado. Pídelo de nuevo si hace falta."
+msgstr "Wrong or expired code. Request a new one if needed."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:320
+#, elixir-autogen, elixir-format
+msgid "Descripción"
+msgstr "Description"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:146
+#: lib/myoning_api_web/live/admin/settings_live.ex:199
+#, elixir-autogen, elixir-format
+msgid "Descripción corta"
+msgstr "Short description"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:20
+#, elixir-autogen, elixir-format
+msgid "Disponible"
+msgstr "Available"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:124
+#, elixir-autogen, elixir-format
+msgid "Disponible ✓"
+msgstr "Available ✓"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:210
+#, elixir-autogen, elixir-format
+msgid "Días de atención"
+msgstr "Open days"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:132
+#: lib/myoning_api_web/live/admin/settings_live.ex:204
+#, elixir-autogen, elixir-format
+msgid "Edificio / sector"
+msgstr "Building / area"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:260
+#, elixir-autogen, elixir-format
+msgid "Editar"
+msgstr "Edit"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:297
+#, elixir-autogen, elixir-format
+msgid "Editar producto"
+msgstr "Edit product"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:312
+#, elixir-autogen, elixir-format
+msgid "Ej: Empanada de pino"
+msgstr "e.g. Beef empanada"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:235
+#, elixir-autogen, elixir-format
+msgid "Ej: Encargos con 24h de anticipación."
+msgstr "e.g. Orders with 24h notice."
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:99
+#, elixir-autogen, elixir-format
+msgid "Ej: Las tortas de Vero"
+msgstr "e.g. Vero's cakes"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:200
+#, elixir-autogen, elixir-format
+msgid "Ej: Panadería, Velas, Sushi"
+msgstr "e.g. Bakery, Candles, Sushi"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:131
+#: lib/myoning_api_web/live/admin/settings_live.ex:203
+#, elixir-autogen, elixir-format
+msgid "Ej: Providencia"
+msgstr "e.g. Providencia"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:132
+#: lib/myoning_api_web/live/admin/settings_live.ex:204
+#, elixir-autogen, elixir-format
+msgid "Ej: Torre A"
+msgstr "e.g. Tower A"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:128
+#, elixir-autogen, elixir-format
+msgid "Ej: Tortas, Velas, Sushi"
+msgstr "e.g. Cakes, Candles, Sushi"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:89
+#, elixir-autogen, elixir-format
+msgid "En un minuto tienes tu vitrina con un link para compartir por WhatsApp."
+msgstr "In a minute you'll have your storefront with a link to share on WhatsApp."
+
+#: lib/myoning_api_web/controllers/owner_session_html.ex:13
+#, elixir-autogen, elixir-format
+msgid "Entra a tu tienda"
+msgstr "Enter your store"
+
+#: lib/myoning_api_web/controllers/owner_session_html.ex:95
+#, elixir-autogen, elixir-format
+msgid "Entrar"
+msgstr "Sign in"
+
+#: lib/myoning_api_web/controllers/owner_session_html.ex:40
+#, elixir-autogen, elixir-format
+msgid "Entrar como tienda demo (sin código)"
+msgstr "Enter as a demo store (no code)"
+
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:68
+#, elixir-autogen, elixir-format
+msgid "Entraste como tienda demo (SOLO STG)."
+msgstr "You're in as a demo store (STAGING ONLY)."
+
+#: lib/myoning_api_web/controllers/owner_session_html.ex:72
+#, elixir-autogen, elixir-format
+msgid "Enviamos un código a %{phone}."
+msgstr "We sent a code to %{phone}."
+
+#: lib/myoning_api_web/controllers/owner_session_html.ex:33
+#, elixir-autogen, elixir-format
+msgid "Enviar código"
+msgstr "Send code"
+
+#: lib/myoning_api_web/live/admin/metrics_live.ex:28
+#: lib/myoning_api_web/live/admin/orders_live.ex:31
+#: lib/myoning_api_web/live/admin/products_live.ex:53
+#: lib/myoning_api_web/live/admin/settings_live.ex:35
+#, elixir-autogen, elixir-format
+msgid "Esa tienda no es tuya."
+msgstr "That store isn't yours."
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:118
+#, elixir-autogen, elixir-format
+msgid "Ese link ya está en uso, prueba otro."
+msgstr "That link is already taken, try another."
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:96
+#, elixir-autogen, elixir-format
+msgid "Ese link ya está en uso. Prueba otro."
+msgstr "That link is already taken. Try another."
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:91
+#, elixir-autogen, elixir-format
+msgid "Ese ya es tu link."
+msgstr "That's already your link."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:319
+#, elixir-autogen, elixir-format
+msgid "Estado"
+msgstr "Status"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:232
+#, elixir-autogen, elixir-format
+msgid "Etiquetas"
+msgstr "Tags"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:375
+#, elixir-autogen, elixir-format
+msgid "Formato no permitido (usa JPG, PNG o WebP)."
+msgstr "Format not allowed (use JPG, PNG or WebP)."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:323
+#, elixir-autogen, elixir-format
+msgid "Foto"
+msgstr "Photo"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:326
+#, elixir-autogen, elixir-format
+msgid "Foto actual"
+msgstr "Current photo"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:176
+#: lib/myoning_api_web/live/admin/settings_live.ex:178
+#, elixir-autogen, elixir-format
+msgid "Foto de la tienda"
+msgstr "Store photo"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:58
+#, elixir-autogen, elixir-format
+msgid "Guardamos los cambios."
+msgstr "We saved your changes."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:364
+#: lib/myoning_api_web/live/admin/settings_live.ex:157
+#, elixir-autogen, elixir-format
+msgid "Guardar"
+msgstr "Save"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:239
+#, elixir-autogen, elixir-format
+msgid "Guardar cambios"
+msgstr "Save changes"
+
+#: lib/myoning_api/plans.ex:61
+#, elixir-autogen, elixir-format
+msgid "Hasta 10 productos"
+msgstr "Up to 10 products"
+
+#: lib/myoning_api/plans.ex:45
+#, elixir-autogen, elixir-format
+msgid "Hasta 50 productos"
+msgstr "Up to 50 products"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:227
+#, elixir-autogen, elixir-format
+msgid "Horario de retiro"
+msgstr "Pickup hours"
+
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:33
+#, elixir-autogen, elixir-format
+msgid "Ingresa un número válido con código de país, ej: +56 9 1234 5678."
+msgstr "Enter a valid number with country code, e.g. +56 9 1234 5678."
+
+#: lib/myoning_api_web/owner_auth.ex:69
+#, elixir-autogen, elixir-format
+msgid "Inicia sesión para entrar a tu panel."
+msgstr "Sign in to access your dashboard."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:337
+#, elixir-autogen, elixir-format
+msgid "JPG, PNG o WebP · máx 6 MB"
+msgstr "JPG, PNG or WebP · max 6 MB"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:373
+#, elixir-autogen, elixir-format
+msgid "La imagen pesa más de 6 MB."
+msgstr "The image is larger than 6 MB."
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:94
+#, elixir-autogen, elixir-format
+msgid "Link inválido: usa minúsculas, números y guiones (algunos nombres están reservados)."
+msgstr "Invalid link: use lowercase, numbers and hyphens (some names are reserved)."
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:199
+#, elixir-autogen, elixir-format
+msgid "Lo que aparece bajo el nombre."
+msgstr "What appears under the name."
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:148
+#, elixir-autogen, elixir-format
+msgid "Lo que aparece bajo tu nombre"
+msgstr "What appears under your name"
+
+#: lib/myoning_api_web/live/admin/dashboard_live.ex:12
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:82
+#, elixir-autogen, elixir-format
+msgid "Mi panel"
+msgstr "My dashboard"
+
+#: lib/myoning_api_web/live/admin/dashboard_live.ex:19
+#, elixir-autogen, elixir-format
+msgid "Mis tiendas"
+msgstr "My stores"
+
+#: lib/myoning_api_web/components/admin_components.ex:66
+#: lib/myoning_api_web/live/admin/metrics_live.ex:20
+#: lib/myoning_api_web/live/admin/metrics_live.ex:53
+#, elixir-autogen, elixir-format
+msgid "Métricas"
+msgstr "Metrics"
+
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:73
+#, elixir-autogen, elixir-format
+msgid "No encontramos esa tienda demo."
+msgstr "We couldn't find that demo store."
+
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:43
+#, elixir-autogen, elixir-format
+msgid "No pudimos enviar el código. Intenta de nuevo en un momento."
+msgstr "We couldn't send the code. Try again in a moment."
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:194
+#, elixir-autogen, elixir-format
+msgid "No pudimos subir esa imagen (usa JPG, PNG o WebP, máx 6 MB)."
+msgstr "We couldn't upload that image (use JPG, PNG or WebP, max 6 MB)."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:376
+#, elixir-autogen, elixir-format
+msgid "No pudimos subir esa imagen."
+msgstr "We couldn't upload that image."
+
+#: lib/myoning_api_web/live/admin/orders_live.ex:42
+#, elixir-autogen, elixir-format
+msgid "No se pudo actualizar el pedido."
+msgstr "Couldn't update the order."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:104
+#, elixir-autogen, elixir-format
+msgid "No se pudo actualizar."
+msgstr "Couldn't update."
+
+#: lib/myoning_api_web/live/admin/metrics_live.ex:43
+#, elixir-autogen, elixir-format
+msgid "No se pudo cambiar el plan."
+msgstr "Couldn't change the plan."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:111
+#, elixir-autogen, elixir-format
+msgid "No se pudo eliminar."
+msgstr "Couldn't delete."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:151
+#, elixir-autogen, elixir-format
+msgid "No se pudo guardar."
+msgstr "Couldn't save."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:312
+#, elixir-autogen, elixir-format
+msgid "Nombre"
+msgstr "Name"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:198
+#, elixir-autogen, elixir-format
+msgid "Nombre de la tienda"
+msgstr "Store name"
+
+#: lib/myoning_api_web/live/admin/dashboard_live.ex:27
+#, elixir-autogen, elixir-format
+msgid "Nueva"
+msgstr "New"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:86
+#, elixir-autogen, elixir-format
+msgid "Nueva tienda"
+msgstr "New store"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:191
+#, elixir-autogen, elixir-format
+msgid "Nuevo"
+msgstr "New"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:205
+#: lib/myoning_api_web/live/admin/products_live.ex:297
+#, elixir-autogen, elixir-format
+msgid "Nuevo producto"
+msgstr "New product"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:24
+#: lib/myoning_api_web/live/admin/products_live.ex:251
+#, elixir-autogen, elixir-format
+msgid "Oculto"
+msgstr "Hidden"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:99
+#, elixir-autogen, elixir-format
+msgid "Para un link nuevo debes esperar 30 días desde tu último cambio. (Sí puedes volver a tu link anterior.)"
+msgstr "For a brand-new link you must wait 30 days since your last change. (You can still go back to your previous link.)"
+
+#: lib/myoning_api_web/live/admin/orders_live.ex:41
+#, elixir-autogen, elixir-format
+msgid "Pedido actualizado."
+msgstr "Order updated."
+
+#: lib/myoning_api_web/components/admin_components.ex:60
+#: lib/myoning_api_web/live/admin/metrics_live.ex:84
+#: lib/myoning_api_web/live/admin/orders_live.ex:25
+#: lib/myoning_api_web/live/admin/orders_live.ex:52
+#, elixir-autogen, elixir-format
+msgid "Pedidos"
+msgstr "Orders"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:106
+#, elixir-autogen, elixir-format
+msgid "Personalizar"
+msgstr "Customize"
+
+#: lib/myoning_api_web/live/admin/metrics_live.ex:40
+#, elixir-autogen, elixir-format
+msgid "Plan cambiado a %{tier} (SOLO STG)."
+msgstr "Plan changed to %{tier} (STAGING ONLY)."
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:235
+#, elixir-autogen, elixir-format
+msgid "Política de pedidos"
+msgstr "Order policy"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:315
+#, elixir-autogen, elixir-format
+msgid "Precio (CLP)"
+msgstr "Price (CLP)"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:145
+#, elixir-autogen, elixir-format
+msgid "Producto actualizado."
+msgstr "Product updated."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:120
+#, elixir-autogen, elixir-format
+msgid "Producto creado."
+msgstr "Product created."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:110
+#, elixir-autogen, elixir-format
+msgid "Producto eliminado."
+msgstr "Product deleted."
+
+#: lib/myoning_api/plans.ex:53
+#, elixir-autogen, elixir-format
+msgid "Productos ilimitados"
+msgstr "Unlimited products"
+
+#: lib/myoning_api_web/live/admin/metrics_live.ex:85
+#, elixir-autogen, elixir-format
+msgid "Productos visibles"
+msgstr "Visible products"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:161
+#, elixir-autogen, elixir-format
+msgid "Puedes volver a un link anterior cuando quieras; para uno totalmente nuevo, 30 días entre cambios."
+msgstr "You can return to a previous link anytime; for a brand-new one, 30 days between changes."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:348
+#: lib/myoning_api_web/live/admin/settings_live.ex:190
+#, elixir-autogen, elixir-format
+msgid "Quitar"
+msgstr "Remove"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:328
+#: lib/myoning_api_web/live/admin/settings_live.ex:180
+#, elixir-autogen, elixir-format
+msgid "Quitar foto"
+msgstr "Remove photo"
+
+#: lib/myoning_api_web/live/admin/metrics_live.ex:88
+#, elixir-autogen, elixir-format
+msgid "Reseñas"
+msgstr "Reviews"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:51
+#: lib/myoning_api_web/live/admin/settings_live.ex:61
+#, elixir-autogen, elixir-format
+msgid "Revisa los campos marcados."
+msgstr "Check the marked fields."
+
+#: lib/myoning_api_web/controllers/owner_session_html.ex:72
+#, elixir-autogen, elixir-format
+msgid "Revisa tu WhatsApp"
+msgstr "Check your WhatsApp"
+
+#: lib/myoning_api_web/live/admin/dashboard_live.ex:34
+#, elixir-autogen, elixir-format
+msgid "Salir"
+msgstr "Sign out"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:185
+#, elixir-autogen, elixir-format
+msgid "Se muestra como tu logo. JPG, PNG o WebP · máx 6 MB"
+msgstr "Shown as your logo. JPG, PNG or WebP · max 6 MB"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:233
+#, elixir-autogen, elixir-format
+msgid "Separadas por coma. Ej: singluten, vegana"
+msgstr "Comma-separated. e.g. glutenfree, vegan"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:197
+#, elixir-autogen, elixir-format
+msgid "Sin productos todavía"
+msgstr "No products yet"
+
+#: lib/myoning_api/plans.ex:47
+#: lib/myoning_api/plans.ex:55
+#, elixir-autogen, elixir-format
+msgid "Sin sello"
+msgstr "No watermark"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:236
+#, elixir-autogen, elixir-format
+msgid "Sobre ti"
+msgstr "About you"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:114
+#, elixir-autogen, elixir-format
+msgid "Solo minúsculas, números y guiones."
+msgstr "Lowercase, numbers and hyphens only."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:374
+#, elixir-autogen, elixir-format
+msgid "Solo una foto a la vez."
+msgstr "Only one photo at a time."
+
+#: lib/myoning_api_web/live/admin/products_live.ex:316
+#, elixir-autogen, elixir-format
+msgid "Stock"
+msgstr "Stock"
+
+#: lib/myoning_api_web/controllers/owner_session_html.ex:13
+#, elixir-autogen, elixir-format
+msgid "Te enviamos un código por WhatsApp."
+msgstr "We'll send you a code on WhatsApp."
+
+#: lib/myoning_api/plans.ex:56
+#, elixir-autogen, elixir-format
+msgid "Todo lo de Gold + extras"
+msgstr "Everything in Gold + extras"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:104
+#: lib/myoning_api_web/live/admin/settings_live.ex:135
+#, elixir-autogen, elixir-format
+msgid "Tu link"
+msgstr "Your link"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:83
+#, elixir-autogen, elixir-format
+msgid "Tu link ahora es myoning.com/%{slug}"
+msgstr "Your link is now myoning.com/%{slug}"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:166
+#, elixir-autogen, elixir-format
+msgid "Tu link anterior"
+msgstr "Your previous link"
+
+#: lib/myoning_api_web/controllers/owner_session_html.ex:17
+#, elixir-autogen, elixir-format
+msgid "Tu número de WhatsApp"
+msgstr "Your WhatsApp number"
+
+#: lib/myoning_api_web/live/admin/metrics_live.ex:55
+#, elixir-autogen, elixir-format
+msgid "Tu plan"
+msgstr "Your plan"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:130
+#, elixir-autogen, elixir-format
+msgid "Tu plan %{tier} permite hasta %{limit} productos. Mejóralo en Métricas para agregar más."
+msgstr "Your %{tier} plan allows up to %{limit} products. Upgrade it in Metrics to add more."
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:106
+#, elixir-autogen, elixir-format
+msgid "Usar automático"
+msgstr "Use automatic"
+
+#: lib/myoning_api_web/controllers/owner_session_html.ex:99
+#, elixir-autogen, elixir-format
+msgid "Usar otro número"
+msgstr "Use another number"
+
+#: lib/myoning_api/plans.ex:48
+#, elixir-autogen, elixir-format
+msgid "Variantes y horarios de retiro"
+msgstr "Variants and pickup slots"
+
+#: lib/myoning_api_web/live/admin/metrics_live.ex:86
+#, elixir-autogen, elixir-format
+msgid "Ventas"
+msgstr "Sales"
+
+#: lib/myoning_api_web/live/admin/metrics_live.ex:97
+#, elixir-autogen, elixir-format
+msgid "Ver todos los pedidos"
+msgstr "See all orders"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:251
+#, elixir-autogen, elixir-format
+msgid "Visible"
+msgstr "Visible"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:357
+#, elixir-autogen, elixir-format
+msgid "Visible en la tienda"
+msgstr "Visible in the store"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:169
+#, elixir-autogen, elixir-format
+msgid "Volver a"
+msgstr "Back to"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:138
+#: lib/myoning_api_web/live/admin/settings_live.ex:207
+#, elixir-autogen, elixir-format
+msgid "WhatsApp para pedidos"
+msgstr "WhatsApp for orders"
+
+#: lib/myoning_api_web/live/admin/metrics_live.ex:66
+#, elixir-autogen, elixir-format
+msgid "cambiar de plan sin cobrar"
+msgstr "change plan without charging"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:114
+#: lib/myoning_api_web/live/admin/settings_live.ex:151
+#, elixir-autogen, elixir-format
+msgid "mi-tienda"
+msgstr "my-store"
+
+#: lib/myoning_api_web/live/admin/settings_live.ex:167
+#, elixir-autogen, elixir-format
+msgid "redirige aquí por"
+msgstr "redirects here for"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:110
+#, elixir-autogen, elixir-format
+msgid "tu-tienda"
+msgstr "your-store"
+
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:52
+#, elixir-autogen, elixir-format
+msgid "¡Hola de nuevo!"
+msgstr "Welcome back!"
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:44
+#, elixir-autogen, elixir-format
+msgid "¡Tu tienda está lista! Ahora agrega tus productos."
+msgstr "Your store is ready! Now add your products."
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:96
+#, elixir-autogen, elixir-format
+msgid "¿Cómo se llama tu tienda?"
+msgstr "What's your store called?"
+
+#: lib/myoning_api_web/live/admin/products_live.ex:266
+#, elixir-autogen, elixir-format
+msgid "¿Eliminar \"%{name}\"? No se puede deshacer."
+msgstr "Delete \"%{name}\"? This can't be undone."
+
+#: lib/myoning_api_web/live/admin/onboarding_live.ex:128
+#, elixir-autogen, elixir-format
+msgid "¿Qué vendes?"
+msgstr "What do you sell?"

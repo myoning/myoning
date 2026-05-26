@@ -4,6 +4,9 @@ import Config
 # known as HSTS. If you have a health check endpoint, you may want to exclude it below.
 # Note `:force_ssl` is required to be set at compile-time.
 config :myoning_api, MyoningApiWeb.Endpoint,
+  # Serve content-hashed asset URLs (app-<hash>.css) from phx.digest, so every
+  # build produces new URLs no browser/CDN can have cached — "always fresh".
+  cache_static_manifest: "priv/static/cache_manifest.json",
   force_ssl: [
     rewrite_on: [:x_forwarded_proto],
     exclude: [

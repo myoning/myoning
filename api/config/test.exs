@@ -43,3 +43,8 @@ config :myoning_api, :rate_limits,
   otp_phone_per_day: {1_000_000, 86_400},
   otp_global_per_hour: {1_000_000, 3600},
   public_reads: {1_000_000, 60}
+
+# Exercise the SOLO-STG dev-login by default; a dedicated test flips it off to
+# assert the production guard (404).
+config :myoning_api, :allow_dev_login, true
+config :myoning_api, :allow_free_upgrade, true

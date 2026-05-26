@@ -13,6 +13,8 @@ defmodule MyoningApi.Factory do
 
   alias MyoningApi.Repo
 
+  alias MyoningApi.Auth.Owner
+
   alias MyoningApi.Storefront.{
     Store,
     Product,
@@ -23,6 +25,15 @@ defmodule MyoningApi.Factory do
 
   @doc "A unique positive integer, for collision-free slugs/names."
   def uniq, do: System.unique_integer([:positive])
+
+  def insert_owner(overrides \\ %{}) do
+    n = uniq()
+    phone = "+569" <> String.pad_leading(Integer.to_string(rem(n, 100_000_000)), 8, "0")
+
+    %Owner{}
+    |> Owner.changeset(Map.merge(%{phone_e164: phone}, Map.new(overrides)))
+    |> Repo.insert!()
+  end
 
   def insert_store(overrides \\ %{}) do
     n = uniq()

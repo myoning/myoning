@@ -18,13 +18,24 @@ defmodule MyoningApi.Storefront.Store do
     field :sales_count, :integer, default: 0
     field :years_active, :integer, default: 0
     field :bg_color, :string, default: "#F5E1C8"
+    field :image_url, :string
     field :is_paused, :boolean, default: false
     field :leads_used, :integer, default: 0
     field :leads_cap, :integer, default: 1000
+    field :tier, :string, default: "silver"
     field :opening_days, {:array, :string}, default: []
     field :pickup_hours, :string
     field :policy, :string
     field :bio, :string
+    field :category, :string
+    field :tags, {:array, :string}, default: []
+
+    # Slug history for the "moving" (mudanza) flow: when a store renames, its
+    # old slug stays reserved + redirecting until `former_slug_until`, then
+    # frees. `slug_changed_at` gates adopting a brand-new (third) slug.
+    field :former_slug, :string
+    field :former_slug_until, :utc_datetime
+    field :slug_changed_at, :utc_datetime
 
     belongs_to :owner, MyoningApi.Auth.Owner
 
@@ -36,8 +47,9 @@ defmodule MyoningApi.Storefront.Store do
 
   @required ~w(slug name)a
   @optional ~w(emoji description city building whatsapp_phone rating review_count
-               sales_count years_active bg_color is_paused leads_used leads_cap
-               opening_days pickup_hours policy bio owner_id)a
+               sales_count years_active bg_color image_url is_paused leads_used leads_cap tier
+               opening_days pickup_hours policy bio category tags owner_id
+               former_slug former_slug_until slug_changed_at)a
 
   # Fields an authenticated owner is allowed to set on their own store. This is
   # deliberately a strict subset of @optional: trust/plan fields (rating,
@@ -46,8 +58,31 @@ defmodule MyoningApi.Storefront.Store do
   # limits. `owner_id` is also excluded — it's assigned server-side from the
   # session (see `MyoningApi.Owner.create_store/2`), never from client input,
   # so an owner can neither claim someone else's store nor give theirs away.
-  @owner_editable ~w(slug name emoji description city building whatsapp_phone
-                     opening_days pickup_hours policy bio)a
+  @owner_editable ~w(slug name emoji description city building whatsapp_phone image_url
+                     opening_days pickup_hours policy bio category tags)a
+
+  # Slugs that collide with app routes or are reserved for grouping pages
+  # (e.g. /category/:slug). A store can't claim these, otherwise /<slug> would be
+  # shadowed or ambiguous.
+  @reserved_slugs ~w(stores store orders order cart category admin login logout session dev-login new products product metrics settings hello health api assets fonts images uploads dev live robots favicon p)
+
+  @slug_format ~r/^[a-z0-9][a-z0-9-]*[a-z0-9]?$/
+
+  @doc "True if a slug is well-formed and not reserved (uniqueness checked separately)."
+  def valid_slug?(slug) when is_binary(slug),
+    do: String.length(slug) in 2..64 and Regex.match?(@slug_format, slug) and slug not in @reserved_slugs
+
+  def valid_slug?(_), do: false
+
+  @doc "The reserved-slug list (route words + grouping namespaces)."
+  def reserved_slugs, do: @reserved_slugs
+
+  @doc "True while the store's previous slug is still in its redirect window."
+  def former_active?(%__MODULE__{former_slug: f, former_slug_until: u})
+      when is_binary(f) and not is_nil(u),
+      do: DateTime.compare(u, DateTime.utc_now()) == :gt
+
+  def former_active?(_), do: false
 
   def changeset(store, attrs) do
     store
@@ -69,9 +104,9 @@ defmodule MyoningApi.Storefront.Store do
   defp validate(changeset) do
     changeset
     |> validate_required(@required)
-    |> validate_format(:slug, ~r/^[a-z0-9][a-z0-9-]*[a-z0-9]?$/,
-      message: "must be lowercase letters, digits, hyphens")
+    |> validate_format(:slug, @slug_format, message: "must be lowercase letters, digits, hyphens")
     |> validate_length(:slug, min: 2, max: 64)
+    |> validate_exclusion(:slug, @reserved_slugs, message: "ese nombre está reservado")
     |> unique_constraint(:slug)
   end
 end

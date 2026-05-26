@@ -27,6 +27,7 @@ defmodule MyoningApiWeb.ConnCase do
       # Import conveniences for testing with connections
       import Plug.Conn
       import Phoenix.ConnTest
+      import Phoenix.LiveViewTest
       import MyoningApiWeb.ConnCase
     end
   end
@@ -47,6 +48,16 @@ defmodule MyoningApiWeb.ConnCase do
 
     jwt = MyoningApi.Auth.Token.sign(owner.id)
     conn = Plug.Conn.put_req_header(conn, "authorization", "Bearer #{jwt}")
+    {conn, owner}
+  end
+
+  @doc """
+  Put an owner into the session cookie (LiveView admin auth) and return
+  `{conn, owner}`. Creates an owner when one isn't passed.
+  """
+  def log_in_owner_session(conn, owner \\ nil) do
+    owner = owner || MyoningApi.Factory.insert_owner()
+    conn = Plug.Test.init_test_session(conn, %{"owner_id" => owner.id})
     {conn, owner}
   end
 end

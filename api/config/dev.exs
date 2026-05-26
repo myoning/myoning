@@ -4,7 +4,7 @@ import Config
 config :myoning_api, MyoningApi.Repo,
   username: "postgres",
   password: "postgres",
-  hostname: "localhost",
+  hostname: System.get_env("DB_HOST") || "localhost",
   database: "myoning_api_dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
@@ -17,9 +17,9 @@ config :myoning_api, MyoningApi.Repo,
 # watchers to your application. For example, we can use it
 # to bundle .js and .css sources.
 config :myoning_api, MyoningApiWeb.Endpoint,
-  # Binding to loopback ipv4 address prevents access from other machines.
-  # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
-  http: [ip: {127, 0, 0, 1}],
+  # Bind to all interfaces so the Docker-published port (4000) is reachable
+  # from the Windows host. The container is the only thing on this network.
+  http: [ip: {0, 0, 0, 0}, port: 4000],
   check_origin: false,
   code_reloader: true,
   debug_errors: true,
@@ -61,3 +61,7 @@ config :phoenix, :stacktrace_depth, 20
 
 # Initialize plugs at runtime for faster development compilation
 config :phoenix, :plug_init_mode, :runtime
+
+# Local convenience: allow the "enter as any demo store" admin shortcut.
+config :myoning_api, :allow_dev_login, true
+config :myoning_api, :allow_free_upgrade, true

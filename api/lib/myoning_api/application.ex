@@ -15,6 +15,8 @@ defmodule MyoningApi.Application do
       # Owns the ETS table for rate limiting; must start before the endpoint
       # serves requests so the table exists for the first hit.
       MyoningApi.RateLimiter,
+      # Owns the ETS table for buyer shopping carts (same reasoning).
+      MyoningApi.Cart,
       # Start to serve requests, typically the last entry
       MyoningApiWeb.Endpoint
     ]

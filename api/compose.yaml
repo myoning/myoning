@@ -38,6 +38,29 @@ services:
       - build:/app/_build
     command: sleep infinity
 
+  # LiveView dev server. `sleep infinity` so we exec commands into it (mirrors
+  # the test service); run `mix phx.server` once the web layer is wired.
+  #   docker compose -f api/compose.yaml up -d
+  #   docker compose -f api/compose.yaml exec dev mix deps.get
+  dev:
+    image: elixir:1.17-otp-26
+    working_dir: /app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      MIX_ENV: dev
+      PHX_HOST: localhost
+      PORT: "4000"
+    ports:
+      - "4000:4000"
+    volumes:
+      - .:/app
+      - deps:/app/deps
+      - build:/app/_build
+    command: sleep infinity
+
 volumes:
   deps:
   build:

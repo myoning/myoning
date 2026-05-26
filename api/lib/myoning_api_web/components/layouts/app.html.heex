@@ -1,0 +1,17 @@
+<div
+  :if={Phoenix.Flash.get(@flash, :info)}
+  class="fixed inset-x-0 top-3 z-50 mx-auto w-fit max-w-[90%] rounded-full bg-ink px-4 py-2 text-center text-sm font-medium text-white shadow-lg"
+  phx-click="lv:clear-flash"
+  phx-value-key="info"
+>
+  {Phoenix.Flash.get(@flash, :info)}
+</div>
+<div
+  :if={Phoenix.Flash.get(@flash, :error)}
+  class="fixed inset-x-0 top-3 z-50 mx-auto w-fit max-w-[90%] rounded-full bg-danger-ink px-4 py-2 text-center text-sm font-medium text-white shadow-lg"
+  phx-click="lv:clear-flash"
+  phx-value-key="error"
+>
+  {Phoenix.Flash.get(@flash, :error)}
+</div>
+{@inner_content}

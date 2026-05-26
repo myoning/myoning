@@ -16,6 +16,30 @@ config :myoning_api, :whatsapp,
   otp_template: System.get_env("WHATSAPP_OTP_TEMPLATE"),
   otp_template_language: System.get_env("WHATSAPP_OTP_TEMPLATE_LANG") || "es"
 
+# Buyer-order WhatsApp override. When set (staging only), every storefront
+# "Pedir por WhatsApp" link routes to this number instead of the store's own,
+# so the team can test the order flow end-to-end. Unset in prod -> real stores.
+config :myoning_api, :wa_override_phone, System.get_env("WA_OVERRIDE_PHONE")
+
+# Staging-only owner dev-login. Off unless ALLOW_DEV_LOGIN is truthy; the prod
+# release never sets it (config.exs default false), so dev-login 404s in prod.
+if System.get_env("ALLOW_DEV_LOGIN") in ~w(true 1) do
+  config :myoning_api, :allow_dev_login, true
+end
+
+# Staging-only free plan upgrade (one click, no charge). Prod never sets it, so
+# the upgrade buttons never render and the handler no-ops there.
+if System.get_env("ALLOW_FREE_UPGRADE") in ~w(true 1) do
+  config :myoning_api, :allow_free_upgrade, true
+end
+
+# Where owner-uploaded product photos are written. On staging/prod this points
+# at a persistent directory nginx serves at /uploads (survives redeploys);
+# unset in dev/test -> defaults to priv/static/uploads.
+if dir = System.get_env("UPLOADS_DIR") do
+  config :myoning_api, :uploads_dir, dir
+end
+
 # JWT secret — fail loud in production if missing. Dev/test get a fixed
 # string so tests can run without env setup; never used by the release.
 if config_env() == :prod do
