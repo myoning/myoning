@@ -24,7 +24,10 @@ services:
       retries: 10
 
   test:
-    image: elixir:1.17-otp-26
+    # Pinned to OTP 25 to MATCH THE VPS runtime (drift already bit once:
+    # Joken/JOSE were incompatible with the VPS's Erlang 25). If the VPS OTP
+    # is ever upgraded, bump this in the same change.
+    image: elixir:1.17-otp-25
     working_dir: /app
     depends_on:
       db:
@@ -43,7 +46,10 @@ services:
   #   docker compose -f api/compose.yaml up -d
   #   docker compose -f api/compose.yaml exec dev mix deps.get
   dev:
-    image: elixir:1.17-otp-26
+    # Pinned to OTP 25 to MATCH THE VPS runtime (drift already bit once:
+    # Joken/JOSE were incompatible with the VPS's Erlang 25). If the VPS OTP
+    # is ever upgraded, bump this in the same change.
+    image: elixir:1.17-otp-25
     working_dir: /app
     depends_on:
       db:

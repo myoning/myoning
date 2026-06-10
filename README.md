@@ -9,40 +9,46 @@ y la conversación sigue afuera de la app.
 
 ## Stack
 
-- **Flutter** stable (`3.41+`), Dart `3.11+`
-- `flutter_riverpod` · state
-- `go_router` · deep linking
-- `google_fonts` · Fraunces · Inter · JetBrains Mono
-- `cached_network_image` · `shimmer` · `qr_flutter` · `url_launcher`
+- **Phoenix 1.8 + LiveView** (Elixir) — buyer storefront, owner admin, JSON API
+- **PostgreSQL** · **Tailwind v3** (design tokens mirror the original Flutter DS)
+- **Gettext i18n** — Spanish (CL) is the default/source language; English via
+  `Accept-Language` / `?lang=`
+- Phone-OTP auth over WhatsApp Cloud API; orders hand off to `wa.me` links
+- The legacy **Flutter** app (repo root: `lib/`, `web/`, …) is retired — frozen
+  at tag `flutter-final`, kept only as the prod rollback reference
 
-Backend, auth y WhatsApp Business son **TBD** (mocked / stubbed) — ver
-[`STATE.md`](STATE.md).
+Everything lives in [`api/`](api/). Live envs: **myoning.com** (prod) and
+**staging.myoning.com** — same codebase; staging-only features are env-gated
+(`ALLOW_DEV_LOGIN`, `ALLOW_FREE_UPGRADE`, `WA_OVERRIDE_PHONE`; prod never sets
+them).
 
-## Run
+## Run (no local Elixir needed)
 
-```bash
-flutter pub get
-flutter run -d chrome              # web
-flutter run                        # mobile (current device)
-flutter test                       # unit + widget tests
-flutter analyze                    # lint
-flutter build web --release        # production bundle
+```powershell
+docker compose -f api/compose.yaml up -d
+docker compose -f api/compose.yaml exec -T test mix test        # suite
+docker compose -f api/compose.yaml exec dev mix phx.server      # http://localhost:4000
 ```
-
-Ruta interesante para abrir en web: `/` (splash), `/vero` (storefront demo),
-`/admin` (admin mobile UI con datos mockeados).
 
 ## Deploy
 
-Web build se sirve desde el VPS Hetzner (`<VPS_IP>`) bajo `myoning.com`.
-Ver [`STATE.md`](STATE.md) para el estado del deploy.
+```powershell
+./bin/deploy-api.ps1 staging
+./bin/deploy-api.ps1 prod
+```
+
+Tar-over-ssh to the Hetzner VPS; the release is built **on the VPS** so OTP
+versions match. Runs the test suite first, never touches the remote `.env*`,
+and smokes `/health`. Old Flutter-era scripts live in [`bin/legacy/`](bin/legacy/README.md)
+— do not run them. nginx reference copies: [`ops/nginx/`](ops/nginx/README.md).
 
 ## Project rules
 
-- [`CLAUDE.md`](CLAUDE.md) — reglas del proyecto + mantra
-  "Always fresh, never blank"
+- [`CLAUDE.md`](CLAUDE.md) — reglas del proyecto (idioma English-first, i18n,
+  scope discipline)
 - [`STATE.md`](STATE.md) — snapshot vivo (qué está hecho, qué bloquea)
-- [`handoff/`](handoff/README.md) — design system + roadmap fuente
+- [`handoff/`](handoff/README.md) — design system + roadmap fuente (Flutter-era,
+  sigue siendo la referencia visual)
 
 ## License
 

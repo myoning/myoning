@@ -1,24 +1,24 @@
 # Continuing myoning on Windows
 
-The deploy scripts (`bin/deploy-web`, `bin/deploy-api`) are bash + assume
-Unix paths (`~/.myoning/secrets.env`, `~/.cloudflare-token`, etc.). On
-Windows the cleanest path is **Git Bash** or **WSL2**. Either gives you a
-real bash, real `~`, real ssh — no rewriting of scripts needed.
+The app is Phoenix LiveView in `api/` (the Flutter tree is retired — tag
+`flutter-final`). Windows is the primary machine: deploys are PowerShell
+(`bin/deploy-api.ps1`, tar-over-ssh), and dev/test run inside Docker, so no
+local Elixir/Erlang/Postgres install is needed.
 
 This doc is the minimum to be productive again on a fresh Windows box.
 
 ## 1. One-time installs
 
-- **Git for Windows** — comes with Git Bash. <https://git-scm.com/download/win>
-- **Flutter SDK** (stable, 3.41+). <https://docs.flutter.dev/get-started/install/windows>
-  Add to PATH so `flutter` works in Git Bash.
+- **Git for Windows** — comes with Git Bash (handy for ad-hoc ssh).
+  <https://git-scm.com/download/win>
+- **Docker Desktop** — runs the dev/test env (`api/compose.yaml`).
 - **VS Code or Cursor** (editor of choice).
 - **OpenSSH** (already built into Windows 10/11).
 
-Optional but recommended:
+Optional:
 
 - **GitHub CLI** (`gh`) for repo ops.
-- **WSL2 + Ubuntu** if you prefer a full Linux env over Git Bash.
+- **Flutter SDK** — only if you need to touch the retired legacy tree.
 
 ## 2. Clone the repo
 
@@ -26,7 +26,7 @@ Optional but recommended:
 # Make sure SSH is set up for github first — see section 3.
 git clone git@github.com:myoning/myoning.git
 cd myoning
-flutter pub get
+docker compose -f api/compose.yaml up -d
 ```
 
 ## 3. SSH keys
@@ -62,45 +62,50 @@ password manager.
 ```bash
 mkdir -p ~/.myoning
 cat > ~/.myoning/secrets.env <<EOF
-MYONING_DB_PASS=<from Mac or rotated>
+MYONING_DB_PASS=<copy from the VPS .env.prod or rotate>
 CLOUDFLARE_API_TOKEN=<from Cloudflare dashboard if missing>
 CLOUDFLARE_ZONE_ID=68c2290426a342a2a94da4008ea0b8aa
-WHATSAPP_ACCESS_TOKEN=<the System User token, get from Mac or regenerate>
-WHATSAPP_PHONE_NUMBER_ID=1066078013263329
-WHATSAPP_BUSINESS_ACCOUNT_ID=959346923617189
+WHATSAPP_ACCESS_TOKEN=<the System User token; regenerate in Meta BM if lost>
+WHATSAPP_PHONE_NUMBER_ID=<copy from the VPS .env.prod — do NOT trust old docs>
+WHATSAPP_BUSINESS_ACCOUNT_ID=<copy from the VPS .env.prod>
 OWNER_TEST_PHONE=+56912345678
 EOF
 chmod 600 ~/.myoning/secrets.env
 ```
 
-The deploy scripts source this file via `source ~/.myoning/secrets.env`.
-Git Bash respects that path.
+The WhatsApp ids changed when production moved to the verified WABA — the
+values on the VPS (`/opt/myoning-storefront-api/source/.env.prod`) are the
+source of truth; never copy them from stale docs. App runtime secrets
+(`DATABASE_URL`, `JWT_SECRET`, `SECRET_KEY_BASE`, WhatsApp) live only in the
+VPS env files; this local file is for ad-hoc ops (Cloudflare purge, etc.).
 
 ## 5. Sanity checks
 
 ```bash
-flutter doctor                  # green-ish (Android/iOS toolchains optional)
-flutter analyze                 # should be clean
-flutter test                    # 6 tests pass
-flutter run -d chrome           # the buyer flow + admin should boot
+docker compose -f api/compose.yaml exec -T test mix test   # full suite green
+ssh root@<VPS_IP> 'systemctl is-active myoning-storefront-api myoning-staging-api'
+curl -s https://myoning.com/health
 ```
 
-## 6. Deploys (same as Mac)
+## 6. Deploys
 
-```bash
-./bin/deploy-web    # build + rsync + Cloudflare purge
-./bin/deploy-api    # rsync src + remote release + restart + smoke /health
+```powershell
+./bin/deploy-api.ps1 staging
+./bin/deploy-api.ps1 prod
 ```
 
-Both scripts fail-fast (`set -euo pipefail`). If one step breaks, the
-deploy stops and tells you which.
+Fail-fast: runs the dockerized test suite first (skip only with
+`-SkipTests`), ships source via tar-over-ssh, builds the release ON the VPS
+(OTP parity), restarts the service, and smokes `/health`. It never touches
+the remote `.env*` files. The Flutter-era scripts were retired to
+`bin/legacy/` — **do not run them** (`deploy-web` would overwrite the prod
+rollback artifact).
 
 ## 7. Editor extensions worth installing
 
-- Dart + Flutter (official).
-- ElixirLS (for `api/` Phoenix code).
+- ElixirLS + Phoenix (HEEx) — the app code.
 - GitLens.
-- EditorConfig (project ships an implicit Dart formatter style).
+- Dart + Flutter — only for the retired legacy tree.
 
 ## 8. The Cursor / Claude workflow
 
