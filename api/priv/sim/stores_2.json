@@ -1,0 +1,2670 @@
+{
+  "stores": [
+    {
+      "slug": "sakura-rolls",
+      "name": "Sakura Rolls",
+      "description": "Sushi artesanal hecho a pedido en Las Condes",
+      "bio": "Llevo ocho años haciendo sushi en casa para amigos y familiares hasta que todos me dijeron que tenía que venderlo. Trabajo solo, con ingredientes frescos del día y sin conservantes. Cada handroll lo armo al momento del retiro para que llegue crocante.",
+      "category": "sushi",
+      "city": "Santiago",
+      "building": "Las Condes",
+      "opening_days": ["lunes","martes","miércoles","jueves","viernes"],
+      "pickup_hours": "12:00–20:00",
+      "policy": "Pedidos con 2 horas de anticipación. No hay despacho.",
+      "tags": ["sushi","handroll","japonés","sin gluten disponible"],
+      "tier": "gold",
+      "pain": "none",
+      "image_keyword": "sushi",
+      "activity_weight": 8,
+      "reply_rate": 0.92,
+      "products": [
+        {
+          "name": "Handroll salmón palta",
+          "description": "Cono de alga nori con salmón fresco, palta y cream cheese",
+          "price": 3900,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "salmon handroll",
+          "variants": [
+            {"name": "Sin cream cheese", "price_delta": 0, "in_stock": true},
+            {"name": "Extra salmón", "price_delta": 800, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Lunes a viernes", "hours": "12:00–14:00"},
+            {"day_label": "Lunes a viernes", "hours": "17:00–20:00"}
+          ]
+        },
+        {
+          "name": "Handroll camarón tempura",
+          "description": "Camarón rebozado crujiente con palta y salsa spicy",
+          "price": 4200,
+          "stock": 15,
+          "status": "available",
+          "image_keyword": "shrimp tempura roll",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Handroll veggie",
+          "description": "Pepino, zanahoria, palta, tofu y salsa ponzu",
+          "price": 3500,
+          "stock": 12,
+          "status": "available",
+          "image_keyword": "vegetable roll",
+          "variants": [
+            {"name": "Sin tofu", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Set 4 makis california",
+          "description": "Cuatro piezas de california roll con crab stick, palta y pepino",
+          "price": 4800,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "california roll",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Lunes a viernes", "hours": "12:00–19:00"}
+          ]
+        },
+        {
+          "name": "Nigiri salmón x2",
+          "description": "Dos piezas de nigiri con arroz de sushi y salmón fresco",
+          "price": 4500,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "salmon nigiri",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Bowl chirashi salmón",
+          "description": "Bowl de arroz de sushi con salmón, palta, pepino y tobiko",
+          "price": 7500,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "chirashi bowl",
+          "variants": [
+            {"name": "Sin tobiko", "price_delta": 0, "in_stock": true},
+            {"name": "Extra salmón", "price_delta": 1200, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Lunes a viernes", "hours": "12:00–14:30"}
+          ]
+        },
+        {
+          "name": "Combo 3 handrolls",
+          "description": "Elige 3 handrolls de la carta + salsa de soya y jengibre",
+          "price": 10500,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "sushi combo",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Miso soup",
+          "description": "Sopa miso tradicional con tofu y wakame",
+          "price": 1800,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "miso soup",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Edamame con sal de mar",
+          "description": "Edamame al vapor con sal de mar gruesa",
+          "price": 2200,
+          "stock": 15,
+          "status": "available",
+          "image_keyword": "edamame",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Handroll atún spicy",
+          "description": "Atún con mayonesa spicy, pepino y sésamo",
+          "price": 4500,
+          "stock": 3,
+          "status": "lowstock",
+          "image_keyword": "tuna spicy roll",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Temaki catering x10",
+          "description": "Pack de 10 handrolls para reuniones o eventos, armados al momento",
+          "price": 35000,
+          "stock": 2,
+          "status": "available",
+          "image_keyword": "sushi catering",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Lunes a viernes", "hours": "11:00–13:00"}
+          ]
+        },
+        {
+          "name": "Onigiri salmón",
+          "description": "Triángulo de arroz relleno de salmón ahumado envuelto en nori",
+          "price": 2800,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "onigiri",
+          "variants": [
+            {"name": "Relleno atún mayo", "price_delta": 0, "in_stock": true},
+            {"name": "Relleno umeboshi", "price_delta": 0, "in_stock": false}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Gyoza frita x5",
+          "description": "Cinco gyozas de cerdo y repollo fritas, con salsa ponzu",
+          "price": 3800,
+          "stock": 12,
+          "status": "available",
+          "image_keyword": "gyoza",
+          "variants": [
+            {"name": "Vegetariana", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Sake especial del día",
+          "description": "Sake frío servido en botella pequeña de 180ml",
+          "price": 4900,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "sake bottle",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "doong-ji",
+      "name": "Doong-ji Cocina Coreana",
+      "description": "Comida coreana casera en Ñuñoa — kimchi, bibimbap y más",
+      "bio": "Soy Hyun, llegué a Chile hace doce años y nunca dejé de cocinar como me enseñó mi mamá en Busan. Hago todo desde cero: el kimchi lo fermento yo misma, las salsas son recetas familiares. No fusión, comida coreana de verdad.",
+      "category": "comida internacional",
+      "city": "Santiago",
+      "building": "Ñuñoa",
+      "opening_days": ["martes","miércoles","jueves","viernes","sábado"],
+      "pickup_hours": "13:00–19:00",
+      "policy": "Pedidos antes de las 11:00 para retiro ese día.",
+      "tags": ["coreano","kimchi","bibimbap","sin lactosa"],
+      "tier": "gold",
+      "pain": "none",
+      "image_keyword": "korean food",
+      "activity_weight": 9,
+      "reply_rate": 0.88,
+      "products": [
+        {
+          "name": "Bibimbap pollo",
+          "description": "Bowl de arroz con pollo salteado, verduras y gochujang casero",
+          "price": 6500,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "bibimbap",
+          "variants": [
+            {"name": "Con huevo frito", "price_delta": 500, "in_stock": true},
+            {"name": "Sin picante", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Martes a sábado", "hours": "13:00–14:30"}
+          ]
+        },
+        {
+          "name": "Kimchi 500g",
+          "description": "Kimchi de repollo fermentado artesanalmente, sabor intenso y equilibrado",
+          "price": 5500,
+          "stock": 15,
+          "status": "available",
+          "image_keyword": "kimchi jar",
+          "variants": [
+            {"name": "Picante suave", "price_delta": 0, "in_stock": true},
+            {"name": "Picante intenso", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Tteokbokki",
+          "description": "Pastelitos de arroz en salsa gochujang con fish cake y cebollín",
+          "price": 5800,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "tteokbokki",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Japchae",
+          "description": "Fideos de papa salteados con verduras y tira de vacuno",
+          "price": 6200,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "japchae noodles",
+          "variants": [
+            {"name": "Vegetariano", "price_delta": -500, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Martes a viernes", "hours": "13:00–18:00"}
+          ]
+        },
+        {
+          "name": "Gimbap x8 piezas",
+          "description": "Rollitos de arroz y verduras en alga nori, estilo coreano",
+          "price": 5200,
+          "stock": 12,
+          "status": "available",
+          "image_keyword": "gimbap",
+          "variants": [
+            {"name": "Con atún", "price_delta": 600, "in_stock": true},
+            {"name": "Vegetariano", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Sundubu jjigae",
+          "description": "Estofado picante de tofu suave con mariscos y gochugaru",
+          "price": 7200,
+          "stock": 4,
+          "status": "available",
+          "image_keyword": "korean stew tofu",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sábado", "hours": "13:00–16:00"}
+          ]
+        },
+        {
+          "name": "Pollo dakgalbi",
+          "description": "Pollo salteado con gochujang, batata, repollo y cebollín",
+          "price": 7500,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "dakgalbi chicken",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Banchan set (4 acompañamientos)",
+          "description": "Cuatro platillos de acompañamiento: kimchi, espinaca, brotes y papa",
+          "price": 4800,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "banchan korean side dishes",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Doenjang jjigae",
+          "description": "Sopa de pasta de soya con tofu, zucchini y hongos shiitake",
+          "price": 6000,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "doenjang soup",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Martes a sábado", "hours": "13:00–17:00"}
+          ]
+        },
+        {
+          "name": "Hotteok (pancake dulce x2)",
+          "description": "Dos panqueques coreanos rellenos de azúcar morena, canela y nueces",
+          "price": 3200,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "hotteok pancake",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Tteok-galbi (hamburguesa coreana)",
+          "description": "Hamburguesa de carne molida con salsa bulgogi sobre arroz",
+          "price": 6800,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "korean burger",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Bibimbap vegano",
+          "description": "Bowl de arroz con verduras variadas, tofu y gochujang sin huevo",
+          "price": 6000,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "vegan bibimbap",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Kimchi 250g (mini tarro)",
+          "description": "Porción pequeña perfecta para probar o para una persona",
+          "price": 3200,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "kimchi small jar",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Yuzu sikhye (bebida de arroz)",
+          "description": "Bebida tradicional coreana de arroz fermentado con toque de yuzu",
+          "price": 2800,
+          "stock": 3,
+          "status": "lowstock",
+          "image_keyword": "korean rice drink",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Kit bibimbap para armar en casa",
+          "description": "Ingredientes pre-porcionados y salsa gochujang para 2 personas",
+          "price": 9800,
+          "stock": 4,
+          "status": "available",
+          "image_keyword": "bibimbap kit",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Viernes y sábado", "hours": "13:00–17:00"}
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "verde-lento",
+      "name": "Verde Lento",
+      "description": "Plantas suculentas y crasas cultivadas con amor en Peñalolén",
+      "bio": "Empecé con tres macetas en un departamento y ahora tengo más de 200 variedades. Cada planta la cuido personalmente desde que es un esqueје hasta que llega a tus manos. Me especializo en suculentas raras y arreglos para regalo.",
+      "category": "plantas",
+      "city": "Santiago",
+      "building": "Peñalolén",
+      "opening_days": ["sábado","domingo"],
+      "pickup_hours": "10:00–14:00",
+      "policy": "Retiro solo fines de semana. Traigo las plantas embaladas para que no se dañen.",
+      "tags": ["suculentas","plantas","regalo","crasas","terrario"],
+      "tier": "diamond",
+      "pain": "none",
+      "image_keyword": "succulent plants",
+      "activity_weight": 8,
+      "reply_rate": 0.85,
+      "products": [
+        {
+          "name": "Suculenta individual pequeña",
+          "description": "Suculenta en maceta 6cm, variedad según disponibilidad",
+          "price": 4000,
+          "stock": 30,
+          "status": "available",
+          "image_keyword": "small succulent pot",
+          "variants": [
+            {"name": "Con maceta de greda", "price_delta": 1500, "in_stock": true},
+            {"name": "Con maceta plástica", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Sábado y domingo", "hours": "10:00–14:00"}
+          ]
+        },
+        {
+          "name": "Suculenta mediana",
+          "description": "Suculenta establecida en maceta 10cm, lista para exhibir",
+          "price": 6500,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "medium succulent",
+          "variants": [
+            {"name": "Con maceta de greda pintada", "price_delta": 2000, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Echeveria roseta grande",
+          "description": "Echeveria de roseta perfecta, 12–15cm de diámetro",
+          "price": 8500,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "echeveria rosette",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Cactus columnar 20cm",
+          "description": "Cactus columnar en maceta 10cm, bajo mantenimiento",
+          "price": 7000,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "columnar cactus",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Terrario cerrado con suculentas",
+          "description": "Frasco de vidrio de 15cm con sustrato, piedras y tres suculentas",
+          "price": 12000,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "terrarium succulent",
+          "variants": [
+            {"name": "Frasco pequeño (3 plantas)", "price_delta": 0, "in_stock": true},
+            {"name": "Frasco grande (5 plantas)", "price_delta": 4000, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Sábado", "hours": "10:00–13:00"}
+          ]
+        },
+        {
+          "name": "Haworthia fasciculata",
+          "description": "Haworthia con rayas blancas llamativas, perfecta para interior",
+          "price": 7500,
+          "stock": 12,
+          "status": "available",
+          "image_keyword": "haworthia plant",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Set regalo 3 suculentas en cajita",
+          "description": "Tres suculentas en macetas 6cm dentro de caja kraft con tarjeta",
+          "price": 14000,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "succulent gift box",
+          "variants": [
+            {"name": "Con tarjeta personalizada", "price_delta": 0, "in_stock": true},
+            {"name": "Con papel seda y moño", "price_delta": 1000, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Aloe vera grande",
+          "description": "Aloe vera en maceta 15cm, planta sana y bien establecida",
+          "price": 9000,
+          "stock": 7,
+          "status": "available",
+          "image_keyword": "aloe vera plant",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Sustrato especial suculentas 1kg",
+          "description": "Mezcla propia de tierra, perlita y arena para suculentas",
+          "price": 3500,
+          "stock": 25,
+          "status": "available",
+          "image_keyword": "succulent soil mix",
+          "variants": [
+            {"name": "Bolsa 1kg", "price_delta": 0, "in_stock": true},
+            {"name": "Bolsa 3kg", "price_delta": 6500, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Sedum morganianum (cola de burro)",
+          "description": "Planta colgante con tallos de 15–20cm, muy decorativa",
+          "price": 10000,
+          "stock": 4,
+          "status": "lowstock",
+          "image_keyword": "burro tail succulent",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sábado y domingo", "hours": "10:00–13:00"}
+          ]
+        },
+        {
+          "name": "Cactus injertado",
+          "description": "Cactus rojo o amarillo injertado sobre portainjerto verde",
+          "price": 9500,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "grafted cactus",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Taller de terrarios (cupo individual)",
+          "description": "Aprende a armar tu propio terrario — materiales incluidos",
+          "price": 15000,
+          "stock": 2,
+          "status": "oncommission",
+          "image_keyword": "terrarium workshop",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sábado", "hours": "10:00–12:00"}
+          ]
+        },
+        {
+          "name": "Graptoveria 'Fred Ives' grande",
+          "description": "Roseta de colores lila-rosado que cambia según la luz",
+          "price": 11000,
+          "stock": 3,
+          "status": "available",
+          "image_keyword": "graptoveria succulent",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Maceta de greda sin planta",
+          "description": "Maceta de greda artesanal pintada a mano, diámetro 10cm",
+          "price": 4500,
+          "stock": 15,
+          "status": "available",
+          "image_keyword": "clay pot painted",
+          "variants": [
+            {"name": "Diseño geométrico", "price_delta": 0, "in_stock": true},
+            {"name": "Diseño flores", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Aeonium arboreum negro",
+          "description": "Suculenta de roseta casi negra, impactante y fácil de cuidar",
+          "price": 12000,
+          "stock": 2,
+          "status": "lowstock",
+          "image_keyword": "black aeonium succulent",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Fertilizante líquido para suculentas",
+          "description": "Fórmula casera concentrada para aplicar cada 30 días",
+          "price": 3800,
+          "stock": 18,
+          "status": "available",
+          "image_keyword": "plant fertilizer liquid",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Suculenta variedad exclusiva del mes",
+          "description": "Sorpresa mensual — variedad que no está en catálogo fijo",
+          "price": 13000,
+          "stock": 3,
+          "status": "available",
+          "image_keyword": "rare succulent",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sábado", "hours": "10:00–11:00"}
+          ]
+        },
+        {
+          "name": "Cactus redondo en maceta cerámica",
+          "description": "Cactus globular de 8cm en maceta cerámica esmaltada",
+          "price": 8000,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "round cactus ceramic pot",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Arreglo floral seco con suculentas",
+          "description": "Centro de mesa con flores secas, musgo y dos suculentas vivas",
+          "price": 18000,
+          "stock": 2,
+          "status": "available",
+          "image_keyword": "dried flower succulent arrangement",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sábado", "hours": "10:00–13:00"}
+          ]
+        },
+        {
+          "name": "Pack esquejes surtidos x5",
+          "description": "Cinco esquejes secos listos para enraizar, variedades mixtas",
+          "price": 5500,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "succulent cuttings",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Cactus con flor",
+          "description": "Cactus en etapa de floración natural, colores rosado o rojo",
+          "price": 9800,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "flowering cactus",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Kokedama de suculenta",
+          "description": "Bola de musgo y tierra con suculenta plantada, lista para colgar",
+          "price": 11500,
+          "stock": 4,
+          "status": "available",
+          "image_keyword": "kokedama succulent",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "llama-negra-velas",
+      "name": "Llama Negra",
+      "description": "Velas artesanales con fragancias propias en Providencia",
+      "bio": "Diseño cada vela como si fuera un pequeño mundo. Uso cera de soya, mechas de algodón y fragancias que desarrollo yo misma mezclando aceites esenciales importados. Ninguna vela huele igual a otra marca.",
+      "category": "velas y aromas",
+      "city": "Santiago",
+      "building": "Providencia",
+      "opening_days": ["lunes","miércoles","viernes","sábado"],
+      "pickup_hours": "11:00–18:00",
+      "policy": "Velas personalizadas con 5 días de anticipación.",
+      "tags": ["velas","aromas","soya","regalo","decoración"],
+      "tier": "gold",
+      "pain": "none",
+      "image_keyword": "candle artisan",
+      "activity_weight": 7,
+      "reply_rate": 0.87,
+      "products": [
+        {
+          "name": "Vela soya fragancia bosque lluvioso",
+          "description": "200g de cera de soya con notas de madera húmeda, musgo y cedro",
+          "price": 9500,
+          "stock": 12,
+          "status": "available",
+          "image_keyword": "soy candle forest",
+          "variants": [
+            {"name": "Vaso transparente", "price_delta": 0, "in_stock": true},
+            {"name": "Tarro negro mate", "price_delta": 800, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Vela soya fragancia café y vainilla",
+          "description": "Aroma cálido y adictivo, 200g, arde hasta 40 horas",
+          "price": 9000,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "coffee vanilla candle",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Lunes a sábado", "hours": "11:00–18:00"}
+          ]
+        },
+        {
+          "name": "Vela soya fragancia mar y sal",
+          "description": "Notas frescas de brisa marina, alga y madera flotante",
+          "price": 9500,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "ocean salt candle",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Vela chica de soya (80g)",
+          "description": "Versión pequeña de nuestras fragancias, perfecta para probar",
+          "price": 6000,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "small soy candle",
+          "variants": [
+            {"name": "Bosque lluvioso", "price_delta": 0, "in_stock": true},
+            {"name": "Café y vainilla", "price_delta": 0, "in_stock": true},
+            {"name": "Mar y sal", "price_delta": 0, "in_stock": true},
+            {"name": "Lavanda y eucalipto", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Set de 3 velas chicas",
+          "description": "Tres velas 80g en caja kraft, ideal para regalo",
+          "price": 16000,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "candle gift set",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Viernes y sábado", "hours": "11:00–18:00"}
+          ]
+        },
+        {
+          "name": "Difusor de varillas 100ml",
+          "description": "Difusor de ambiente con fragancia propia y 8 varillas de ratán",
+          "price": 11000,
+          "stock": 7,
+          "status": "available",
+          "image_keyword": "reed diffuser",
+          "variants": [
+            {"name": "Fragancia lavanda", "price_delta": 0, "in_stock": true},
+            {"name": "Fragancia madera y ámbar", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Vela de cera de abeja natural",
+          "description": "Cera de abeja 100% natural con fragancia de miel y jazmín, 180g",
+          "price": 12000,
+          "stock": 4,
+          "status": "available",
+          "image_keyword": "beeswax candle",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Vela personalizada (texto grabado)",
+          "description": "Vela 200g con tu texto grabado en el vaso de vidrio",
+          "price": 14000,
+          "stock": 5,
+          "status": "oncommission",
+          "image_keyword": "personalized candle",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Por coordinar", "hours": "12:00–17:00"}
+          ]
+        },
+        {
+          "name": "Spray ambiental 100ml",
+          "description": "Spray de fragancia para telas y ambiente, con aceites esenciales",
+          "price": 7500,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "room spray",
+          "variants": [
+            {"name": "Lavanda y eucalipto", "price_delta": 0, "in_stock": true},
+            {"name": "Cítrico y jengibre", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Kit aromaterapia básico",
+          "description": "Vela chica + difusor de varillas + spray, para comenzar",
+          "price": 22000,
+          "stock": 3,
+          "status": "available",
+          "image_keyword": "aromatherapy kit",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Vela decorativa con flores secas",
+          "description": "Vela de soya 200g con flores secas incrustadas en la superficie",
+          "price": 13500,
+          "stock": 2,
+          "status": "lowstock",
+          "image_keyword": "botanical candle flowers",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Recarga de difusor 200ml",
+          "description": "Recarga de fragancia concentrada para difusor, sin varillas",
+          "price": 7000,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "diffuser refill",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Vela de meditación (sin fragancia)",
+          "description": "Vela de cera blanca 200g sin aroma, para prácticas conscientes",
+          "price": 7500,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "white meditation candle",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "tarro-de-campo",
+      "name": "Tarro de Campo",
+      "description": "Conservas y mermeladas artesanales de temporada en Maipú",
+      "bio": "Crecí viendo a mi abuela poner conservas cada verano. Hoy hago lo mismo pero con frutas de productores locales y sin conservantes artificiales. Cada tarro tiene fecha de elaboración y los ingredientes exactos en la etiqueta.",
+      "category": "conservas",
+      "city": "Santiago",
+      "building": "Maipú",
+      "opening_days": ["jueves","viernes","sábado"],
+      "pickup_hours": "10:00–17:00",
+      "policy": "Conservas disponibles según temporada. Consulta antes de pedir.",
+      "tags": ["conservas","mermelada","artesanal","sin conservantes","temporada"],
+      "tier": "silver",
+      "pain": "product_limit_upgrade",
+      "image_keyword": "jam jars artisan",
+      "activity_weight": 6,
+      "reply_rate": 0.78,
+      "products": [
+        {
+          "name": "Mermelada de damasco 250g",
+          "description": "Damasco de temporada, azúcar rubia y limón. Nada más.",
+          "price": 4800,
+          "stock": 18,
+          "status": "available",
+          "image_keyword": "apricot jam jar",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Jueves a sábado", "hours": "10:00–17:00"}
+          ]
+        },
+        {
+          "name": "Mermelada de frambuesa 250g",
+          "description": "Frambuesas enteras en almíbar ligero, baja en azúcar",
+          "price": 5200,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "raspberry jam",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Mermelada de higo con jengibre 250g",
+          "description": "Higo negro con toque de jengibre fresco, ideal para quesos",
+          "price": 5500,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "fig ginger jam",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Conserva de tomates pelados 500g",
+          "description": "Tomates enteros pelados al natural, sin sal agregada",
+          "price": 4500,
+          "stock": 12,
+          "status": "available",
+          "image_keyword": "peeled tomatoes jar",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pebre en conserva 250g",
+          "description": "Pebre chileno en tarro para abrir cuando quieras asado",
+          "price": 4200,
+          "stock": 15,
+          "status": "available",
+          "image_keyword": "pebre salsa jar",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sábado", "hours": "10:00–14:00"}
+          ]
+        },
+        {
+          "name": "Pesto de albahaca con nueces 200g",
+          "description": "Pesto artesanal en aceite de oliva, sin queso para que dure más",
+          "price": 5800,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "basil pesto jar",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Mermelada de rosa mosqueta 250g",
+          "description": "Berries de rosa mosqueta de Los Andes, muy alta en vitamina C",
+          "price": 5500,
+          "stock": 5,
+          "status": "lowstock",
+          "image_keyword": "rosehip jam",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pack 3 mermeladas surtidas",
+          "description": "Tres tarros de 250g a elección, caja con etiqueta personalizada",
+          "price": 13500,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "jam gift pack",
+          "variants": [
+            {"name": "Con tarjeta de regalo", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Aceitunas marinadas 250g",
+          "description": "Aceitunas negras con hierbas de la huerta, aceite y ajo",
+          "price": 4900,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "marinated olives jar",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Ají cacho de cabra en aceite 200g",
+          "description": "Ajíes secos hidratados en aceite de oliva con orégano y ajo",
+          "price": 5200,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "chili peppers oil jar",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "raiz-cosmetica",
+      "name": "Raíz Cosmética",
+      "description": "Jabones y cosméticos naturales sin químicos en Vitacura",
+      "bio": "Formulé mi primer jabón porque tenía alergia a casi todo lo que vendían en las tiendas. Hoy hago jabones fríos, cremas y sérums con ingredientes botánicos verificados. Todo pequeño batch, todo fresco.",
+      "category": "cosmética natural",
+      "city": "Santiago",
+      "building": "Vitacura",
+      "opening_days": ["lunes","martes","miércoles","jueves","viernes"],
+      "pickup_hours": "10:00–19:00",
+      "policy": "Productos de larga duración — hasta 12 meses si se guardan bien.",
+      "tags": ["jabón natural","cosmética","sin parabenos","vegano","piel sensible"],
+      "tier": "silver",
+      "pain": "product_limit_stuck",
+      "image_keyword": "natural soap bars",
+      "activity_weight": 5,
+      "reply_rate": 0.72,
+      "products": [
+        {
+          "name": "Jabón de avena y miel",
+          "description": "Barra 100g con avena coloidal y miel orgánica, suaviza y calma",
+          "price": 4500,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "oatmeal honey soap",
+          "variants": [
+            {"name": "Sin fragancia", "price_delta": 0, "in_stock": true},
+            {"name": "Con lavanda", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Jabón de carbón activado",
+          "description": "Barra 100g para piel grasa y mixta, limpieza profunda",
+          "price": 4800,
+          "stock": 15,
+          "status": "available",
+          "image_keyword": "activated charcoal soap",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Lunes a viernes", "hours": "10:00–19:00"}
+          ]
+        },
+        {
+          "name": "Jabón de rosa mosqueta y cúrcuma",
+          "description": "Barra 100g con aceite de rosa mosqueta y cúrcuma antioxidante",
+          "price": 5500,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "rosehip turmeric soap",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Crema hidratante de caléndula 60ml",
+          "description": "Crema facial ligera con extracto de caléndula y vitamina E",
+          "price": 9800,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "calendula face cream",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Sérum de vitamina C 30ml",
+          "description": "Sérum con vitamina C estabilizada y extracto de acerola",
+          "price": 14500,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "vitamin c serum",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Bálsamo labial de cacao",
+          "description": "Bálsamo sólido 10g con manteca de cacao y aceite de coco",
+          "price": 3200,
+          "stock": 25,
+          "status": "available",
+          "image_keyword": "cacao lip balm",
+          "variants": [
+            {"name": "Natural", "price_delta": 0, "in_stock": true},
+            {"name": "Con menta", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Aceite corporal de argán y rosa",
+          "description": "Mezcla de aceite de argán, rosa mosqueta y vitamina E, 60ml",
+          "price": 11000,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "argan body oil",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pack 3 jabones artesanales",
+          "description": "Tres barras de 100g en caja de cartón, ideal para regalo",
+          "price": 13000,
+          "stock": 7,
+          "status": "available",
+          "image_keyword": "soap gift set",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Lunes a viernes", "hours": "10:00–18:00"}
+          ]
+        },
+        {
+          "name": "Tónico facial de agua de rosas 100ml",
+          "description": "Hidrolato de rosa damascena para equilibrar el pH de la piel",
+          "price": 7500,
+          "stock": 9,
+          "status": "available",
+          "image_keyword": "rose water toner",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Desodorante en barra natural",
+          "description": "Barra 60g con bicarbonato, coco y manteca de karité, sin aluminio",
+          "price": 5800,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "natural deodorant bar",
+          "variants": [
+            {"name": "Con lavanda", "price_delta": 0, "in_stock": false},
+            {"name": "Con eucalipto", "price_delta": 0, "in_stock": false}
+          ],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "arcilla-viva",
+      "name": "Arcilla Viva",
+      "description": "Cerámica funcional hecha a mano en La Reina",
+      "bio": "Aprendí cerámica en un taller comunitario y nunca paré. Cada pieza la hago en mi rueda en casa, la biscocho y esmalto a mano. No hay dos piezas iguales y eso es exactamente el punto.",
+      "category": "artesanía",
+      "city": "Santiago",
+      "building": "La Reina",
+      "opening_days": ["miércoles","viernes","sábado"],
+      "pickup_hours": "11:00–17:00",
+      "policy": "Piezas por encargo tienen 3 semanas de espera.",
+      "tags": ["cerámica","artesanía","regalo","hecho a mano","taza","cuenco"],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "handmade pottery ceramic",
+      "activity_weight": 5,
+      "reply_rate": 0.68,
+      "products": [
+        {
+          "name": "Taza de café espresso",
+          "description": "Taza 80ml, pared gruesa, acabado mate o brillante",
+          "price": 8500,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "espresso ceramic cup",
+          "variants": [
+            {"name": "Acabado mate", "price_delta": 0, "in_stock": true},
+            {"name": "Acabado brillante", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Cuenco de desayuno mediano",
+          "description": "Cuenco 400ml para cereales, sopas o fruta",
+          "price": 9500,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "ceramic breakfast bowl",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sábado", "hours": "11:00–17:00"}
+          ]
+        },
+        {
+          "name": "Jarrita de leche pequeña",
+          "description": "Jarra 200ml para leche o crema, con asa",
+          "price": 7000,
+          "stock": 4,
+          "status": "available",
+          "image_keyword": "small ceramic pitcher",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Plato llano de pasta",
+          "description": "Plato hondo-llano de 22cm, ideal para pastas o ensaladas",
+          "price": 10000,
+          "stock": 3,
+          "status": "available",
+          "image_keyword": "ceramic pasta plate",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Jarrón pequeño para flores",
+          "description": "Jarrón 15cm de alto, boca angosta para flores sueltas",
+          "price": 11000,
+          "stock": 4,
+          "status": "available",
+          "image_keyword": "small ceramic vase",
+          "variants": [
+            {"name": "Color blanco roto", "price_delta": 0, "in_stock": true},
+            {"name": "Color terracota", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Platillo porta-anillos",
+          "description": "Platillo pequeño 8cm para guardar anillos y accesorios",
+          "price": 5500,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "ceramic ring dish",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Taza de té grande (300ml)",
+          "description": "Taza amplia con asa grande, perfecta para tés o matcha",
+          "price": 10500,
+          "stock": 3,
+          "status": "lowstock",
+          "image_keyword": "large ceramic tea mug",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Set de dos tazas a juego",
+          "description": "Par de tazas espresso del mismo lote, con cajita de cartón",
+          "price": 18000,
+          "stock": 2,
+          "status": "available",
+          "image_keyword": "matching ceramic cup set",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Miércoles y sábado", "hours": "11:00–17:00"}
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "punto-guagua",
+      "name": "Punto Guagua",
+      "description": "Ropa de guagua tejida a mano en Ñuñoa — abrigas y abrazan",
+      "bio": "Tejo desde los 15 años y cuando nació mi sobrina empecé a hacer ropa de guagua porque todo lo que encontraba era sintético. Uso lana merino certificada y algodón orgánico. Cada pieza la termino a mano con cariño.",
+      "category": "tejidos",
+      "city": "Santiago",
+      "building": "Ñuñoa",
+      "opening_days": ["sábado","domingo"],
+      "pickup_hours": "10:00–15:00",
+      "policy": "Pedidos de tallas especiales tienen 10 días de espera.",
+      "tags": ["guagua","tejido","lana merino","bebé","regalo baby shower"],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "baby knit clothing",
+      "activity_weight": 4,
+      "reply_rate": 0.80,
+      "products": [
+        {
+          "name": "Gorro de lana merino recién nacido",
+          "description": "Gorro suave y elástico para recién nacidos 0–3 meses",
+          "price": 8500,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "baby merino wool hat",
+          "variants": [
+            {"name": "Color natural", "price_delta": 0, "in_stock": true},
+            {"name": "Color rosa palo", "price_delta": 0, "in_stock": true},
+            {"name": "Color azul marino", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Botitas de algodón orgánico",
+          "description": "Dos botitas tejidas a crochet para bebés 0–6 meses",
+          "price": 7500,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "baby crochet booties",
+          "variants": [
+            {"name": "Talla 0–3 meses", "price_delta": 0, "in_stock": true},
+            {"name": "Talla 3–6 meses", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Sábado y domingo", "hours": "10:00–15:00"}
+          ]
+        },
+        {
+          "name": "Manta de punto para cuna",
+          "description": "Manta 60x60cm de lana merino lavable a máquina",
+          "price": 28000,
+          "stock": 3,
+          "status": "available",
+          "image_keyword": "baby knit blanket",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Chaleco de lana merino 3–6 meses",
+          "description": "Chaleco sin mangas tejido a dos agujas, con botones de madera",
+          "price": 18000,
+          "stock": 4,
+          "status": "available",
+          "image_keyword": "baby knit vest",
+          "variants": [
+            {"name": "Talla 3–6 meses", "price_delta": 0, "in_stock": true},
+            {"name": "Talla 6–12 meses", "price_delta": 2000, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Set baby shower (gorro + botitas + manta pequeña)",
+          "description": "Tres piezas a juego en caja de regalo, color a elección",
+          "price": 38000,
+          "stock": 2,
+          "status": "available",
+          "image_keyword": "baby shower gift set knit",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sábado", "hours": "10:00–14:00"}
+          ]
+        },
+        {
+          "name": "Mameluco tejido 0–3 meses",
+          "description": "Enterito suave con broches, tejido en algodón orgánico",
+          "price": 22000,
+          "stock": 2,
+          "status": "lowstock",
+          "image_keyword": "knit baby onesie",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "pata-feliz",
+      "name": "Pata Feliz",
+      "description": "Accesorios artesanales para mascotas en Lo Barnechea",
+      "bio": "Tengo tres perros y dos gatos y nunca encontré collares que se vieran bien y fueran seguros. Empecé a hacerlos yo y ahora tengo una línea completa de accesorios para mascotas con materiales de calidad, ajustables y duraderos.",
+      "category": "mascotas",
+      "city": "Santiago",
+      "building": "Lo Barnechea",
+      "opening_days": ["lunes","miércoles","viernes"],
+      "pickup_hours": "10:00–18:00",
+      "policy": "Bordados personalizados se hacen en 3 días hábiles.",
+      "tags": ["mascotas","perro","gato","collar","artesanal","regalo"],
+      "tier": "silver",
+      "pain": "leads_exhausted",
+      "image_keyword": "pet accessories handmade",
+      "activity_weight": 6,
+      "reply_rate": 0.75,
+      "products": [
+        {
+          "name": "Collar ajustable de tela perro",
+          "description": "Collar de tela resistente con hebilla de plástico de seguridad",
+          "price": 6500,
+          "stock": 15,
+          "status": "available",
+          "image_keyword": "fabric dog collar",
+          "variants": [
+            {"name": "Talla S (25–35cm)", "price_delta": 0, "in_stock": true},
+            {"name": "Talla M (35–45cm)", "price_delta": 0, "in_stock": true},
+            {"name": "Talla L (45–55cm)", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Lunes, miércoles y viernes", "hours": "10:00–18:00"}
+          ]
+        },
+        {
+          "name": "Collar con nombre bordado",
+          "description": "Collar personalizado con el nombre de tu mascota en hilo",
+          "price": 9000,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "embroidered pet collar",
+          "variants": [
+            {"name": "Talla S", "price_delta": 0, "in_stock": true},
+            {"name": "Talla M", "price_delta": 0, "in_stock": true},
+            {"name": "Talla L", "price_delta": 500, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Bandana de tela para perro",
+          "description": "Bandana triangular en tela 100% algodón, varios estampados",
+          "price": 4500,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "dog bandana fabric",
+          "variants": [
+            {"name": "Estampado flores", "price_delta": 0, "in_stock": true},
+            {"name": "Estampado lunares", "price_delta": 0, "in_stock": true},
+            {"name": "Estampado huesos", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Cama redonda para gato (50cm)",
+          "description": "Cama circular acolchada con borde alto, lavable a máquina",
+          "price": 18000,
+          "stock": 4,
+          "status": "available",
+          "image_keyword": "round cat bed",
+          "variants": [
+            {"name": "Color gris", "price_delta": 0, "in_stock": true},
+            {"name": "Color beige", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Juguete ratón de fieltro",
+          "description": "Ratón relleno de hierba gatera, 8cm de largo",
+          "price": 3200,
+          "stock": 25,
+          "status": "available",
+          "image_keyword": "catnip felt mouse toy",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Porta-bolsas para correa",
+          "description": "Funda de tela para bolsas de residuos, se engancha a la correa",
+          "price": 4000,
+          "stock": 12,
+          "status": "available",
+          "image_keyword": "dog waste bag holder",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Set regalo mascota",
+          "description": "Collar + bandana + juguete en caja kraft con tarjeta",
+          "price": 19000,
+          "stock": 3,
+          "status": "available",
+          "image_keyword": "pet gift set",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Viernes", "hours": "10:00–18:00"}
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "la-gallina-urbana",
+      "name": "La Gallina Urbana",
+      "description": "Huevos frescos de gallinas felices en La Florida",
+      "bio": "Tengo 22 gallinas en mi terreno de La Florida. Comen pasto, restos de cocina y alimento libre de antibióticos. Los huevos los retiras el mismo día que se recogen — no más frescos que eso.",
+      "category": "huevos y huerta",
+      "city": "Santiago",
+      "building": "La Florida",
+      "opening_days": ["martes","jueves","sábado"],
+      "pickup_hours": "09:00–13:00",
+      "policy": "Disponibilidad según producción del día. Avisa antes de venir.",
+      "tags": ["huevos","orgánico","gallinas felices","huerta urbana","agroecología"],
+      "tier": "silver",
+      "pain": "inventory_only",
+      "image_keyword": "fresh farm eggs",
+      "activity_weight": 7,
+      "reply_rate": 0.82,
+      "products": [
+        {
+          "name": "Media docena de huevos",
+          "description": "6 huevos de gallina criada en patio, tamaños mixtos",
+          "price": 2800,
+          "stock": 12,
+          "status": "available",
+          "image_keyword": "half dozen eggs",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Martes, jueves y sábado", "hours": "09:00–13:00"}
+          ]
+        },
+        {
+          "name": "Docena de huevos",
+          "description": "12 huevos frescos del día, en cartón reutilizable",
+          "price": 5200,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "dozen eggs carton",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pack 30 huevos",
+          "description": "Bandeja de 30 huevos para familias o repostería frecuente",
+          "price": 12500,
+          "stock": 3,
+          "status": "lowstock",
+          "image_keyword": "egg tray 30",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Huevos azules (araucana) x6",
+          "description": "Media docena de huevos azules de gallina araucana",
+          "price": 4200,
+          "stock": 2,
+          "status": "lowstock",
+          "image_keyword": "blue araucana eggs",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Lechuga hidropónica x unidad",
+          "description": "Lechuga de hoja francesa cultivada sin tierra, 200–250g",
+          "price": 1800,
+          "stock": 15,
+          "status": "available",
+          "image_keyword": "hydroponic lettuce",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pack semanal (2 docenas + lechuga)",
+          "description": "Suscripción semanal: dos docenas y una lechuga del día",
+          "price": 13000,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "weekly farm pack",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Hierbas aromáticas frescas (manojo)",
+          "description": "Cilantro, perejil o albahaca según disponibilidad, 80–100g",
+          "price": 1200,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "fresh herbs bundle",
+          "variants": [
+            {"name": "Cilantro", "price_delta": 0, "in_stock": true},
+            {"name": "Perejil", "price_delta": 0, "in_stock": true},
+            {"name": "Albahaca", "price_delta": 0, "in_stock": false}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Estiércol compostado 2kg (huerta)",
+          "description": "Guano de gallina compostado, ideal para huertos y macetas",
+          "price": 2500,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "chicken compost organic",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "panal-y-tierra",
+      "name": "Panal y Tierra",
+      "description": "Miel artesanal y productos de apicultura en Pirque",
+      "bio": "Soy apicultor de tercera generación en los cerros de Pirque. Mis colmenas están entre quillayes y maquis nativos — eso le da a la miel un perfil floral único que no vas a encontrar en supermercados. Cosecho dos veces al año y el stock es lo que hay.",
+      "category": "miel y apicultura",
+      "city": "Pirque",
+      "building": null,
+      "opening_days": ["sábado"],
+      "pickup_hours": "09:00–14:00",
+      "policy": "Retiro en Pirque los sábados. Sigo vendiendo hasta que el stock se agota.",
+      "tags": ["miel","apicultura","orgánico","pirque","flora nativa"],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "honey jar artisan",
+      "activity_weight": 4,
+      "reply_rate": 0.60,
+      "products": [
+        {
+          "name": "Miel de quillay 500g",
+          "description": "Miel monofloral de quillay con aroma floral y color ámbar",
+          "price": 7500,
+          "stock": 15,
+          "status": "available",
+          "image_keyword": "quillay honey jar",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sábado", "hours": "09:00–14:00"}
+          ]
+        },
+        {
+          "name": "Miel silvestre mixta 500g",
+          "description": "Miel de múltiples flores nativas, cosecha otoño 2024",
+          "price": 6500,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "wildflower honey",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Miel cremada de quillay 250g",
+          "description": "Miel batida hasta textura cremosa, fácil de untar",
+          "price": 5500,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "creamed honey",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Polen fresco 100g",
+          "description": "Polen recién recolectado de colmenas de quillay y maqui",
+          "price": 5800,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "fresh bee pollen",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Propóleo en tintura 30ml",
+          "description": "Propóleo en base alcohólica, concentración 30%",
+          "price": 6200,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "propolis tincture",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pack regalo apicultor",
+          "description": "Miel 500g + miel cremada 250g + propóleo, en caja kraft",
+          "price": 22000,
+          "stock": 3,
+          "status": "available",
+          "image_keyword": "honey gift set",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Cera de abeja en bloque 100g",
+          "description": "Cera pura para velas, cosméticos o lustrar madera",
+          "price": 4500,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "beeswax block",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "cacao-sur",
+      "name": "Cacao Sur",
+      "description": "Chocolatería fina con cacao criollo en Santiago Centro",
+      "bio": "Trabajo con cacao criollo de Pucará y Cacao Sur desde hace cuatro años. No uso sucedáneos ni aceites vegetales — solo cacao, azúcar y leche en polvo cuando hace falta. Cada tableta la templo y desmoldo a mano.",
+      "category": "chocolatería",
+      "city": "Santiago",
+      "building": "Santiago Centro",
+      "opening_days": ["martes","miércoles","jueves","viernes","sábado"],
+      "pickup_hours": "11:00–18:00",
+      "policy": "Chocolates sensibles al calor — retiro en horario de mañana en verano.",
+      "tags": ["chocolate","cacao","artesanal","sin sucedáneos","regalo"],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "fine chocolate artisan",
+      "activity_weight": 7,
+      "reply_rate": 0.83,
+      "products": [
+        {
+          "name": "Tableta 70% cacao criollo 80g",
+          "description": "Chocolate negro intenso con notas de fruta roja y cacao",
+          "price": 5500,
+          "stock": 12,
+          "status": "available",
+          "image_keyword": "dark chocolate bar 70",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Tableta de leche con maní tostado 80g",
+          "description": "Chocolate de leche con trozos de maní caramelizado",
+          "price": 5200,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "milk chocolate peanut bar",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Martes a sábado", "hours": "11:00–17:00"}
+          ]
+        },
+        {
+          "name": "Bombones surtidos x6",
+          "description": "Seis bombones con ganaches de fruta de la pasión, café y frambuesa",
+          "price": 8500,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "chocolate bonbons assorted",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Tableta blanca con frambuesa liofilizada 80g",
+          "description": "Chocolate blanco con trozo de frambuesa seca, acidez perfecta",
+          "price": 5800,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "white chocolate raspberry bar",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Cacao en polvo sin azúcar 150g",
+          "description": "Polvo de cacao 100% para repostería o bebidas",
+          "price": 4800,
+          "stock": 15,
+          "status": "available",
+          "image_keyword": "cacao powder unsweetened",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pack regalo 3 tabletas",
+          "description": "Tres tabletas a elección en caja de cartón con cinta",
+          "price": 15000,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "chocolate gift box",
+          "variants": [
+            {"name": "Con tarjeta personalizada", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Tableta especiada (canela + cardamomo) 80g",
+          "description": "Chocolate negro 65% con canela de Ceilán y cardamomo verde",
+          "price": 6000,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "spiced chocolate bar",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "florinda-plantas",
+      "name": "Florinda Plantas",
+      "description": "Plantas de interior y exterior para balcones y terrazas en Macul",
+      "bio": "Llevo años rescatando plantas que la gente tira y devolviéndolas a la vida. En mi local de Macul tengo desde helechos hasta cactus del desierto. Si no tengo lo que buscas, lo consigo.",
+      "category": "plantas",
+      "city": "Santiago",
+      "building": "Macul",
+      "opening_days": ["lunes","martes","miércoles","jueves","viernes","sábado"],
+      "pickup_hours": "09:00–18:00",
+      "policy": null,
+      "tags": ["plantas","interior","balcón","helecho","cactus","suculentas"],
+      "tier": "silver",
+      "pain": "product_limit_stuck",
+      "image_keyword": "indoor outdoor plants shop",
+      "activity_weight": 6,
+      "reply_rate": 0.70,
+      "products": [
+        {
+          "name": "Helecho boston mediano",
+          "description": "Helecho colgante en maceta 15cm, frondoso y bien establecido",
+          "price": 8000,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "boston fern hanging",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pothos dorado (enredadera de interior)",
+          "description": "Maceta 12cm con guía de 30cm, muy fácil de cuidar",
+          "price": 6500,
+          "stock": 15,
+          "status": "available",
+          "image_keyword": "golden pothos plant",
+          "variants": [
+            {"name": "Con maceta decorativa", "price_delta": 2000, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Sansevieria (lengua de suegra) grande",
+          "description": "Planta resistente de 40cm, perfecta para interiores con poca luz",
+          "price": 9500,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "snake plant large",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Monstera deliciosa pequeña",
+          "description": "Monstera en maceta 12cm, 3–4 hojas con primeros cortes",
+          "price": 11000,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "monstera deliciosa small",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Lunes a sábado", "hours": "09:00–17:00"}
+          ]
+        },
+        {
+          "name": "Cactus de jardín surtido",
+          "description": "Cactus resistente para exterior, variedad según stock",
+          "price": 5500,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "garden cactus",
+          "variants": [
+            {"name": "Maceta 10cm", "price_delta": 0, "in_stock": true},
+            {"name": "Maceta 15cm", "price_delta": 2500, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Lavanda en maceta 2L",
+          "description": "Lavanda establecida, fragante y lista para balcón o jardín",
+          "price": 7000,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "lavender pot plant",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Cinta verde (chlorophytum)",
+          "description": "Planta colgante muy adaptable, maceta 12cm con hijuelos",
+          "price": 4500,
+          "stock": 12,
+          "status": "available",
+          "image_keyword": "spider plant hanging",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Tierra universal premium 5L",
+          "description": "Sustrato equilibrado para la mayoría de plantas de interior",
+          "price": 3800,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "potting soil bag",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Maceta plástica con plato 15cm",
+          "description": "Maceta básica de buena calidad, varios colores disponibles",
+          "price": 2200,
+          "stock": 30,
+          "status": "available",
+          "image_keyword": "plastic plant pot with saucer",
+          "variants": [
+            {"name": "Blanca", "price_delta": 0, "in_stock": true},
+            {"name": "Negra", "price_delta": 0, "in_stock": true},
+            {"name": "Terracota", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Hoya carnosa (flor de cera)",
+          "description": "Trepadora suculenta con flores de cera, maceta 12cm",
+          "price": 10000,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "hoya carnosa wax plant",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "bees-from-alto",
+      "name": "Bees from Alto",
+      "description": "Miel de altura de la precordillera de Lampa",
+      "bio": "Mis colmenas están a 900 metros de altura en los cerros de Lampa, donde el viento y el frío hacen que las abejas trabajen más y la miel concentre más. Vendo poco, vendo bueno.",
+      "category": "miel y apicultura",
+      "city": "Lampa",
+      "building": null,
+      "opening_days": ["sábado"],
+      "pickup_hours": "10:00–13:00",
+      "policy": "Stock limitado — avisa con anticipación para apartar.",
+      "tags": ["miel","altura","precordillera","artesanal","sin aditivos"],
+      "tier": "silver",
+      "pain": "paused_vacation",
+      "image_keyword": "mountain honey hive",
+      "activity_weight": 2,
+      "reply_rate": 0.45,
+      "products": [
+        {
+          "name": "Miel de altura 500g",
+          "description": "Cosecha de verano, color ámbar oscuro con aroma intenso",
+          "price": 8500,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "dark amber honey",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Miel de altura 250g",
+          "description": "Frasco pequeño para probar, ideal primer pedido",
+          "price": 4800,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "small honey jar",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Polen de precordillera 50g",
+          "description": "Polen seco de flores de precordillera, muy aromático",
+          "price": 5000,
+          "stock": 3,
+          "status": "lowstock",
+          "image_keyword": "mountain bee pollen",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pack degustación (miel + propóleo + polen)",
+          "description": "Tres productos de la colmena en formato pequeño, para probar",
+          "price": 15000,
+          "stock": 2,
+          "status": "available",
+          "image_keyword": "honey tasting pack",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Propóleo bruto 20g",
+          "description": "Propóleo sin procesar directo del panal, para uso externo",
+          "price": 4200,
+          "stock": 4,
+          "status": "available",
+          "image_keyword": "raw propolis",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "fardo-ceramica",
+      "name": "Fardo Cerámica",
+      "description": "Cerámica rústica y funcional en Renca — piezas que se usan",
+      "bio": "Mi taller está en Renca y lo construí de cero con pallets y greda. Hago cerámica rústica sin pretensiones: tazones que aguantan lavavajillas, jarros que no se derraman y platos que se ven bien en la mesa. Sin postura, solo objetos buenos.",
+      "category": "artesanía",
+      "city": "Santiago",
+      "building": "Renca",
+      "opening_days": ["jueves","viernes","sábado"],
+      "pickup_hours": "10:00–16:00",
+      "policy": null,
+      "tags": ["cerámica","rústico","funcional","apto lavavajillas","hecho a mano"],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "rustic ceramic pottery",
+      "activity_weight": 4,
+      "reply_rate": 0.65,
+      "products": [
+        {
+          "name": "Tazón para café 350ml",
+          "description": "Tazón grueso y cómodo, esmalte natural irregular",
+          "price": 8000,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "rustic ceramic mug",
+          "variants": [
+            {"name": "Color blanco hueso", "price_delta": 0, "in_stock": true},
+            {"name": "Color gris pizarra", "price_delta": 0, "in_stock": true},
+            {"name": "Color verde oscuro", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Jarro con tapa 600ml",
+          "description": "Jarro para agua con tapa de greda, apto microondas",
+          "price": 14000,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "ceramic jar with lid",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Jueves a sábado", "hours": "10:00–16:00"}
+          ]
+        },
+        {
+          "name": "Plato de postre 18cm",
+          "description": "Plato pequeño para postres o entrada, acabado manual",
+          "price": 7000,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "ceramic dessert plate",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Bowl grande de ensalada",
+          "description": "Bowl 25cm, bordes altos, apto lavavajillas",
+          "price": 15000,
+          "stock": 3,
+          "status": "available",
+          "image_keyword": "large ceramic salad bowl",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Cucharas de greda x2",
+          "description": "Par de cucharas de cerámica para servir o decorar",
+          "price": 5500,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "ceramic serving spoons",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Set de 2 tazones a juego",
+          "description": "Dos tazones 350ml del mismo lote, misma paleta de color",
+          "price": 15000,
+          "stock": 3,
+          "status": "available",
+          "image_keyword": "matching ceramic mug set",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "jabones-clarita",
+      "name": "La Clarita Jabones",
+      "description": "Jabones artesanales de frío en Puente Alto — sin sosa a la vista",
+      "bio": "Hago jabones con el método de frío desde 2019. Uso mantecas y aceites que compro en tiendas especializadas y los curo durante cuatro semanas antes de vender. El resultado es un jabón suave, duradero y que no reseca.",
+      "category": "cosmética natural",
+      "city": "Santiago",
+      "building": "Puente Alto",
+      "opening_days": ["miércoles","sábado"],
+      "pickup_hours": "10:00–16:00",
+      "policy": "Jabones con diseño personalizado tienen 2 semanas de espera.",
+      "tags": ["jabón frío","artesanal","sin sulfatos","piel seca","regalo"],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "cold process soap bars",
+      "activity_weight": 5,
+      "reply_rate": 0.74,
+      "products": [
+        {
+          "name": "Jabón de leche de cabra",
+          "description": "Barra 90g con leche de cabra y manteca de karité, suavísimo",
+          "price": 4800,
+          "stock": 18,
+          "status": "available",
+          "image_keyword": "goat milk soap bar",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Jabón de arcilla verde",
+          "description": "Barra detox con arcilla verde y aceite de árbol del té",
+          "price": 4500,
+          "stock": 14,
+          "status": "available",
+          "image_keyword": "green clay soap",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Miércoles y sábado", "hours": "10:00–16:00"}
+          ]
+        },
+        {
+          "name": "Jabón de lavanda y menta",
+          "description": "Barra 90g refrescante con aceites esenciales puros",
+          "price": 4200,
+          "stock": 12,
+          "status": "available",
+          "image_keyword": "lavender mint soap",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Jabón de cacao y naranja dulce",
+          "description": "Barra oscura hidratante con manteca de cacao y aceite de naranja",
+          "price": 5000,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "cacao orange soap",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pack 3 jabones a elección",
+          "description": "Tres barras en bolsa de tela, mezcla o idénticas",
+          "price": 12500,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "soap gift bag three bars",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Jabón de propóleo y miel",
+          "description": "Barra antibacteriana natural con propóleo y miel de campo",
+          "price": 5500,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "propolis honey soap",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "tejidos-ana-paula",
+      "name": "Ana Paula Tejidos",
+      "description": "Tejidos a palillo para adultos y guaguas en San Miguel",
+      "bio": "Tejido todo lo que me pidan: calcetines, gorros, guantes, bufandas, chamarras. Uso lanas importadas y nacionales dependiendo del proyecto. Si tienes un patrón tuyo, lo hago igual.",
+      "category": "tejidos",
+      "city": "Santiago",
+      "building": "San Miguel",
+      "opening_days": ["lunes","miércoles","viernes"],
+      "pickup_hours": "11:00–19:00",
+      "policy": "Pedidos por encargo según complejidad: 1–3 semanas.",
+      "tags": ["tejido","palillo","bufanda","calcetines","encargo","lana"],
+      "tier": "silver",
+      "pain": "slug_moved",
+      "new_slug": "anapaula-tejidos",
+      "image_keyword": "hand knitting wool",
+      "activity_weight": 5,
+      "reply_rate": 0.77,
+      "products": [
+        {
+          "name": "Gorro de lana adulto",
+          "description": "Gorro tejido a palillo en lana gruesa, talla única con elástico",
+          "price": 9500,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "knit wool adult hat",
+          "variants": [
+            {"name": "Pompón incluido", "price_delta": 1500, "in_stock": true},
+            {"name": "Sin pompón", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Bufanda lana alpaca 170cm",
+          "description": "Bufanda recta con flecos, lana alpaca 100%, muy suave",
+          "price": 16000,
+          "stock": 4,
+          "status": "available",
+          "image_keyword": "alpaca wool scarf",
+          "variants": [
+            {"name": "Color gris", "price_delta": 0, "in_stock": true},
+            {"name": "Color camel", "price_delta": 0, "in_stock": true},
+            {"name": "Color bordeaux", "price_delta": 0, "in_stock": false}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Calcetines de lana gruesa talla adulto",
+          "description": "Par de calcetines antideslizantes tejidos a palillo doble",
+          "price": 11000,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "thick wool socks knit",
+          "variants": [
+            {"name": "Talla S/M (35–39)", "price_delta": 0, "in_stock": true},
+            {"name": "Talla L/XL (40–44)", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Lunes a viernes", "hours": "11:00–19:00"}
+          ]
+        },
+        {
+          "name": "Guantes sin dedos de lana",
+          "description": "Mitones tejidos para uso cotidiano o trabajo en frío",
+          "price": 8500,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "fingerless wool gloves knit",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Chaleco de lana adulto por encargo",
+          "description": "Chaleco sin mangas tejido según medidas y diseño del cliente",
+          "price": 38000,
+          "stock": 2,
+          "status": "oncommission",
+          "image_keyword": "knit vest wool adult",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Miércoles", "hours": "11:00–19:00"}
+          ]
+        },
+        {
+          "name": "Set gorro + guantes coordinados",
+          "description": "Gorro y guantes sin dedos del mismo hilo, en caja para regalo",
+          "price": 17000,
+          "stock": 3,
+          "status": "available",
+          "image_keyword": "matching knit hat gloves set",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "huerto-canelo",
+      "name": "Huerto Canelo",
+      "description": "Verduras orgánicas y plantines de estación en Quilicura",
+      "bio": "Tenemos media hectárea en Quilicura con certificación orgánica en proceso. Vendemos lo que cosechamos cada semana — sin cámara, sin intermediarios. Si algo no está disponible, aparecerá la semana siguiente.",
+      "category": "huevos y huerta",
+      "city": "Santiago",
+      "building": "Quilicura",
+      "opening_days": ["viernes","sábado"],
+      "pickup_hours": "08:00–13:00",
+      "policy": "Cosecha el jueves, retiro viernes y sábado en la mañana.",
+      "tags": ["orgánico","verduras","plantines","huerta","sin pesticidas"],
+      "tier": "silver",
+      "pain": "inventory_only",
+      "image_keyword": "organic vegetable garden",
+      "activity_weight": 6,
+      "reply_rate": 0.68,
+      "products": [
+        {
+          "name": "Pack de verduras de temporada",
+          "description": "Caja con 5–6 verduras de la semana, ~3kg, contenido variable",
+          "price": 6800,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "seasonal vegetable box",
+          "variants": [
+            {"name": "Pack familiar (6kg)", "price_delta": 4500, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Viernes y sábado", "hours": "08:00–13:00"}
+          ]
+        },
+        {
+          "name": "Plantín de tomate cherry",
+          "description": "Plantín en vaso de 6cm, 10–12cm de altura, listo para trasplantar",
+          "price": 1500,
+          "stock": 30,
+          "status": "available",
+          "image_keyword": "tomato seedling plant",
+          "variants": [
+            {"name": "Cherry pera", "price_delta": 0, "in_stock": true},
+            {"name": "Cherry redondo", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Plantín de pimiento morrón",
+          "description": "Plantín de morrón rojo o amarillo, 12–15cm de altura",
+          "price": 1800,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "pepper seedling",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Lechugas enteras (3 unidades)",
+          "description": "Tres lechugas mixtas (tipo mantequilla, crespa o roble), recién cortadas",
+          "price": 3500,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "lettuce bunch",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Zapallo italiano (zucchini) x3",
+          "description": "Tres zucchinis medianos, cosecha del jueves",
+          "price": 2500,
+          "stock": 12,
+          "status": "available",
+          "image_keyword": "zucchini courgette",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Berros frescos (atado)",
+          "description": "Atado de berros de acequia, recién cortado, ~200g",
+          "price": 1500,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "fresh watercress bunch",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Hierbas aromáticas (bolsa 3 tipos)",
+          "description": "Bolsa con cilantro, perejil y orégano fresco, ~150g total",
+          "price": 2200,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "fresh herb mix bag",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Ajos orgánicos (cabeza)",
+          "description": "Ajo chilote orgánico, cabeza grande de 8–10 dientes",
+          "price": 900,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "organic garlic bulb",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "cacao-mundo-nuevo",
+      "name": "Mundo Nuevo Chocolatería",
+      "description": "Trufas y bombones para regalar en Providencia",
+      "bio": "Hacemos trufas desde 2020, cuando la pandemia nos dejó en casa con tiempo y ganas de hacer algo rico. Nos quedamos. Cada trufa lleva su ganache elaborado con crema fresca y cacao de calidad. Nada de conservantes.",
+      "category": "chocolatería",
+      "city": "Santiago",
+      "building": "Providencia",
+      "opening_days": ["miércoles","jueves","viernes","sábado"],
+      "pickup_hours": "12:00–19:00",
+      "policy": "Cajas personalizadas para eventos con 5 días de anticipación.",
+      "tags": ["trufas","bombones","chocolate","regalo","sin conservantes"],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "chocolate truffles box",
+      "activity_weight": 6,
+      "reply_rate": 0.79,
+      "products": [
+        {
+          "name": "Caja de 9 trufas surtidas",
+          "description": "Nueve trufas con ganaches de frambuesa, café, maracuyá y caramelo",
+          "price": 8500,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "truffle box nine",
+          "variants": [
+            {"name": "Con tarjeta incluida", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Caja de 4 bombones premium",
+          "description": "Cuatro bombones moldeados con ganaches de autor",
+          "price": 5500,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "premium bonbon box four",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Miércoles a sábado", "hours": "12:00–19:00"}
+          ]
+        },
+        {
+          "name": "Trufa de té matcha",
+          "description": "Trufa individual bañada en chocolate blanco con polvo de matcha",
+          "price": 1400,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "matcha truffle",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Caja regalo 12 bombones personalizados",
+          "description": "Doce bombones en caja con diseño a elección para eventos",
+          "price": 18000,
+          "stock": 3,
+          "status": "oncommission",
+          "image_keyword": "custom chocolate gift box",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Tableta de chocolate negro con nueces 80g",
+          "description": "Chocolate 72% con nueces enteras tostadas en casa",
+          "price": 5200,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "dark chocolate walnut bar",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "miso-seul",
+      "name": "Miso Seúl",
+      "description": "Snacks y ramen coreano en Santiago Poniente — rápido y rico",
+      "bio": "Hago ramen estilo coreano con caldo propio, no de sobre. También vendo snacks importados que consigo directamente y que no encuentras en otro lado. Todo fresco, todo auténtico.",
+      "category": "comida internacional",
+      "city": "Santiago",
+      "building": "Estación Central",
+      "opening_days": ["lunes","martes","miércoles","jueves","viernes"],
+      "pickup_hours": "12:00–20:00",
+      "policy": "Ramen disponible solo entre 12:00 y 15:00.",
+      "tags": ["coreano","ramen","snacks","importado","sin glutamato"],
+      "tier": "silver",
+      "pain": "new_empty",
+      "image_keyword": "korean ramen noodles",
+      "activity_weight": 3,
+      "reply_rate": 0.55,
+      "products": []
+    },
+    {
+      "slug": "gato-pastelero",
+      "name": "Gato Pastelero",
+      "description": "Chocolatería y confites artesanales en Las Condes",
+      "bio": "Fui pastelero en hoteles por diez años y ahora hago lo mismo pero para quien quiera comprarlo directo. Especialidad: chocolates rellenos de confites chilenos, una mezcla que siempre sorprende.",
+      "category": "chocolatería",
+      "city": "Santiago",
+      "building": "Las Condes",
+      "opening_days": ["martes","jueves","sábado"],
+      "pickup_hours": "11:00–18:00",
+      "policy": null,
+      "tags": ["chocolate","confites","pastelería","artesanal","chile"],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "chocolate confectionery artisan",
+      "activity_weight": 5,
+      "reply_rate": 0.81,
+      "products": [
+        {
+          "name": "Bombón de mote con huesillos",
+          "description": "Ganache de mote con huesillos encapsulado en chocolate negro",
+          "price": 1600,
+          "stock": 15,
+          "status": "available",
+          "image_keyword": "chocolate bonbon",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Caja de 6 bombones chilenos",
+          "description": "Seis bombones con rellenos inspirados en sabores clásicos chilenos",
+          "price": 8500,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "chocolate box bonbons",
+          "variants": [
+            {"name": "Con tarjeta", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Martes, jueves y sábado", "hours": "11:00–18:00"}
+          ]
+        },
+        {
+          "name": "Tableta de chocolate con manjar 90g",
+          "description": "Chocolate de leche con corazón de manjar espeso casero",
+          "price": 5800,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "dulce de leche chocolate bar",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Alfajor de chocolate premium",
+          "description": "Dos gallenas con manjar, bañadas en cobertura de chocolate negro",
+          "price": 2800,
+          "stock": 12,
+          "status": "available",
+          "image_keyword": "chocolate alfajor",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Bark de chocolate con frutos secos",
+          "description": "Placa de chocolate negro con almendras, arándanos y sal de mar",
+          "price": 7000,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "chocolate bark nuts",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Caramel salado en bombón x4",
+          "description": "Cuatro bombones de caramelo salado líquido en chocolate negro",
+          "price": 5500,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "salted caramel bonbons",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "perfumes-barrio",
+      "name": "Perfumes del Barrio",
+      "description": "Velas y difusores con aromas de barrio en San Joaquín",
+      "bio": "Empecé mezclando fragancias en casa intentando capturar el olor del jardín de mi abuela. Hoy tengo una línea de velas y difusores con nombres de lugares de Santiago. Cada fragancia cuenta una historia de la ciudad.",
+      "category": "velas y aromas",
+      "city": "Santiago",
+      "building": "San Joaquín",
+      "opening_days": ["martes","jueves","sábado"],
+      "pickup_hours": "11:00–17:00",
+      "policy": "Velas en stock permanente. Difusores bajo pedido con 3 días de espera.",
+      "tags": ["velas","aromas","barrio","santiago","soya","regalo"],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "scented candle neighborhood",
+      "activity_weight": 4,
+      "reply_rate": 0.70,
+      "products": [
+        {
+          "name": "Vela 'Barrio Italia' 200g",
+          "description": "Notas de madera de mueblería, café de esquina y pan recién horneado",
+          "price": 9000,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "soy candle barrio",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Vela 'Bellavista' 200g",
+          "description": "Fragancia vibrante con notas de jazmín nocturno y pisco sour",
+          "price": 9000,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "night candle jasmine",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Vela 'Parque Balmaceda' 200g",
+          "description": "Tierra húmeda, hojas verdes y eucalipto — un domingo de parque",
+          "price": 9000,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "park nature candle",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Martes, jueves y sábado", "hours": "11:00–17:00"}
+          ]
+        },
+        {
+          "name": "Difusor 'Costanera Norte' 100ml",
+          "description": "Brisa fluvial, cedro y cuero suave — la autopista con vista al río",
+          "price": 11500,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "river breeze reed diffuser",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Set 3 velas pequeñas 80g",
+          "description": "Tres velas chicas de barrios distintos, caja kraft con mapa",
+          "price": 15500,
+          "stock": 4,
+          "status": "available",
+          "image_keyword": "small candle set map",
+          "variants": [
+            {"name": "Con tarjeta", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Spray ambiental 'Mercado' 100ml",
+          "description": "Especias frescas, fruta de temporada y madera de cajón de feria",
+          "price": 7000,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "market spice room spray",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "haiku-sushi-bar",
+      "name": "Haiku Sushi Bar",
+      "description": "Sushi premium y omakase pequeño en Ñuñoa",
+      "bio": "Estudié cocina japonesa en Buenos Aires y llevo seis años haciendo sushi en Santiago. Trabajo con salmón del día, no congelado, y arroz preparado con vinagre de arroz genuino. El omakase lo armo según lo que llegó fresco esa mañana.",
+      "category": "sushi",
+      "city": "Santiago",
+      "building": "Ñuñoa",
+      "opening_days": ["miércoles","jueves","viernes","sábado"],
+      "pickup_hours": "13:00–20:00",
+      "policy": "Omakase con reserva previa de 48 horas.",
+      "tags": ["sushi","omakase","premium","japonés","salmón fresco"],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "sushi premium platter",
+      "activity_weight": 6,
+      "reply_rate": 0.88,
+      "products": [
+        {
+          "name": "Set nigiri x8 piezas",
+          "description": "Ocho nigiris con salmón, atún, camarón, pulpo y más según el día",
+          "price": 14500,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "nigiri sushi set",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Miércoles a sábado", "hours": "13:00–19:00"}
+          ]
+        },
+        {
+          "name": "Omakase 12 piezas",
+          "description": "Selección de 12 piezas según lo mejor del día, con salsa del chef",
+          "price": 24000,
+          "stock": 3,
+          "status": "oncommission",
+          "image_keyword": "omakase sushi selection",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Viernes y sábado", "hours": "13:00–17:00"}
+          ]
+        },
+        {
+          "name": "Uramaki de salmón x8",
+          "description": "Rolls invertidos con salmón, palta y sésamo",
+          "price": 7500,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "uramaki salmon rolls",
+          "variants": [
+            {"name": "Extra salmón", "price_delta": 1500, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Sashimi de salmón x6",
+          "description": "Seis cortes de salmón fresco sin arroz, con jengibre y wasabi",
+          "price": 9800,
+          "stock": 4,
+          "status": "available",
+          "image_keyword": "salmon sashimi slices",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Tataki de atún",
+          "description": "Atún brevemente sellado, cortado en láminas con salsa ponzu",
+          "price": 9500,
+          "stock": 2,
+          "status": "lowstock",
+          "image_keyword": "tuna tataki seared",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Gyoza de cerdo x5",
+          "description": "Cinco gyozas de cerdo y col fritas, con salsa de soya y jengibre",
+          "price": 4200,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "pork gyoza fried",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    }
+  ],
+  "existing": [
+    {
+      "slug": "vero",
+      "pain": "none",
+      "activity_weight": 9,
+      "reply_rate": 0.9,
+      "tier_change": null
+    },
+    {
+      "slug": "eli",
+      "pain": "none",
+      "activity_weight": 8,
+      "reply_rate": 0.85,
+      "tier_change": null
+    },
+    {
+      "slug": "cami",
+      "pain": "leads_exhausted",
+      "activity_weight": 5,
+      "reply_rate": 0.60,
+      "tier_change": null
+    },
+    {
+      "slug": "ines",
+      "pain": "none",
+      "activity_weight": 6,
+      "reply_rate": 0.72,
+      "tier_change": null
+    },
+    {
+      "slug": "jose",
+      "pain": "none",
+      "activity_weight": 4,
+      "reply_rate": 0.65,
+      "tier_change": null
+    },
+    {
+      "slug": "loreto",
+      "pain": "product_limit_upgrade",
+      "activity_weight": 7,
+      "reply_rate": 0.80,
+      "tier_change": "gold"
+    },
+    {
+      "slug": "mati",
+      "pain": "none",
+      "activity_weight": 3,
+      "reply_rate": 0.55,
+      "tier_change": null
+    },
+    {
+      "slug": "soo",
+      "pain": "none",
+      "activity_weight": 7,
+      "reply_rate": 0.78,
+      "tier_change": null
+    },
+    {
+      "slug": "tomas",
+      "pain": "none",
+      "activity_weight": 2,
+      "reply_rate": 0.50,
+      "tier_change": null
+    },
+    {
+      "slug": "trinity",
+      "pain": "none",
+      "activity_weight": 5,
+      "reply_rate": 0.68,
+      "tier_change": null
+    }
+  ]
+}

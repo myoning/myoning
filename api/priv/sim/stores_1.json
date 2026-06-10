@@ -1,0 +1,2031 @@
+{
+  "stores": [
+    {
+      "slug": "tortas-luchita",
+      "name": "Tortas de la Luchita",
+      "description": "Tortas artesanales hechas con amor en Providencia",
+      "bio": "Hola, soy Lucía y llevo 8 años haciendo tortas desde mi departamento en Providencia. Cada torta la preparo con ingredientes frescos y mucho cariño, sin apuros. Trabajo por encargo así que tu torta siempre es única. ¡Escríbeme y conversamos!",
+      "category": "Tortas",
+      "city": "Providencia",
+      "building": "Edificio Los Jardines, Torre B",
+      "opening_days": ["Martes", "Jueves", "Sábado", "Domingo"],
+      "pickup_hours": "17:00–20:00",
+      "policy": "Pedidos con mínimo 3 días de anticipación. Señal del 50% al confirmar.",
+      "tags": [],
+      "tier": "gold",
+      "pain": "none",
+      "image_keyword": "cake",
+      "activity_weight": 8,
+      "reply_rate": 0.9,
+      "products": [
+        {
+          "name": "Torta de Chocolate Belga",
+          "description": "Tres pisos de bizcocho húmedo con ganache de chocolate belga 70%. Decoración rústica con virutas de chocolate.",
+          "price": 22000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "chocolate-cake",
+          "variants": [
+            {"name": "10 porciones", "price_delta": 0, "in_stock": true},
+            {"name": "15 porciones", "price_delta": 6000, "in_stock": true},
+            {"name": "20 porciones", "price_delta": 12000, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "17:00–19:00"},
+            {"day_label": "Dom", "hours": "17:00–19:00"}
+          ]
+        },
+        {
+          "name": "Torta de Limón con Merengue",
+          "description": "Bizcocho de limón esponjoso con crema de limón y merengue italiano tostado al momento de entrega.",
+          "price": 19000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "lemon-cake",
+          "variants": [
+            {"name": "10 porciones", "price_delta": 0, "in_stock": true},
+            {"name": "14 porciones", "price_delta": 5000, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Torta Red Velvet",
+          "description": "El clásico americano con nuestro toque: rellena de queso crema ligeramente vainillado y cobertura aterciopelada.",
+          "price": 21000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "red-velvet",
+          "variants": [
+            {"name": "10 porciones", "price_delta": 0, "in_stock": true},
+            {"name": "16 porciones", "price_delta": 8000, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Vie", "hours": "18:00–20:00"}
+          ]
+        },
+        {
+          "name": "Torta de Zanahoria y Nueces",
+          "description": "Zanahoria rallada, nueces tostadas y canela. Cobertura de queso crema con toque de naranja. Sin gluten disponible.",
+          "price": 18000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "carrot-cake",
+          "variants": [
+            {"name": "10 porciones", "price_delta": 0, "in_stock": true},
+            {"name": "Sin gluten +", "price_delta": 2000, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Torta de Frutilla y Crema",
+          "description": "Clásica torta de cumpleaños con frutillas frescas de temporada, crema batida y bizcocho vainilla suave.",
+          "price": 17000,
+          "stock": 0,
+          "status": "oncommission",
+          "image_keyword": "strawberry-cake",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "17:00–20:00"}
+          ]
+        },
+        {
+          "name": "Mini Tortas Personales",
+          "description": "Porciones individuales perfectas para regalar. Mismos sabores de torta disponibles en formato mini.",
+          "price": 4500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "mini-cake",
+          "variants": [
+            {"name": "Pack x3", "price_delta": -1500, "in_stock": true},
+            {"name": "Pack x6", "price_delta": -3000, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Torta Vegana de Coco y Mango",
+          "description": "Sin lácteos ni huevos. Bizcocho de coco con crema de mango y decoración tropical. Súper cremosa igual.",
+          "price": 24000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "vegan-cake",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Dom", "hours": "15:00–18:00"}
+          ]
+        },
+        {
+          "name": "Torta Dedicada Personalizada",
+          "description": "Diseño exclusivo según tus ideas. Consulta disponibilidad de temáticas y decoraciones especiales.",
+          "price": 28000,
+          "stock": 0,
+          "status": "oncommission",
+          "image_keyword": "custom-cake",
+          "variants": [
+            {"name": "15 porciones", "price_delta": 0, "in_stock": true},
+            {"name": "20 porciones", "price_delta": 8000, "in_stock": true},
+            {"name": "25 porciones", "price_delta": 16000, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Cupcakes Surtidos",
+          "description": "Caja de cupcakes con coberturas variadas. Perfectos para eventos o antojos compartidos.",
+          "price": 7500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "cupcakes",
+          "variants": [
+            {"name": "Caja x6", "price_delta": 0, "in_stock": true},
+            {"name": "Caja x12", "price_delta": 6000, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "16:00–19:00"},
+            {"day_label": "Dom", "hours": "16:00–19:00"}
+          ]
+        },
+        {
+          "name": "Torta Helada de Maracuyá",
+          "description": "Base de galleta, mousse de maracuyá y capa de espejo de maracuyá. Se retira fría y dura hasta 3 días.",
+          "price": 23000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "mousse-cake",
+          "variants": [
+            {"name": "10 porciones", "price_delta": 0, "in_stock": true},
+            {"name": "14 porciones", "price_delta": 5000, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Naked Cake Rustico",
+          "description": "Torta sin cobertura total, capas visibles decoradas con flores frescas y frutos del bosque. Muy instagrameable.",
+          "price": 26000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "naked-cake",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "17:00–19:00"}
+          ]
+        },
+        {
+          "name": "Torta Sin Azúcar",
+          "description": "Para diabéticos o quienes cuidan su alimentación. Endulzada con eritritol, sin renunciar al sabor.",
+          "price": 20000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "sugar-free-cake",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "empanadas-dona-flor",
+      "name": "Empanadas de la Doña Flor",
+      "description": "Empanadas fritas y de horno, receta familiar de más de 30 años",
+      "bio": "Soy Florencia, nacida en Linares y radicada en Ñuñoa hace 20 años. Mi mamá me enseñó esta masa y yo la sigo preparando igual, sin atajos. Vendo los fines de semana y algunos viernes; avísame por WhatsApp si quieres reservar la tuya. ¡Las de pino frito no falla!",
+      "category": "Empanadas",
+      "city": "Ñuñoa",
+      "building": null,
+      "opening_days": ["Viernes", "Sábado", "Domingo"],
+      "pickup_hours": "12:00–15:00",
+      "policy": "Mínimo 6 empanadas por pedido. Reservar el día anterior.",
+      "tags": [],
+      "tier": "silver",
+      "pain": "product_limit_upgrade",
+      "image_keyword": "empanada",
+      "activity_weight": 7,
+      "reply_rate": 0.85,
+      "products": [
+        {
+          "name": "Empanada de Pino Frita",
+          "description": "Pino casero con carne, cebolla, aceituna, huevo y pasas. Masa dorada y crujiente, tradicional de verdad.",
+          "price": 2800,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "fried-empanada",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "12:00–14:00"},
+            {"day_label": "Dom", "hours": "12:00–14:00"}
+          ]
+        },
+        {
+          "name": "Empanada de Pino al Horno",
+          "description": "La misma receta de pino pero horneada. Masa más gruesa, dorada con huevo, jugosa por dentro.",
+          "price": 2600,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "baked-empanada",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Empanada de Queso y Cebolla",
+          "description": "Relleno de queso mantecoso derretido con cebolla caramelizada. Clásico que nunca falla.",
+          "price": 2400,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "cheese-empanada",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Vie", "hours": "13:00–15:00"}
+          ]
+        },
+        {
+          "name": "Empanada de Camarón y Queso",
+          "description": "Camarones salteados con ajo, queso crema y un toque de merkén. La preferida del vecindario.",
+          "price": 3200,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "shrimp-empanada",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Empanada de Champiñones",
+          "description": "Para los vegetarianos: champiñones saltados con ajo, tomillo y queso. Relleno bien sabroso.",
+          "price": 2500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "mushroom-empanada",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Empanada de Espinaca y Ricotta",
+          "description": "Espinaca fresca con ricotta artesanal y nuez moscada. Muy cremosa y equilibrada.",
+          "price": 2600,
+          "stock": 0,
+          "status": "lowstock",
+          "image_keyword": "spinach-empanada",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Dom", "hours": "12:00–14:00"}
+          ]
+        },
+        {
+          "name": "Docena de Empanadas de Pino (Mix fritas/horno)",
+          "description": "Para el asado o el fin de semana en familia. Elige cuántas de cada tipo quieres en la docena.",
+          "price": 28000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "empanada-box",
+          "variants": [
+            {"name": "6 fritas + 6 horno", "price_delta": 0, "in_stock": true},
+            {"name": "12 fritas", "price_delta": 1200, "in_stock": true},
+            {"name": "12 horno", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "11:00–13:00"},
+            {"day_label": "Dom", "hours": "11:00–13:00"}
+          ]
+        },
+        {
+          "name": "Empanada de Pino Gigante",
+          "description": "El doble de masa y relleno que la normal. Para cuando uno tiene hambre de verdad.",
+          "price": 4500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "giant-empanada",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Empanada Dulce de Manjar",
+          "description": "Masa hojaldrada rellena de manjar casero espeso. Postre perfecto después del almuerzo.",
+          "price": 2200,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "sweet-empanada",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Empanada Napolitana",
+          "description": "Jamón, queso y tomate natural. Muy popular entre los jóvenes del sector. Horneada.",
+          "price": 2700,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "napolitan-empanada",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "12:00–15:00"}
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pan-masa-madre-beto",
+      "name": "Pan de Masa Madre Don Beto",
+      "description": "Pan artesanal con fermentación larga, sin levadura comercial",
+      "bio": "Soy Beto y llevo 5 años cultivando mi masa madre, la llamo Rosita. Cada pan tarda 24 horas en prepararse y la diferencia se nota en el sabor y la digestión. Vivo en Macul y despacho los sábados por la mañana. Los cupos son limitados, reserva con tiempo.",
+      "category": "Panadería",
+      "city": "Macul",
+      "building": "Condominio Las Araucarias",
+      "opening_days": ["Sábado"],
+      "pickup_hours": "09:00–12:00",
+      "policy": "Reserva hasta el jueves. Pago al retirar o transferencia previa.",
+      "tags": [],
+      "tier": "silver",
+      "pain": "leads_exhausted",
+      "image_keyword": "sourdough",
+      "activity_weight": 10,
+      "reply_rate": 0.75,
+      "products": [
+        {
+          "name": "Pan de Masa Madre Clásico",
+          "description": "Hogaza de 800g con corteza crujiente y miga alveolada. Fermentación de 18 horas.",
+          "price": 6500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "sourdough-loaf",
+          "variants": [
+            {"name": "800g", "price_delta": 0, "in_stock": true},
+            {"name": "1.2kg", "price_delta": 3500, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "09:00–11:00"}
+          ]
+        },
+        {
+          "name": "Pan Integral de Centeno",
+          "description": "Con harina de centeno integral importada y semillas de girasol. Denso, nutritivo, delicioso tostado.",
+          "price": 7200,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "rye-bread",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "09:00–11:00"}
+          ]
+        },
+        {
+          "name": "Focaccia de Romero y Aceite de Oliva",
+          "description": "Focaccia esponjosa con romero fresco, flor de sal y aceite de oliva extra virgen. Lista para comer sola.",
+          "price": 5500,
+          "stock": 0,
+          "status": "lowstock",
+          "image_keyword": "focaccia",
+          "variants": [
+            {"name": "Con aceitunas", "price_delta": 1000, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Muffins de Arándano y Limón",
+          "description": "Seis muffins esponjosos con arándanos frescos y ralladura de limón. Perfectos para el desayuno.",
+          "price": 5000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "blueberry-muffin",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "09:00–12:00"}
+          ]
+        },
+        {
+          "name": "Croissants de Mantequilla",
+          "description": "Laminado con mantequilla francesa, hojaldrado y dorado. Se entregan tibios.",
+          "price": 2800,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "croissant",
+          "variants": [
+            {"name": "Pack x3", "price_delta": -800, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "09:00–10:30"}
+          ]
+        },
+        {
+          "name": "Bagels de Sésamo",
+          "description": "Cuatro bagels hervidos y horneados con sésamo negro y blanco. Ideales con queso crema.",
+          "price": 4800,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "bagel",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "galletas-macarena",
+      "name": "Las Galletas de la Maca",
+      "description": "Galletas artesanales, brownies y barras de cereal en Santiago Centro",
+      "bio": "¡Hola! Soy Macarena y hornear es lo mío desde la universidad. Empecé regalando galletas a los vecinos y ahora tengo mis propios clientes fijos. Me especializo en texturas: mis cookies son crunchy por fuera y soft por dentro. Lunes y miércoles tengo stock disponible.",
+      "category": "Galletas",
+      "city": "Santiago Centro",
+      "building": "Torre Almendro, Depto 802",
+      "opening_days": ["Lunes", "Miércoles", "Viernes"],
+      "pickup_hours": "19:00–21:00",
+      "policy": null,
+      "tags": [],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "cookies",
+      "activity_weight": 6,
+      "reply_rate": 0.8,
+      "products": [
+        {
+          "name": "Cookie de Chocolate Chip",
+          "description": "La clásica de clásicas. Chips de chocolate amargo, mantequilla y un toque de sal de mar.",
+          "price": 1800,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "chocolate-chip-cookie",
+          "variants": [
+            {"name": "Pack x6", "price_delta": -1800, "in_stock": true},
+            {"name": "Pack x12", "price_delta": -4800, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Lun", "hours": "19:00–21:00"},
+            {"day_label": "Mié", "hours": "19:00–21:00"}
+          ]
+        },
+        {
+          "name": "Cookie de Mantequilla de Maní",
+          "description": "Intensa, muy peanut butter. Con cobertura de chocolate oscuro encima. No apta para alérgicos.",
+          "price": 2000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "peanut-cookie",
+          "variants": [
+            {"name": "Pack x6", "price_delta": -2000, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Brownie Fudgy",
+          "description": "Denso, húmedo, casi líquido por dentro. Con nueces pecanas tostadas. El favorito de los pedidos.",
+          "price": 2500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "brownie",
+          "variants": [
+            {"name": "Pack x4", "price_delta": -1500, "in_stock": true},
+            {"name": "Pack x8", "price_delta": -4000, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Vie", "hours": "19:00–21:00"}
+          ]
+        },
+        {
+          "name": "Barras de Cereal con Avena y Miel",
+          "description": "Crujientes, con copos de avena, miel, semillas de chía y arándano deshidratado.",
+          "price": 1500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "granola-bar",
+          "variants": [
+            {"name": "Pack x4", "price_delta": -1500, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Cookie Sin Gluten de Limón",
+          "description": "Para los amigos celíacos: harina de arroz con ralladura de limón y cobertura de glaseado cítrico.",
+          "price": 2200,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "gluten-free-cookie",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Lun", "hours": "19:00–21:00"}
+          ]
+        },
+        {
+          "name": "Galleta de Avena y Pasas",
+          "description": "Suave, reconfortante y sin complicaciones. La galleta de la abuela, mejorada.",
+          "price": 1600,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "oatmeal-cookie",
+          "variants": [
+            {"name": "Pack x6", "price_delta": -1600, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Blondie de Chocolate Blanco",
+          "description": "La prima rubia del brownie: mantequilla dorada, chocolate blanco y macadamias.",
+          "price": 2800,
+          "stock": 0,
+          "status": "lowstock",
+          "image_keyword": "blondie",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "cafe-claudita",
+      "name": "El Café de la Claudita",
+      "description": "Café de especialidad y repostería para llevar en Las Condes",
+      "bio": "Claudita soy yo, barista de vocación desde que viajé a Colombia hace 6 años. Trabajo con café de origen único de los Andes colombianos y peruanos. Cada semana tengo un café destacado; también hago mis propias galletas para acompañar. Todo para llevar desde casa.",
+      "category": "Café & bebidas",
+      "city": "Las Condes",
+      "building": "Edificio Apoquindo Garden, piso 4",
+      "opening_days": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"],
+      "pickup_hours": "08:00–10:00",
+      "policy": "Pedidos antes de las 21:00 del día anterior. Café molido al momento.",
+      "tags": [],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "coffee",
+      "activity_weight": 7,
+      "reply_rate": 0.95,
+      "products": [
+        {
+          "name": "Café de Especialidad en Grano (250g)",
+          "description": "Origen único colombiano, proceso natural. Notas de maracuyá, panela y chocolate oscuro.",
+          "price": 9800,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "coffee-beans",
+          "variants": [
+            {"name": "Molido espresso", "price_delta": 0, "in_stock": true},
+            {"name": "Molido prensa francesa", "price_delta": 0, "in_stock": true},
+            {"name": "Grano entero", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Lun", "hours": "08:00–10:00"},
+            {"day_label": "Mié", "hours": "08:00–10:00"},
+            {"day_label": "Vie", "hours": "08:00–10:00"}
+          ]
+        },
+        {
+          "name": "Cold Brew (500ml)",
+          "description": "Café preparado en frío durante 16 horas. Concentrado, suave y sin acidez. Listo para servir sobre hielo.",
+          "price": 4500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "cold-brew",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Café Molido Semanal (125g)",
+          "description": "Rotación semanal de distintos orígenes. Perfecto para quien quiere explorar y descubrir cafés nuevos.",
+          "price": 5200,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "ground-coffee",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Lun", "hours": "08:00–10:00"}
+          ]
+        },
+        {
+          "name": "Kit Desayuno Café + Galletas",
+          "description": "Una bolsa de café de 125g y seis galletas de mantequilla artesanales. El regalo perfecto.",
+          "price": 8500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "coffee-gift",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Vie", "hours": "08:00–10:00"}
+          ]
+        },
+        {
+          "name": "Galletas de Mantequilla para Café",
+          "description": "Seis galletas mantequilla clásicas, ligeramente saladas. El complemento ideal para tu café.",
+          "price": 2800,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "butter-cookies",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "comida-anita",
+      "name": "La Olla de la Anita",
+      "description": "Almuerzo casero chileno, listo para retirar al mediodía",
+      "bio": "Cocino desde que tengo memoria. En mi departamento en La Florida sirvo almuerzo de lunes a viernes: cazuela, porotos, pastel de choclo según el día. Todo hecho en casa, con gusto y sazón de verdad. Reserva antes de las 10 de la mañana.",
+      "category": "Comida casera",
+      "city": "La Florida",
+      "building": null,
+      "opening_days": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"],
+      "pickup_hours": "12:30–14:00",
+      "policy": "Reserva antes de las 10:00. Sin reserva no hay almuerzo disponible.",
+      "tags": [],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "stew",
+      "activity_weight": 8,
+      "reply_rate": 0.7,
+      "products": [
+        {
+          "name": "Almuerzo del Día",
+          "description": "Sopita o ensalada + plato de fondo según el menú del día. Cambia cada jornada.",
+          "price": 4500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "lunch",
+          "variants": [
+            {"name": "Con postre", "price_delta": 800, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Lun", "hours": "12:30–14:00"},
+            {"day_label": "Mar", "hours": "12:30–14:00"},
+            {"day_label": "Mié", "hours": "12:30–14:00"},
+            {"day_label": "Jue", "hours": "12:30–14:00"}
+          ]
+        },
+        {
+          "name": "Cazuela de Vacuno",
+          "description": "Caldo sabroso, carne tierna, papas, choclo y arroz. Clásico chileno de esos que te abrazan.",
+          "price": 5000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "cazuela",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pastel de Choclo",
+          "description": "Pino sazonado cubierto de pasta de choclo dulce con albahaca. Horneado hasta dorar.",
+          "price": 5500,
+          "stock": 0,
+          "status": "oncommission",
+          "image_keyword": "corn-pie",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Mié", "hours": "12:30–14:00"},
+            {"day_label": "Vie", "hours": "12:30–14:00"}
+          ]
+        },
+        {
+          "name": "Porotos Granados",
+          "description": "Porotos tiernos con mazamorra, albahaca y zapallo. Verano en un plato.",
+          "price": 4000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "beans",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Sopaipillas Pasadas (x6)",
+          "description": "Sopaipillas blandas en chicha de uva con canela y naranja. El postre chileno por excelencia.",
+          "price": 2500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "sopaipilla",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Charquicán",
+          "description": "Papas, zapallo, porotos verdes y trocitos de carne. Plato humilde, de los más sabrosos.",
+          "price": 4500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "charquican",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "jugos-marisol",
+      "name": "Los Jugos de la Marisol",
+      "description": "Jugos naturales, batidos y licuados sin azúcar añadida en Maipú",
+      "bio": "Hola, soy Marisol y desde que me diagnosticaron diabetes cambié todo lo que tomaba. Empecé haciendo jugos para mí y los vecinos me fueron pidiendo. Hoy preparo jugos frescos cada mañana sin añadirles nada artificial. Bienestar en vaso.",
+      "category": "Jugos",
+      "city": "Maipú",
+      "building": "Condominio Parque Oeste, Block 3",
+      "opening_days": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
+      "pickup_hours": "08:00–11:00",
+      "policy": null,
+      "tags": ["sin gluten", "vegano"],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "juice",
+      "activity_weight": 6,
+      "reply_rate": 0.88,
+      "products": [
+        {
+          "name": "Jugo Verde Detox",
+          "description": "Espinaca, pepino, apio, jengibre y una manzana verde. Refrescante y limpiador.",
+          "price": 3200,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "green-juice",
+          "variants": [
+            {"name": "300ml", "price_delta": 0, "in_stock": true},
+            {"name": "500ml", "price_delta": 1200, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Lun", "hours": "08:00–10:00"},
+            {"day_label": "Mié", "hours": "08:00–10:00"}
+          ]
+        },
+        {
+          "name": "Batido de Plátano y Avena",
+          "description": "Plátano maduro, avena entera y leche vegetal de avena. Espeso y energético para empezar el día.",
+          "price": 3500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "banana-smoothie",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Limonada de Menta y Jengibre",
+          "description": "Limón exprimido al momento con hojas de menta fresca y jengibre. Sin azúcar añadida.",
+          "price": 2800,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "lemonade",
+          "variants": [
+            {"name": "Con miel de abeja", "price_delta": 500, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "09:00–11:00"}
+          ]
+        },
+        {
+          "name": "Batido de Maracuyá y Piña",
+          "description": "Tropical y vibrante. Maracuyá natural con piña y una pizca de cúrcuma.",
+          "price": 3500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "tropical-smoothie",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Jugo de Zanahoria, Naranja y Cúrcuma",
+          "description": "Anti-inflamatorio natural. Zanahoria, naranja exprimida y cúrcuma fresca.",
+          "price": 3000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "carrot-juice",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Mar", "hours": "08:00–10:00"},
+            {"day_label": "Jue", "hours": "08:00–10:00"}
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pastas-carmela",
+      "name": "Pastas Frescas Carmela",
+      "description": "Pastas frescas hechas a mano en Recoleta, con receta italiana de familia",
+      "bio": "Soy Carmela, descendiente de italianos que llegaron a Chile en los 50. Aprendí a hacer pasta fresca con mi nonna y hoy la preparo en mi cocina de Recoleta. Uso harina italiana 00 importada y huevos de campo. Cada pasta se hace el mismo día que la retiras.",
+      "category": "Pastas",
+      "city": "Recoleta",
+      "building": "Edificio Balmaceda 2234, Depto 5C",
+      "opening_days": ["Miércoles", "Jueves", "Sábado"],
+      "pickup_hours": "17:00–19:30",
+      "policy": "Pedidos hasta el día anterior a mediodía. Pago al retirar.",
+      "tags": [],
+      "tier": "silver",
+      "pain": "product_limit_upgrade",
+      "image_keyword": "pasta",
+      "activity_weight": 7,
+      "reply_rate": 0.9,
+      "products": [
+        {
+          "name": "Fettuccine Frescos (400g)",
+          "description": "Masa con huevo y harina 00, cortados a mano. Cocción en 3 minutos. Para 2 personas.",
+          "price": 4500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "fettuccine",
+          "variants": [
+            {"name": "400g (2 personas)", "price_delta": 0, "in_stock": true},
+            {"name": "700g (4 personas)", "price_delta": 3000, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "17:00–19:30"}
+          ]
+        },
+        {
+          "name": "Ravioles de Ricotta y Espinaca",
+          "description": "Ravioles rellenos con ricotta fresca y espinaca salteada con ajo. Doce unidades por porción.",
+          "price": 6500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "ravioli",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Mié", "hours": "17:00–19:30"},
+            {"day_label": "Sáb", "hours": "17:00–19:30"}
+          ]
+        },
+        {
+          "name": "Gnocchi de Papa",
+          "description": "Papa cocida, harina, huevo y sal. Suaves y esponjosos. Perfectos con mantequilla y salvia.",
+          "price": 5000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "gnocchi",
+          "variants": [
+            {"name": "300g (2 personas)", "price_delta": 0, "in_stock": true},
+            {"name": "600g (4 personas)", "price_delta": 4500, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Salsa Bolognesa Casera (300ml)",
+          "description": "Ragú de carne molida con tomate natural, vino tinto y hierbas. Lista para calentar.",
+          "price": 4800,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "bolognese",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pesto Genovese (150ml)",
+          "description": "Albahaca fresca con piñones tostados, parmesano, ajo y aceite de oliva. Sin conservantes.",
+          "price": 3800,
+          "stock": 0,
+          "status": "lowstock",
+          "image_keyword": "pesto",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Jue", "hours": "17:00–19:00"}
+          ]
+        },
+        {
+          "name": "Lasagna Fresca para Armar",
+          "description": "Láminas de pasta fresca listas para montar tu lasagna en casa. 8 láminas, suficientes para un molde.",
+          "price": 4000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "lasagna-sheets",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Tagliolini al Tinto",
+          "description": "Pasta fina teñida con reducción de vino tinto. Hermosa visualmente y deliciosa con mantequilla.",
+          "price": 5200,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "red-pasta",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "17:00–19:30"}
+          ]
+        },
+        {
+          "name": "Ravioles de Carne Braseada",
+          "description": "Rellenos con osobuco braseado en vino blanco, zanahoria y hierbas. Sabrosos y contundentes.",
+          "price": 8500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "meat-ravioli",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pasta al Nero di Seppia",
+          "description": "Pasta negra teñida con tinta de calamar. Exclusiva, disponible solo previa consulta.",
+          "price": 6800,
+          "stock": 0,
+          "status": "oncommission",
+          "image_keyword": "squid-ink-pasta",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Tortellini de Parmesano",
+          "description": "Pequeños tortellinis rellenos de parmesano y nuez moscada. Perfectos en caldo o con mantequilla.",
+          "price": 7200,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "tortellini",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "17:00–19:30"}
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pasteleria-rosario",
+      "name": "La Pastelería de la Rosario",
+      "description": "Pasteles finos y petit fours para ocasiones especiales en Providencia",
+      "bio": "Rosario aquí, repostera profesional con 10 años de experiencia en hoteles de Santiago. Decidí trabajar desde casa para estar con mis hijos y no me arrepiento nada. Mis pasteles se venden solos, lo prometo.",
+      "category": "Tortas",
+      "city": "Providencia",
+      "building": "Edificio Pedro de Valdivia, Depto 14",
+      "opening_days": ["Martes", "Jueves", "Sábado"],
+      "pickup_hours": "15:00–19:00",
+      "policy": "Trabajo exclusivamente por encargo con al menos 48 horas de anticipación.",
+      "tags": [],
+      "tier": "silver",
+      "pain": "product_limit_stuck",
+      "image_keyword": "pastry",
+      "activity_weight": 5,
+      "reply_rate": 0.65,
+      "products": [
+        {
+          "name": "Éclair de Café",
+          "description": "Masa choux rellena de crema diplomática de café y glaseado espejo oscuro. Elegante y delicioso.",
+          "price": 2800,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "eclair",
+          "variants": [
+            {"name": "Pack x4", "price_delta": -1500, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "15:00–18:00"}
+          ]
+        },
+        {
+          "name": "Tarta de Frambuesa y Pistachos",
+          "description": "Frolla crujiente, crema de pistachos tostados y frambuesas frescas encima. Solo disponible en temporada.",
+          "price": 16000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "raspberry-tart",
+          "variants": [
+            {"name": "6 porciones", "price_delta": 0, "in_stock": true},
+            {"name": "10 porciones", "price_delta": 6000, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Opera Cake",
+          "description": "El clásico francés: capas de joconde, ganache de chocolate y buttercream de café. Muy laborioso, muy bueno.",
+          "price": 18000,
+          "stock": 0,
+          "status": "oncommission",
+          "image_keyword": "opera-cake",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "15:00–19:00"}
+          ]
+        },
+        {
+          "name": "Profiteroles (x6)",
+          "description": "Choux rellenos de crema chantilly, bañados en chocolate caliente. Para compartir.",
+          "price": 7000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "profiteroles",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Financiers de Almendra y Naranja",
+          "description": "Mini bizcochos de mantequilla dorada con harina de almendra y cáscara de naranja confitada.",
+          "price": 1800,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "financier",
+          "variants": [
+            {"name": "Pack x6", "price_delta": -2200, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Macarons (x6)",
+          "description": "Macarons franceses con ganaches de temporada: chocolate, frambuesa, pistachos y lavanda.",
+          "price": 9000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "macarons",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Jue", "hours": "16:00–19:00"},
+            {"day_label": "Sáb", "hours": "15:00–19:00"}
+          ]
+        },
+        {
+          "name": "Tarta Tatin de Manzana",
+          "description": "Manzanas caramelizadas invertidas sobre masa hojaldrada. Tibia es un espectáculo.",
+          "price": 12000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "tatin",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Mont Blanc",
+          "description": "Merengue crocante, crema chantilly y puré de castañas en espiral. Imponente y delicado.",
+          "price": 4500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "mont-blanc",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Canelés Bordeleses",
+          "description": "Pequeños cilindros crocantes por fuera y cremosos por dentro con vainilla y ron. Muy adictivos.",
+          "price": 2200,
+          "stock": 0,
+          "status": "lowstock",
+          "image_keyword": "canele",
+          "variants": [
+            {"name": "Pack x4", "price_delta": -1000, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Mille-Feuille de Vainilla",
+          "description": "Tres capas de hojaldre crujiente con crema pastelera de vainilla de Madagascar. Para dos personas.",
+          "price": 8500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "millefeuille",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "vacaciones-sandra",
+      "name": "Pan Artesanal de la Sandra",
+      "description": "Panadería artesanal en Independencia, actualmente en descanso de temporada",
+      "bio": "Soy Sandra y hago pan desde mis 25 años. Este mes estoy de vacaciones en el sur visitando a mi familia en Valdivia, pero en octubre vuelvo con nuevas recetas y más energía. Sigan la tienda para que les llegue el aviso cuando reabra.",
+      "category": "Panadería",
+      "city": "Independencia",
+      "building": null,
+      "opening_days": [],
+      "pickup_hours": null,
+      "policy": "Tienda pausada por vacaciones hasta octubre 2026. ¡Vuelvo pronto!",
+      "tags": [],
+      "tier": "silver",
+      "pain": "paused_vacation",
+      "image_keyword": "artisan-bread",
+      "activity_weight": 2,
+      "reply_rate": 0.3,
+      "products": [
+        {
+          "name": "Pan de Campo con Semillas",
+          "description": "Pan redondo con mezcla de semillas: linaza, girasol, chía y amapola. Dura varios días bien guardado.",
+          "price": 5500,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "seed-bread",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Hallulla Casera (x6)",
+          "description": "Hallullas esponjosas estilo panadería de barrio. Las mejores para el desayuno.",
+          "price": 2800,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "hallulla",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pan Amasado con Manteca (x4)",
+          "description": "Pan amasado tradicional chileno, dorado y suave. El favorito de los clientes más fieles.",
+          "price": 2400,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "pan-amasado",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Strudel de Manzana",
+          "description": "Receta familiar con masa hojaldrada propia, manzanas con canela y pasas. Postre o desayuno.",
+          "price": 7000,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "strudel",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Coliza de Hojarasca",
+          "description": "Capas de masa seca con manjar entre medio. Postre chileno antiguo que ya pocos hacen.",
+          "price": 5800,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "hojarasca",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "empanadas-don-raul",
+      "name": "Empanadas Don Raúl",
+      "description": "Empanadas grandes, jugosas y baratas en San Miguel",
+      "bio": "Don Raúl aquí, jubilado y cocinero de vocación. Empecé vendiendo empanadas los fines de semana para entretenerme y hoy no puedo parar. La empanada de pino de mi señora es la mejor que vas a probar en San Miguel, palabras garantizadas.",
+      "category": "Empanadas",
+      "city": "San Miguel",
+      "building": "Pasaje Los Aromos 234",
+      "opening_days": ["Sábado", "Domingo"],
+      "pickup_hours": "11:30–14:30",
+      "policy": "Pedidos al WhatsApp con un día de anticipación los fines de semana.",
+      "tags": [],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "empanada",
+      "activity_weight": 7,
+      "reply_rate": 0.6,
+      "products": [
+        {
+          "name": "Empanada de Pino Especial Doña Rosa",
+          "description": "La receta de la señora. Pino jugoso con huevo, aceituna y pasas. Grande como debe ser.",
+          "price": 3000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "empanada-pino",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "11:30–14:00"},
+            {"day_label": "Dom", "hours": "11:30–14:00"}
+          ]
+        },
+        {
+          "name": "Empanada de Queso y Ají",
+          "description": "Queso mantecoso con ají verde picado. Para los que quieren un poco de picante.",
+          "price": 2500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "cheese-pepper-empanada",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Media docena (6 de pino)",
+          "description": "Seis empanadas de pino listas para llevar. Perfectas para el asado familiar.",
+          "price": 15000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "empanada-pack",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Dom", "hours": "11:30–13:00"}
+          ]
+        },
+        {
+          "name": "Empanada de Mariscos",
+          "description": "Mezcla de mariscos frescos salteados con cebolla, ají color y cilantro. Bien chilena.",
+          "price": 3500,
+          "stock": 0,
+          "status": "lowstock",
+          "image_keyword": "seafood-empanada",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Empanada Vegana de Lentejas",
+          "description": "Guiso de lentejas con zanahoria, cebolla y especias. Sin nada de origen animal.",
+          "price": 2600,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "lentil-empanada",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "conchitas-mary",
+      "name": "Las Conchitas de la Mary",
+      "description": "Galletas y alfajores artesanales, receta de la abuela de la Mary",
+      "bio": "Soy María y mi abuela hacía las mejores galletas de barrio. Llevo 3 años vendiendo desde Ñuñoa y la gente siempre vuelve. Los alfajores de maicena con manjar son mi especialidad, y en Navidad hago las galletas decoradas más lindas que has visto.",
+      "category": "Galletas",
+      "city": "Ñuñoa",
+      "building": "Departamento en Villa Frei",
+      "opening_days": ["Miércoles", "Viernes", "Sábado"],
+      "pickup_hours": "16:00–20:00",
+      "policy": null,
+      "tags": [],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "alfajor",
+      "activity_weight": 6,
+      "reply_rate": 0.85,
+      "products": [
+        {
+          "name": "Alfajores de Maicena con Manjar",
+          "description": "Dos tapas de galleta de maicena deshecha en la boca, rellenas de manjar chileno espeso.",
+          "price": 1800,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "alfajor-manjar",
+          "variants": [
+            {"name": "Pack x6", "price_delta": -2800, "in_stock": true},
+            {"name": "Pack x12", "price_delta": -6000, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "16:00–19:00"}
+          ]
+        },
+        {
+          "name": "Galletas de Navidad Decoradas",
+          "description": "Galletas de mantequilla con diseños navideños decoradas con glasé real de colores. Para temporada.",
+          "price": 2200,
+          "stock": 0,
+          "status": "oncommission",
+          "image_keyword": "christmas-cookies",
+          "variants": [
+            {"name": "Pack x6", "price_delta": -2500, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Galletas de Mantequilla con Chocolate",
+          "description": "Clásicas y ricas. Media bañada en chocolate con leche, la otra media al natural.",
+          "price": 1600,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "butter-chocolate-cookie",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Mié", "hours": "16:00–20:00"},
+            {"day_label": "Vie", "hours": "16:00–20:00"}
+          ]
+        },
+        {
+          "name": "Merengues Chilenos",
+          "description": "Merengue crujiente en colores pastel, dulce y liviano. Los niños los adoran.",
+          "price": 1200,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "meringue",
+          "variants": [
+            {"name": "Pack x6", "price_delta": -1200, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Brownies de Manjar",
+          "description": "Brownie denso con veta de manjar en el centro. Mejor del mundo si te gustan ambos.",
+          "price": 2500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "manjar-brownie",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "panaderia-integral-pedro",
+      "name": "La Panadería Integral Don Pedro",
+      "description": "Pan 100% integral y libre de aditivos, horneado cada mañana en Macul",
+      "bio": "Pedro Fuentes, nutricionista reconvertido en panadero. Me cansé de decirle a los pacientes que comieran bien sin darles opciones reales, así que empecé a hornear yo mismo. Sin azúcar, sin aditivos, sin conservantes. Pan de verdad.",
+      "category": "Panadería",
+      "city": "Macul",
+      "building": null,
+      "opening_days": ["Lunes", "Miércoles", "Viernes"],
+      "pickup_hours": "07:30–09:30",
+      "policy": "Reserva el día anterior. Producción limitada a 20 panes por jornada.",
+      "tags": [],
+      "tier": "silver",
+      "pain": "inventory_only",
+      "image_keyword": "whole-wheat-bread",
+      "activity_weight": 2,
+      "reply_rate": 0.5,
+      "products": [
+        {
+          "name": "Pan Integral de Trigo",
+          "description": "Harina integral, agua, sal y masa madre. Sin nada más. Duro y sabroso.",
+          "price": 5800,
+          "stock": 12,
+          "status": "available",
+          "image_keyword": "wheat-bread",
+          "variants": [
+            {"name": "500g", "price_delta": 0, "in_stock": true},
+            {"name": "900g", "price_delta": 2500, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pan de Espelta",
+          "description": "Harina de espelta, más digestiva que el trigo. Sabor ligeramente dulce y textura densa.",
+          "price": 6800,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "spelt-bread",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pan Sin Gluten de Arroz y Quinoa",
+          "description": "Para celíacos. Harina de arroz y quinoa, sin trazas. Miga densa y húmeda.",
+          "price": 7500,
+          "stock": 4,
+          "status": "lowstock",
+          "image_keyword": "gluten-free-bread",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Galletas de Avena Sin Azúcar",
+          "description": "Avena, mantequilla, canela y stevia. Sin azúcar añadida. Muy buenas para diabéticos.",
+          "price": 3500,
+          "stock": 20,
+          "status": "available",
+          "image_keyword": "oat-cookie",
+          "variants": [
+            {"name": "Pack x8", "price_delta": 0, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Granola Casera (250g)",
+          "description": "Avena tostada con nueces, semillas y miel de ulmo. Sin aceite vegetal.",
+          "price": 5000,
+          "stock": 15,
+          "status": "available",
+          "image_keyword": "granola",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pan de Centeno Puro",
+          "description": "100% harina de centeno. Muy denso, acidito, dura hasta una semana bien guardado.",
+          "price": 7200,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "rye-loaf",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Tostadas de Arroz y Semillas",
+          "description": "Galletas crujientes para acompañar queso o palta. Sin gluten, sin conservantes.",
+          "price": 4200,
+          "stock": 30,
+          "status": "available",
+          "image_keyword": "rice-crackers",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "jugos-veganos-rapa",
+      "name": "Batidos Veganos de la Rapa",
+      "description": "Batidos de proteína vegetal y jugos funcionales en Recoleta",
+      "bio": "Soy Raphaela, vegana hace 6 años y atleta de running. Hago batidos post-entrenamiento con proteína de cáñamo, adaptogens y frutas orgánicas. Ayudo a mis clientes a rendir más sin productos de origen animal.",
+      "category": "Jugos",
+      "city": "Recoleta",
+      "building": "Condominios Loreto 1800",
+      "opening_days": ["Lunes", "Miércoles", "Viernes", "Sábado"],
+      "pickup_hours": "07:00–09:00",
+      "policy": null,
+      "tags": ["vegano", "sin gluten"],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "smoothie",
+      "activity_weight": 5,
+      "reply_rate": 0.78,
+      "products": [
+        {
+          "name": "Batido Post-Entrenamiento (500ml)",
+          "description": "Proteína de cáñamo, plátano, leche de almendras y cacao crudo. Para recuperarte bien.",
+          "price": 4500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "protein-smoothie",
+          "variants": [
+            {"name": "Con maca", "price_delta": 500, "in_stock": true},
+            {"name": "Con espirulina", "price_delta": 700, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Lun", "hours": "07:00–09:00"},
+            {"day_label": "Mié", "hours": "07:00–09:00"},
+            {"day_label": "Vie", "hours": "07:00–09:00"}
+          ]
+        },
+        {
+          "name": "Jugo de Remolacha y Manzana (350ml)",
+          "description": "Anti-inflamatorio y rico en hierro. Remolacha cruda, manzana verde y limón.",
+          "price": 3200,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "beet-juice",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Agua de Coco con Maracuyá (300ml)",
+          "description": "Coco natural mezclado con maracuyá fresco. Hidratante y llena de electrolitos.",
+          "price": 3800,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "coconut-water",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "07:00–09:00"}
+          ]
+        },
+        {
+          "name": "Leche de Almendras Casera (500ml)",
+          "description": "Almendras activadas, agua filtrada y una pizca de vainilla. Sin azúcar añadida.",
+          "price": 4000,
+          "stock": 0,
+          "status": "lowstock",
+          "image_keyword": "almond-milk",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Shots de Jengibre y Limón (x4)",
+          "description": "Cuatro shots de 50ml para empezar el día activado. Fuerte pero muy efectivo.",
+          "price": 3500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "ginger-shot",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "panaderia-sol",
+      "name": "El Pan del Sol",
+      "description": "Recién abierta: panadería casera de barrio en Las Condes",
+      "bio": "Hola, soy Soledad y acabo de crear esta tienda. Llevo horneando pan en casa hace años pero recién me animé a vender. Pronto voy a subir mis primeros productos, ¡sígueme para no perderte el lanzamiento!",
+      "category": "Panadería",
+      "city": "Las Condes",
+      "building": "Edificio Kennedy 7890, piso 3",
+      "opening_days": ["Sábado", "Domingo"],
+      "pickup_hours": "09:00–12:00",
+      "policy": null,
+      "tags": [],
+      "tier": "silver",
+      "pain": "new_empty",
+      "image_keyword": "bread",
+      "activity_weight": 2,
+      "reply_rate": 0.5,
+      "products": []
+    },
+    {
+      "slug": "tortas-pepa",
+      "name": "Tortas Artesanales de la Pepa",
+      "description": "Tortas veganas y sin gluten en La Florida",
+      "bio": "Soy Pepa, celíaca diagnosticada hace 4 años. Desarrollé mis propias recetas de torta porque nada de lo que vendían me servía. Hoy comparto esas recetas con mis vecinos. Todas mis tortas son sin gluten certificadas y la mayoría son veganas.",
+      "category": "Tortas",
+      "city": "La Florida",
+      "building": "Condominio Peñalolén Sur, Depto 3B",
+      "opening_days": ["Jueves", "Sábado", "Domingo"],
+      "pickup_hours": "16:00–20:00",
+      "policy": "Pedidos con 72 horas mínimo. Consultar disponibilidad en temporada alta.",
+      "tags": ["sin gluten", "vegano"],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "vegan-cake",
+      "activity_weight": 5,
+      "reply_rate": 0.82,
+      "products": [
+        {
+          "name": "Torta Vegana de Chocolate Sin Gluten",
+          "description": "Tres pisos de bizcocho con cacao, cobertura de ganache de coco. Sin lácteos, sin gluten, sin concesiones.",
+          "price": 22000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "vegan-chocolate-cake",
+          "variants": [
+            {"name": "8 porciones", "price_delta": 0, "in_stock": true},
+            {"name": "12 porciones", "price_delta": 5000, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "16:00–19:00"},
+            {"day_label": "Dom", "hours": "16:00–19:00"}
+          ]
+        },
+        {
+          "name": "Tarta de Frutas Sin Gluten",
+          "description": "Base de galleta de almendras, crema de coco y frutas frescas de temporada encima.",
+          "price": 18000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "fruit-tart",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Brownies Veganos de Cacao (x4)",
+          "description": "Densos y fudgy, con aceite de coco y cacao puro. Sin harina de trigo.",
+          "price": 7500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "vegan-brownie",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Jue", "hours": "17:00–20:00"}
+          ]
+        },
+        {
+          "name": "Cheesecake Sin Gluten de Maracuyá",
+          "description": "Base de almendras y coco, relleno de queso crema y cobertura de maracuyá.",
+          "price": 20000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "cheesecake",
+          "variants": [
+            {"name": "6 porciones", "price_delta": 0, "in_stock": true},
+            {"name": "10 porciones", "price_delta": 6000, "in_stock": true}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Muffins de Arándano Sin Gluten (x4)",
+          "description": "Harina de arroz y almendra, arándanos frescos. Perfectos para el desayuno sin culpa.",
+          "price": 5500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "vegan-muffin",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "empanadas-tia-chela",
+      "name": "Empanadas de la Tía Chela",
+      "description": "Empanadas caseras de la Rachela, con cariño nortino en Maipú",
+      "bio": "Llegué de Iquique hace 15 años y traje conmigo las recetas de mi mamá. Mis empanadas tienen sabor nortino: merkén, más ají, más sabor que en Santiago. Los sábados me agotan rápido, así que reserva temprano.",
+      "category": "Empanadas",
+      "city": "Maipú",
+      "building": null,
+      "opening_days": ["Viernes", "Sábado"],
+      "pickup_hours": "13:00–16:00",
+      "policy": "Pedidos mínimo el jueves para el fin de semana.",
+      "tags": [],
+      "tier": "silver",
+      "pain": "none",
+      "image_keyword": "empanada",
+      "activity_weight": 6,
+      "reply_rate": 0.7,
+      "products": [
+        {
+          "name": "Empanada Nortina de Pino",
+          "description": "Pino sazonado con merkén, comino y ají amarillo. Más sabor que la versión sureña, lo prometemos.",
+          "price": 3000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "northern-empanada",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "13:00–15:00"}
+          ]
+        },
+        {
+          "name": "Empanada de Camarones con Merkén",
+          "description": "Camarones del norte con cebolla caramelizada y merkén artesanal. La estrella de la tienda.",
+          "price": 3500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "shrimp-merken-empanada",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "13:00–16:00"}
+          ]
+        },
+        {
+          "name": "Empanada de Pino Vegetariana",
+          "description": "Sin carne: soja texturizada con pino nortino, aceitunas y papas. Muy sabrosa.",
+          "price": 2700,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "veg-empanada",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Docena de Empanadas Mixtas",
+          "description": "Seis de pino nortino y seis de camarón con merkén. La combinación perfecta.",
+          "price": 38000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "empanada-dozen",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "13:00–15:00"}
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "comida-casera-ximena",
+      "name": "La Cocina de la Ximena",
+      "description": "Comida casera chilena con menú semanal, Ñuñoa",
+      "bio": "Hola, soy Ximena. Cocino en casa para mi familia y para los que quieran un almuerzo real, sin comida ultraprocessada. Cada semana publico el menú el lunes. Trabajo con productos de temporada y de la feria del barrio. Llevo 4 años vendiendo y mis clientes fijos ya saben que acá la comida es de la buena.",
+      "category": "Comida casera",
+      "city": "Ñuñoa",
+      "building": "Edificio Irarrázaval 3400",
+      "opening_days": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"],
+      "pickup_hours": "12:00–14:30",
+      "policy": "Menú publicado cada lunes. Reserva disponible hasta las 10:00 del día.",
+      "tags": [],
+      "tier": "gold",
+      "pain": "none",
+      "image_keyword": "homemade-food",
+      "activity_weight": 8,
+      "reply_rate": 0.8,
+      "products": [
+        {
+          "name": "Sopa de Pollo con Fideos",
+          "description": "Caldo dorado de pollo con fideos cabello de ángel. Para días fríos o cuando uno está malo.",
+          "price": 3500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "chicken-soup",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Lun", "hours": "12:00–14:00"},
+            {"day_label": "Mié", "hours": "12:00–14:00"}
+          ]
+        },
+        {
+          "name": "Estofado de Pollo al Vino",
+          "description": "Muslos de pollo braseados en vino blanco con papas y zanahorias. Salsa bien espesa.",
+          "price": 5000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "chicken-stew",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Mar", "hours": "12:00–14:00"},
+            {"day_label": "Jue", "hours": "12:00–14:00"}
+          ]
+        },
+        {
+          "name": "Pebre Casero (300g)",
+          "description": "Tomate picado, cilantro, cebolla, ají verde y ajo. El pebre de la Ximena ya es leyenda.",
+          "price": 2500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "pebre",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Arroz con Leche Clásico",
+          "description": "Postre de siempre: cremoso, con canela y mucho cariño. Frío o tibio.",
+          "price": 2000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "rice-pudding",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Cazuela de Ave",
+          "description": "Pollo, choclo, papas, arroz y verduras de temporada. Contundente y reconfortante.",
+          "price": 5500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "ave-cazuela",
+          "variants": [
+            {"name": "Con porción extra", "price_delta": 1500, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Lun", "hours": "12:00–14:00"},
+            {"day_label": "Mié", "hours": "12:00–14:00"}
+          ]
+        },
+        {
+          "name": "Merluza al Vapor con Ensalada",
+          "description": "Merluza al vapor con limón y cebolla, acompañada de ensalada mixta.",
+          "price": 4800,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "fish-steam",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Porotos con Riendas",
+          "description": "Porotos negros guisados con tallarines. Contundente, calórico, irresistible en invierno.",
+          "price": 4500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "black-beans",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Mar", "hours": "12:00–14:00"}
+          ]
+        },
+        {
+          "name": "Milcao Frito",
+          "description": "Papa rallada y cocida con chicharrones. Receta del sur de Chile que la Ximena trae a Ñuñoa.",
+          "price": 3000,
+          "stock": 0,
+          "status": "lowstock",
+          "image_keyword": "milcao",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Guiso de Lentejas con Carne",
+          "description": "Lentejas guisadas con carne molida, zanahoria y cebolla. El almuerzo de los martes.",
+          "price": 4500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "lentil-stew",
+          "variants": [
+            {"name": "Sin carne", "price_delta": -500, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Mar", "hours": "12:00–14:30"}
+          ]
+        },
+        {
+          "name": "Carbonada en Zapallo",
+          "description": "Sopa espesa con trozos de zapallo, choclo, papas y carne. Servida en su propio zapallo.",
+          "price": 5800,
+          "stock": 0,
+          "status": "oncommission",
+          "image_keyword": "carbonada",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Leche Asada",
+          "description": "Postre horneado con leche, huevos y vainilla. Clásico chileno olvidado que la Ximena mantiene vivo.",
+          "price": 2200,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "baked-custard",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Bistec a lo Pobre",
+          "description": "Bistec de vacuno con papas fritas, huevo frito y cebolla caramelizada. El clásico de todos los chinos, acá hecho en casa.",
+          "price": 6500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "bistec",
+          "variants": [
+            {"name": "Sin papas fritas", "price_delta": -1000, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Jue", "hours": "12:00–14:30"},
+            {"day_label": "Vie", "hours": "12:00–14:30"}
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pastas-fiorella",
+      "name": "Pastas de la Fiorella",
+      "description": "Pastas frescas y salsas artesanales en Santiago Centro, recién abierta",
+      "bio": "Soy Fiorella, acabo de abrir esta tiendita de pastas. Aprendí con mi abuela italiana y estoy lista para compartir esa tradición con el barrio. Muy pronto tendré productos disponibles, ¡estén atentos!",
+      "category": "Pastas",
+      "city": "Santiago Centro",
+      "building": "Edificio Santa Lucía 220",
+      "opening_days": ["Miércoles", "Viernes", "Sábado"],
+      "pickup_hours": "17:00–20:00",
+      "policy": null,
+      "tags": [],
+      "tier": "silver",
+      "pain": "new_empty",
+      "image_keyword": "fresh-pasta",
+      "activity_weight": 1,
+      "reply_rate": 0.6,
+      "products": []
+    },
+    {
+      "slug": "panaderia-hermanos-vega-nueva",
+      "name": "Panadería Hermanos Vega",
+      "description": "Pan artesanal familiar, mudándose a un nuevo local virtual en Independencia",
+      "bio": "Somos los Vega, cuatro hermanos que horneamos juntos desde que éramos chicos. Estamos cambiando nuestra dirección virtual, así que si nos buscaban antes, ahora estamos aquí. La calidad sigue siendo la misma de siempre.",
+      "category": "Panadería",
+      "city": "Independencia",
+      "building": "Pasaje Bellavista 45",
+      "opening_days": ["Martes", "Jueves", "Sábado", "Domingo"],
+      "pickup_hours": "08:00–13:00",
+      "policy": null,
+      "tags": [],
+      "tier": "silver",
+      "pain": "slug_moved",
+      "new_slug": "panaderia-vega",
+      "image_keyword": "family-bakery",
+      "activity_weight": 5,
+      "reply_rate": 0.65,
+      "products": [
+        {
+          "name": "Pan de Molde Casero",
+          "description": "Pan de molde hecho con mantequilla real y leche entera. Suave, perfecto para tostadas.",
+          "price": 4800,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "sandwich-bread",
+          "variants": [
+            {"name": "400g", "price_delta": 0, "in_stock": true},
+            {"name": "700g", "price_delta": 2500, "in_stock": true}
+          ],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "08:00–11:00"},
+            {"day_label": "Dom", "hours": "08:00–11:00"}
+          ]
+        },
+        {
+          "name": "Tortillas de Maíz Artesanales (x8)",
+          "description": "De maíz morado y blanco, hechas a mano. Perfectas para tacos o acompañar sopas.",
+          "price": 3200,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "tortilla",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Bizcochitos de Grasa (x6)",
+          "description": "Pequeños, crocantes y adictivos. El pan para el mate de los hermanos.",
+          "price": 2500,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "bizcochito",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Mar", "hours": "08:00–12:00"},
+            {"day_label": "Jue", "hours": "08:00–12:00"}
+          ]
+        },
+        {
+          "name": "Rosca de Pascua",
+          "description": "Rosca dulce con fruta confitada y azúcar perlada. Disponible todo el año por pedido.",
+          "price": 6500,
+          "stock": 0,
+          "status": "oncommission",
+          "image_keyword": "rosca",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Marraquetas Caseras (x4)",
+          "description": "El pan chileno por excelencia, crujiente y esponjoso. Las mejores del barrio.",
+          "price": 2000,
+          "stock": 0,
+          "status": "available",
+          "image_keyword": "marraqueta",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "08:00–11:00"}
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "brownies-gloria",
+      "name": "Los Brownies de la Gloria",
+      "description": "Brownies y barras de snack artesanales en Providencia, pausa de verano",
+      "bio": "Soy Gloria y mis brownies son legendarios en el edificio. Ahora estoy de vacaciones en Pucón hasta el 30 de julio, pero cuando vuelva vamos a retomar las entregas. Marca como favorito para que te avise cuando regrese.",
+      "category": "Galletas",
+      "city": "Providencia",
+      "building": "Edificio Calle Holanda 345",
+      "opening_days": [],
+      "pickup_hours": null,
+      "policy": "Tienda pausada por vacaciones de verano, regresa en agosto.",
+      "tags": [],
+      "tier": "silver",
+      "pain": "paused_vacation",
+      "image_keyword": "brownies",
+      "activity_weight": 2,
+      "reply_rate": 0.2,
+      "products": [
+        {
+          "name": "Brownie Clásico de Chocolate",
+          "description": "La base de todo: denso, fudgy, chocolate amargo, nueces. El brownie de referencia.",
+          "price": 2500,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "classic-brownie",
+          "variants": [
+            {"name": "Pack x4", "price_delta": -1500, "in_stock": false},
+            {"name": "Pack x8", "price_delta": -4000, "in_stock": false}
+          ],
+          "pickup_slots": []
+        },
+        {
+          "name": "Brownie de Oreo",
+          "description": "Brownie con galletas Oreo incrustadas y cobertura de crema de queso. Indulgente total.",
+          "price": 3000,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "oreo-brownie",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Barra Energética de Dátil y Almendra",
+          "description": "Sin azúcar añadida. Dátiles, almendras, coco y cacao. Energía limpia.",
+          "price": 2200,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "energy-bar",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Blondie de Macadamia",
+          "description": "Mantequilla dorada, chocolate blanco y macadamias enteras. Aromático y crujiente.",
+          "price": 2800,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "macadamia-blondie",
+          "variants": [],
+          "pickup_slots": []
+        }
+      ]
+    },
+    {
+      "slug": "empanadas-gourmet-danilo",
+      "name": "Empanadas Gourmet del Danilo",
+      "description": "Empanadas de autor con rellenos inusuales en Las Condes",
+      "bio": "Soy Danilo, chef de formación y vecino de Las Condes. Me cansé de los rellenos de siempre y empecé a experimentar: salmón con alcaparras, queso azul con pera, champiñones con trufa. Precio más alto, pero experiencia diferente.",
+      "category": "Empanadas",
+      "city": "Las Condes",
+      "building": "Torre Isidora 2000, piso 12",
+      "opening_days": ["Jueves", "Viernes", "Sábado"],
+      "pickup_hours": "19:00–21:30",
+      "policy": "Pedidos anticipados con 24 horas mínimo. Producción artesanal, cupos limitados.",
+      "tags": [],
+      "tier": "silver",
+      "pain": "inventory_only",
+      "image_keyword": "gourmet-empanada",
+      "activity_weight": 1,
+      "reply_rate": 0.55,
+      "products": [
+        {
+          "name": "Empanada de Salmón, Queso Crema y Alcaparras",
+          "description": "Salmón rosado con queso crema, cebolla morada y alcaparras. Sofisticada y deliciosa.",
+          "price": 4200,
+          "stock": 8,
+          "status": "available",
+          "image_keyword": "salmon-empanada",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "19:00–21:00"}
+          ]
+        },
+        {
+          "name": "Empanada de Queso Azul y Pera",
+          "description": "Queso azul gorgonzola con pera confitada en miel. Dulce y salado en perfecta armonía.",
+          "price": 3800,
+          "stock": 10,
+          "status": "available",
+          "image_keyword": "bluecheese-empanada",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Empanada de Champiñones Portobello y Trufa",
+          "description": "Portobello salteado con aceite de trufa negra y parmesano rallado. Lujosa y aromática.",
+          "price": 4500,
+          "stock": 6,
+          "status": "available",
+          "image_keyword": "truffle-empanada",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Vie", "hours": "19:00–21:00"}
+          ]
+        },
+        {
+          "name": "Empanada de Cordero y Chermoula",
+          "description": "Cordero desmechado con salsa chermoula norteafricana. Muy aromático y especiado.",
+          "price": 4800,
+          "stock": 4,
+          "status": "lowstock",
+          "image_keyword": "lamb-empanada",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Empanada de Burrata y Tomate Seco",
+          "description": "Burrata fresca con tomates secos en aceite de oliva y albahaca. Cremosa y mediterránea.",
+          "price": 4000,
+          "stock": 0,
+          "status": "soldout",
+          "image_keyword": "burrata-empanada",
+          "variants": [],
+          "pickup_slots": []
+        },
+        {
+          "name": "Pack Degustación (6 surtidas)",
+          "description": "Una de cada sabor disponible. Para probar todo sin decidir.",
+          "price": 22000,
+          "stock": 5,
+          "status": "available",
+          "image_keyword": "empanada-tasting",
+          "variants": [],
+          "pickup_slots": [
+            {"day_label": "Sáb", "hours": "19:00–21:30"}
+          ]
+        }
+      ]
+    }
+  ]
+}
