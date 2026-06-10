@@ -7,6 +7,17 @@
     <.live_title default="myoning">
       {assigns[:page_title]}
     </.live_title>
+    <%!-- SEO + share preview (WhatsApp reads og:* from the dead render). --%>
+    <meta name="description" content={meta_description(assigns)} />
+    <link :if={assigns[:conn]} rel="canonical" href={canonical_url(@conn)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="myoning" />
+    <meta property="og:title" content={assigns[:page_title] || "myoning"} />
+    <meta property="og:description" content={meta_description(assigns)} />
+    <meta :if={assigns[:conn]} property="og:url" content={canonical_url(@conn)} />
+    <meta :if={meta_image(assigns)} property="og:image" content={meta_image(assigns)} />
+    <meta name="twitter:card" content={if meta_image(assigns), do: "summary_large_image", else: "summary"} />
+    <link rel="icon" type="image/svg+xml" href={~p"/images/favicon.svg"} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

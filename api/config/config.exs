@@ -16,7 +16,9 @@ config :myoning_api, MyoningApiWeb.Endpoint,
   url: [host: "localhost"],
   adapter: Bandit.PhoenixAdapter,
   render_errors: [
-    formats: [json: MyoningApiWeb.ErrorJSON],
+    # Format negotiated per request: browsers get the branded HTML pages,
+    # the JSON API keeps its error shape.
+    formats: [html: MyoningApiWeb.ErrorHTML, json: MyoningApiWeb.ErrorJSON],
     layout: false
   ],
   pubsub_server: MyoningApi.PubSub,

@@ -91,6 +91,9 @@ defmodule MyoningApiWeb.Router do
   scope "/", MyoningApiWeb do
     pipe_through :browser
 
+    # Crawler index of the public pages. Literal route — before "/:slug".
+    get "/sitemap.xml", SitemapController, :index
+
     # One live_session for the whole public side so locale (set by the Locale
     # plug, replayed here from the session) is consistent across navigation.
     live_session :public, on_mount: [{MyoningApiWeb.Locale, :set_locale}] do

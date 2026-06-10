@@ -91,8 +91,8 @@ defmodule MyoningApiWeb.StorefrontLiveTest do
       assert html =~ "/uploads/store-logo.jpg"
     end
 
-    test "unknown slug redirects to the Vitrina", %{conn: conn} do
-      assert {:error, {:live_redirect, %{to: "/stores"}}} = live(conn, "/no-existe-jamas-2026")
+    test "unknown slug is a real 404 (no soft redirect)", %{conn: conn} do
+      assert_error_sent 404, fn -> get(conn, "/no-existe-jamas-2026") end
     end
   end
 

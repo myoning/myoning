@@ -1,5 +1,8 @@
-# See https://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
-#
-# To ban all spiders from the entire site uncomment the next two lines:
-# User-agent: *
-# Disallow: /
+# myoning — public storefront. Index the directory and store pages;
+# the owner admin and the JSON API are not content.
+User-agent: *
+Disallow: /admin
+Disallow: /api
+Disallow: /orders
+
+Sitemap: https://myoning.com/sitemap.xml

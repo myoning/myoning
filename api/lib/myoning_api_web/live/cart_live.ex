@@ -8,7 +8,8 @@ defmodule MyoningApiWeb.CartLive do
   def mount(%{"slug" => slug}, session, socket) do
     case Storefront.get_store_by_slug(slug) do
       nil ->
-        {:ok, push_navigate(socket, to: ~p"/stores")}
+        # Real 404, consistent with the storefront page.
+        raise MyoningApiWeb.NotFoundError
 
       store ->
         {:ok,

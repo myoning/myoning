@@ -10,14 +10,18 @@ defmodule MyoningApiWeb.StorefrontLive do
       {:active, store} ->
         cart = Cart.items(session["cart_token"], slug)
         products = Storefront.list_products_for_slug(slug)
+        cover = store_cover(store, products)
 
         {:ok,
          assign(socket,
            moving: false,
            page_title: store.name,
+           # Share preview (WhatsApp/og:): the store's pitch + its cover photo.
+           meta_description: store.description || store.bio,
+           meta_image: cover,
            store: store,
            products: products,
-           store_image: store_cover(store, products),
+           store_image: cover,
            reviews: Storefront.list_reviews_for_slug(slug),
            tab: "products",
            exhausted: Plans.exhausted?(store),
@@ -39,10 +43,8 @@ defmodule MyoningApiWeb.StorefrontLive do
          )}
 
       :not_found ->
-        {:ok,
-         socket
-         |> put_flash(:error, "Esa tienda no existe.")
-         |> push_navigate(to: ~p"/stores")}
+        # Real 404 (crawlers must see the status, not a soft redirect).
+        raise MyoningApiWeb.NotFoundError
     end
   end
 

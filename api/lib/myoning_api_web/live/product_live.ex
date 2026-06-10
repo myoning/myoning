@@ -17,6 +17,9 @@ defmodule MyoningApiWeb.ProductLive do
       {:ok,
        assign(socket,
          page_title: product.name,
+         # Share preview: the product's pitch + photo (store's as fallback).
+         meta_description: product.description || store.description,
+         meta_image: if(has_image?(product), do: product.image_url),
          store: store,
          product: product,
          cart_token: session["cart_token"],
