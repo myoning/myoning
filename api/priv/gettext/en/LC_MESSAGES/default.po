@@ -162,14 +162,14 @@ msgid_plural "%{count} años en el edificio"
 msgstr[0] "%{count} year in the building"
 msgstr[1] "%{count} years in the building"
 
-#: lib/myoning_api_web/format.ex:155
+#: lib/myoning_api_web/format.ex:169
 #, elixir-autogen, elixir-format
 msgid "%{count} día"
 msgid_plural "%{count} días"
 msgstr[0] "%{count} day"
 msgstr[1] "%{count} days"
 
-#: lib/myoning_api_web/format.ex:156
+#: lib/myoning_api_web/format.ex:170
 #, elixir-autogen, elixir-format
 msgid "%{count} hora"
 msgid_plural "%{count} horas"
@@ -183,12 +183,12 @@ msgid_plural "%{count} ítems"
 msgstr[0] "%{count} item"
 msgstr[1] "%{count} items"
 
-#: lib/myoning_api_web/format.ex:149
+#: lib/myoning_api_web/format.ex:163
 #, elixir-autogen, elixir-format
 msgid "%{days} y %{hours}"
 msgstr "%{days} and %{hours}"
 
-#: lib/myoning_api_web/format.ex:116
+#: lib/myoning_api_web/format.ex:130
 #: lib/myoning_api_web/live/admin/products_live.ex:22
 #, elixir-autogen, elixir-format
 msgid "Agotado"
@@ -219,7 +219,7 @@ msgstr "You haven't placed any orders yet."
 msgid "Aún no hay reseñas. ¡Sé la primera en pedir!"
 msgstr "No reviews yet. Be the first to order!"
 
-#: lib/myoning_api_web/format.ex:130
+#: lib/myoning_api_web/format.ex:144
 #, elixir-autogen, elixir-format
 msgid "Cancelado"
 msgstr "Cancelled"
@@ -234,7 +234,7 @@ msgstr "Quantity"
 msgid "Carrito"
 msgstr "Cart"
 
-#: lib/myoning_api_web/format.ex:126
+#: lib/myoning_api_web/format.ex:140
 #, elixir-autogen, elixir-format
 msgid "Confirmado"
 msgstr "Confirmed"
@@ -255,12 +255,12 @@ msgstr "Days:"
 msgid "Eliminar"
 msgstr "Remove"
 
-#: lib/myoning_api_web/format.ex:127
+#: lib/myoning_api_web/format.ex:141
 #, elixir-autogen, elixir-format
 msgid "En espera de pago"
 msgstr "Awaiting payment"
 
-#: lib/myoning_api_web/format.ex:129
+#: lib/myoning_api_web/format.ex:143
 #, elixir-autogen, elixir-format
 msgid "Entregado"
 msgstr "Delivered"
@@ -311,7 +311,7 @@ msgstr "Pickup hours:"
 msgid "Ir a la tienda →"
 msgstr "Go to the store →"
 
-#: lib/myoning_api_web/format.ex:128
+#: lib/myoning_api_web/format.ex:142
 #, elixir-autogen, elixir-format
 msgid "Listo para retirar"
 msgstr "Ready for pickup"
@@ -326,8 +326,8 @@ msgstr "Message for the store (optional)"
 msgid "Pedir por WhatsApp"
 msgstr "Order via WhatsApp"
 
-#: lib/myoning_api_web/format.ex:125
-#: lib/myoning_api_web/format.ex:131
+#: lib/myoning_api_web/format.ex:139
+#: lib/myoning_api_web/format.ex:145
 #, elixir-autogen, elixir-format
 msgid "Pendiente"
 msgstr "Pending"
@@ -337,7 +337,7 @@ msgstr "Pending"
 msgid "Política"
 msgstr "Policy"
 
-#: lib/myoning_api_web/format.ex:117
+#: lib/myoning_api_web/format.ex:131
 #: lib/myoning_api_web/live/admin/products_live.ex:23
 #, elixir-autogen, elixir-format
 msgid "Por encargo"
@@ -355,7 +355,7 @@ msgstr "Out of stock"
 msgid "Productos"
 msgstr "Products"
 
-#: lib/myoning_api_web/format.ex:115
+#: lib/myoning_api_web/format.ex:129
 #: lib/myoning_api_web/live/admin/products_live.ex:21
 #, elixir-autogen, elixir-format
 msgid "Quedan pocas"
@@ -428,7 +428,7 @@ msgstr "See the products"
 msgid "ahora vive en otro link."
 msgstr "now lives at another link."
 
-#: lib/myoning_api_web/format.ex:151
+#: lib/myoning_api_web/format.ex:165
 #, elixir-autogen, elixir-format
 msgid "menos de una hora"
 msgstr "less than an hour"
@@ -448,7 +448,7 @@ msgstr "10,000 contacts per month"
 msgid "A este número llegan los pedidos."
 msgstr "Orders arrive at this number."
 
-#: lib/myoning_api_web/controllers/owner_session_controller.ex:38
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:53
 #, elixir-autogen, elixir-format
 msgid "Acabamos de enviarte un código. Espera unos segundos."
 msgstr "We just sent you a code. Wait a few seconds."
@@ -480,7 +480,7 @@ msgstr "Years in the building"
 msgid "Aún no hay pedidos"
 msgstr "No orders yet"
 
-#: lib/myoning_api_web/live/admin/dashboard_live.ex:40
+#: lib/myoning_api_web/live/admin/dashboard_live.ex:43
 #, elixir-autogen, elixir-format
 msgid "Aún no tienes una tienda"
 msgstr "You don't have a store yet"
@@ -511,7 +511,7 @@ msgstr "Unusual change: mark the order as %{status}?"
 msgid "Cancelar"
 msgstr "Cancel"
 
-#: lib/myoning_api_web/controllers/owner_session_controller.ex:83
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:98
 #, elixir-autogen, elixir-format
 msgid "Cerraste sesión."
 msgstr "You signed out."
@@ -543,12 +543,12 @@ msgstr "Unlimited contacts"
 msgid "Crea tu tienda"
 msgstr "Create your store"
 
-#: lib/myoning_api_web/live/admin/dashboard_live.ex:41
+#: lib/myoning_api_web/live/admin/dashboard_live.ex:44
 #, elixir-autogen, elixir-format
 msgid "Crea tu vitrina en un minuto y empieza a recibir pedidos por WhatsApp."
 msgstr "Set up your storefront in a minute and start taking orders on WhatsApp."
 
-#: lib/myoning_api_web/live/admin/dashboard_live.ex:47
+#: lib/myoning_api_web/live/admin/dashboard_live.ex:50
 #: lib/myoning_api_web/live/admin/onboarding_live.ex:155
 #, elixir-autogen, elixir-format
 msgid "Crear mi tienda"
@@ -564,8 +564,8 @@ msgstr "When a customer orders via WhatsApp from your store, it will show up her
 msgid "Cuéntale al cliente qué es"
 msgstr "Tell the customer what it is"
 
-#: lib/myoning_api_web/controllers/owner_session_controller.ex:29
-#: lib/myoning_api_web/controllers/owner_session_controller.ex:58
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:44
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:73
 #, elixir-autogen, elixir-format
 msgid "Código"
 msgstr "Code"
@@ -575,7 +575,7 @@ msgstr "Code"
 msgid "Código de 6 dígitos"
 msgstr "6-digit code"
 
-#: lib/myoning_api_web/controllers/owner_session_controller.ex:57
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:72
 #, elixir-autogen, elixir-format
 msgid "Código incorrecto o expirado. Pídelo de nuevo si hace falta."
 msgstr "Wrong or expired code. Request a new one if needed."
@@ -679,7 +679,7 @@ msgstr "Sign in"
 msgid "Entrar como tienda demo (sin código)"
 msgstr "Enter as a demo store (no code)"
 
-#: lib/myoning_api_web/controllers/owner_session_controller.ex:68
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:83
 #, elixir-autogen, elixir-format
 msgid "Entraste como tienda demo (SOLO STG)."
 msgstr "You're in as a demo store (STAGING ONLY)."
@@ -779,7 +779,7 @@ msgstr "Up to 50 products"
 msgid "Horario de retiro"
 msgstr "Pickup hours"
 
-#: lib/myoning_api_web/controllers/owner_session_controller.ex:33
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:48
 #, elixir-autogen, elixir-format
 msgid "Ingresa un número válido con código de país, ej: +56 9 1234 5678."
 msgstr "Enter a valid number with country code, e.g. +56 9 1234 5678."
@@ -814,13 +814,13 @@ msgstr "What appears under the name."
 msgid "Lo que aparece bajo tu nombre"
 msgstr "What appears under your name"
 
-#: lib/myoning_api_web/live/admin/dashboard_live.ex:12
+#: lib/myoning_api_web/live/admin/dashboard_live.ex:15
 #: lib/myoning_api_web/live/admin/onboarding_live.ex:82
 #, elixir-autogen, elixir-format
 msgid "Mi panel"
 msgstr "My dashboard"
 
-#: lib/myoning_api_web/live/admin/dashboard_live.ex:19
+#: lib/myoning_api_web/live/admin/dashboard_live.ex:22
 #, elixir-autogen, elixir-format
 msgid "Mis tiendas"
 msgstr "My stores"
@@ -832,12 +832,12 @@ msgstr "My stores"
 msgid "Métricas"
 msgstr "Metrics"
 
-#: lib/myoning_api_web/controllers/owner_session_controller.ex:73
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:88
 #, elixir-autogen, elixir-format
 msgid "No encontramos esa tienda demo."
 msgstr "We couldn't find that demo store."
 
-#: lib/myoning_api_web/controllers/owner_session_controller.ex:43
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:58
 #, elixir-autogen, elixir-format
 msgid "No pudimos enviar el código. Intenta de nuevo en un momento."
 msgstr "We couldn't send the code. Try again in a moment."
@@ -887,7 +887,7 @@ msgstr "Name"
 msgid "Nombre de la tienda"
 msgstr "Store name"
 
-#: lib/myoning_api_web/live/admin/dashboard_live.ex:27
+#: lib/myoning_api_web/live/admin/dashboard_live.ex:30
 #, elixir-autogen, elixir-format
 msgid "Nueva"
 msgstr "New"
@@ -1010,7 +1010,7 @@ msgstr "Check the marked fields."
 msgid "Revisa tu WhatsApp"
 msgstr "Check your WhatsApp"
 
-#: lib/myoning_api_web/live/admin/dashboard_live.ex:34
+#: lib/myoning_api_web/live/admin/dashboard_live.ex:37
 #, elixir-autogen, elixir-format
 msgid "Salir"
 msgstr "Sign out"
@@ -1164,7 +1164,7 @@ msgstr "redirects here for"
 msgid "tu-tienda"
 msgstr "your-store"
 
-#: lib/myoning_api_web/controllers/owner_session_controller.ex:52
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:67
 #, elixir-autogen, elixir-format
 msgid "¡Hola de nuevo!"
 msgstr "Welcome back!"
@@ -1188,3 +1188,8 @@ msgstr "Delete \"%{name}\"? This can't be undone."
 #, elixir-autogen, elixir-format
 msgid "¿Qué vendes?"
 msgstr "What do you sell?"
+
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:33
+#, elixir-autogen, elixir-format
+msgid "Demasiados intentos. Espera un momento e inténtalo de nuevo."
+msgstr "Too many attempts. Wait a moment and try again."

@@ -12,12 +12,11 @@ defmodule MyoningApiWeb.AuthController do
   require Logger
 
   alias MyoningApi.Auth
-  alias MyoningApi.RateLimiter
-  alias MyoningApiWeb.ClientIP
+  alias MyoningApiWeb.OtpLimits
   alias MyoningApiWeb.Plugs.RateLimit
 
   def request_otp(conn, %{"phone" => phone}) when is_binary(phone) do
-    case check_otp_limits(conn, phone) do
+    case OtpLimits.check(conn, phone) do
       {:deny, retry_after} ->
         RateLimit.reject(conn, retry_after)
 
@@ -98,29 +97,4 @@ defmodule MyoningApiWeb.AuthController do
     })
   end
 
-  # Run the layered OTP limits in order, short-circuiting on the first breach.
-  # OTP sends cost money, so the limits are conservative and layered: per-IP
-  # burst + hourly, a global hourly ceiling, and a per-phone daily cap. They're
-  # read from config at request time (see config.exs) so ops can tune them.
-  # Earlier (passing) buckets are counted; once one denies we stop, so we don't
-  # inflate the remaining counters for a request we're rejecting anyway.
-  defp check_otp_limits(conn, phone) do
-    limits = Application.fetch_env!(:myoning_api, :rate_limits)
-    ip = ClientIP.get(conn)
-    phone_key = Auth.normalize_phone(phone)
-
-    with :ok <- limit({:otp_ip_min, ip}, limits[:otp_ip_per_minute]),
-         :ok <- limit({:otp_ip_hour, ip}, limits[:otp_ip_per_hour]),
-         :ok <- limit(:otp_global, limits[:otp_global_per_hour]),
-         :ok <- limit({:otp_phone, phone_key}, limits[:otp_phone_per_day]) do
-      :ok
-    end
-  end
-
-  defp limit(bucket, {max, window}) do
-    case RateLimiter.hit(bucket, max, window) do
-      {:allow, _count} -> :ok
-      {:deny, retry_after} -> {:deny, retry_after}
-    end
-  end
 end

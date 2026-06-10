@@ -17,6 +17,7 @@ defmodule MyoningApiWeb.OwnerSessionController do
   alias MyoningApi.{Auth, Repo, Storefront}
   alias MyoningApi.Auth.Owner
   alias MyoningApi.Storefront.Store
+  alias MyoningApiWeb.OtpLimits
   alias MyoningApiWeb.OwnerAuth
 
   def new(conn, _params) do
@@ -24,6 +25,20 @@ defmodule MyoningApiWeb.OwnerSessionController do
   end
 
   def request_otp(conn, %{"phone" => phone}) do
+    # Same layered spend caps as the JSON endpoint (per-IP, global, per-phone)
+    # — the HTML form must not be a side door around the WhatsApp send budget.
+    case OtpLimits.check(conn, phone) do
+      {:deny, _retry_after} ->
+        conn
+        |> put_flash(:error, gettext("Demasiados intentos. Espera un momento e inténtalo de nuevo."))
+        |> render_login(phone: phone)
+
+      :ok ->
+        send_code(conn, phone)
+    end
+  end
+
+  defp send_code(conn, phone) do
     case Auth.request_otp(phone) do
       {:ok, :sent} ->
         render(conn, :verify, phone: phone, page_title: gettext("Código") <> " · myoning")
