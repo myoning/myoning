@@ -25,4 +25,14 @@ defmodule MyoningApi.Storefront.ProductPickupSlot do
     |> validate_required(@required)
     |> assoc_constraint(:product)
   end
+
+  @doc """
+  Changeset for nested editing through `Product.changeset` (`cast_assoc`). No
+  `product_id` is required — `cast_assoc` injects the parent association.
+  """
+  def nested_changeset(slot, attrs) do
+    slot
+    |> cast(attrs, ~w(day_label hours available position)a)
+    |> validate_required([:day_label, :hours])
+  end
 end

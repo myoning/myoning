@@ -103,6 +103,17 @@ defmodule MyoningApi.Auth do
   @doc "Look up an owner by id (for plug)."
   def get_owner(id), do: Repo.get(Owner, id)
 
+  @doc "Update the owner's display name (shown in the admin header)."
+  def update_display_name(%Owner{} = owner, name) do
+    name = name |> to_string() |> String.trim()
+    name = if name == "", do: nil, else: name
+
+    owner
+    |> Ecto.Changeset.change(display_name: name)
+    |> Ecto.Changeset.validate_length(:display_name, max: 60)
+    |> Repo.update()
+  end
+
   @doc """
   Make sure the owner has a server-side session token, generating one on
   first login. The signed admin cookie must carry the current value (see

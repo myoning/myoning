@@ -26,4 +26,16 @@ defmodule MyoningApi.Storefront.ProductVariant do
     |> validate_required(@required)
     |> assoc_constraint(:product)
   end
+
+  @doc """
+  Changeset for nested editing through `Product.changeset` (`cast_assoc`). No
+  `product_id` is required — `cast_assoc` injects the parent association. We
+  ignore `is_default` for now (the buyer's default variant falls back to the
+  first; there's no owner control to mark a default yet).
+  """
+  def nested_changeset(variant, attrs) do
+    variant
+    |> cast(attrs, ~w(name price_delta in_stock position)a)
+    |> validate_required([:name])
+  end
 end

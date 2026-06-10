@@ -18,9 +18,11 @@ defmodule MyoningApiWeb.CartLive do
            page_title: gettext("Carrito") <> " · " <> store.name,
            store: store,
            cart_token: session["cart_token"],
-           # Cap spent -> no ordering from here either (direct-URL bypass).
+           # Cap spent or store paused -> no ordering from here either.
            exhausted: Plans.exhausted?(store),
-           note: ""
+           paused: store.is_paused,
+           note: "",
+           customer_name: ""
          )
          |> load_cart()}
     end
@@ -48,17 +50,20 @@ defmodule MyoningApiWeb.CartLive do
     {:noreply, load_cart(socket)}
   end
 
-  def handle_event("note", %{"note" => note}, socket) do
-    {:noreply, assign(socket, note: note)}
+  def handle_event("note", params, socket) do
+    note = Map.get(params, "note", socket.assigns.note)
+    customer_name = Map.get(params, "customer_name", socket.assigns.customer_name)
+    {:noreply, assign(socket, note: note, customer_name: customer_name)}
   end
 
   # Fired by the OrderOnTap JS hook the moment the buyer taps "Pedir por
   # WhatsApp" — records the order (so it shows in the owner's Pedidos and the
   # buyer's "Mis pedidos") while the link still opens WhatsApp from the tap.
   def handle_event("order", _params, socket) do
-    %{store: store, cart_token: token, items: items, note: note} = socket.assigns
+    %{store: store, cart_token: token, items: items, note: note, customer_name: customer_name} =
+      socket.assigns
 
-    case Orders.create_from_cart(store, token, items, note: note) do
+    case Orders.create_from_cart(store, token, items, note: note, customer_name: customer_name) do
       {:ok, _order} ->
         Cart.clear(token, store.id)
 
@@ -66,6 +71,12 @@ defmodule MyoningApiWeb.CartLive do
          socket
          |> put_flash(:info, gettext("Registramos tu pedido 🎉 Te seguirán por WhatsApp."))
          |> push_navigate(to: ~p"/orders")}
+
+      {:error, :paused} ->
+        {:noreply,
+         socket
+         |> assign(paused: true)
+         |> put_flash(:error, gettext("Esta tienda está en pausa: puedes mirar el catálogo, pero no recibe pedidos por ahora."))}
 
       {:error, :exhausted} ->
         {:noreply,
@@ -127,6 +138,14 @@ defmodule MyoningApiWeb.CartLive do
         </div>
 
         <form phx-change="note">
+          <input
+            name="customer_name"
+            type="text"
+            phx-debounce="blur"
+            placeholder={gettext("Tu nombre (para el pedido)")}
+            value={@customer_name}
+            class="mb-2 w-full rounded-xl border border-mo-border bg-white p-3 text-sm text-ink placeholder:text-ink-muted focus:border-caramel focus:outline-none"
+          />
           <textarea
             name="note"
             phx-debounce="blur"
@@ -140,13 +159,19 @@ defmodule MyoningApiWeb.CartLive do
       <div :if={@items != []} class="fixed inset-x-0 bottom-0 border-t border-mo-border bg-cream/95 p-4 backdrop-blur">
         <div class="mx-auto max-w-2xl">
           <div
-            :if={@exhausted}
+            :if={@paused}
+            class="flex items-center gap-2 rounded-2xl bg-warn-bg px-5 py-3.5 text-sm font-medium text-warn-ink"
+          >
+            ⏸ {gettext("Esta tienda está en pausa: puedes mirar el catálogo, pero no recibe pedidos por ahora.")}
+          </div>
+          <div
+            :if={@exhausted and not @paused}
             class="flex items-center gap-2 rounded-2xl bg-warn-bg px-5 py-3.5 text-sm font-medium text-warn-ink"
           >
             ⏳ {gettext("Esta tienda está completa este mes. Vuelve el primero del mes que viene.")}
           </div>
           <a
-            :if={@wa_href && !@exhausted}
+            :if={@wa_href && !@exhausted && !@paused}
             id="wa-order"
             phx-hook="OrderOnTap"
             href={@wa_href}
@@ -165,15 +190,18 @@ defmodule MyoningApiWeb.CartLive do
 
   defp wa_href(%{items: []}), do: nil
 
-  defp wa_href(%{store: store, items: items, subtotal: subtotal, note: note}) do
+  defp wa_href(%{store: store, items: items, subtotal: subtotal, note: note, customer_name: customer_name}) do
     lines =
       Enum.map_join(items, "\n", fn it ->
         label = it.name <> if(it.variant_name, do: " (#{it.variant_name})", else: "")
         "• #{it.qty}× #{label} · #{clp(Cart.unit_price(it) * it.qty)}"
       end)
 
+    name_trimmed = customer_name |> String.trim()
+
     extras =
       []
+      |> maybe_add(name_trimmed != "" and name_trimmed, &"Soy #{&1}.")
       |> maybe_add(Enum.find_value(items, & &1.slot_label), &"Para retirar: #{&1}")
       |> maybe_add(note != "" and note, &"Nota: #{&1}")
 

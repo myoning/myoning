@@ -10,9 +10,10 @@ defmodule MyoningApiWeb.ProductLive do
     product = store && Storefront.get_product_for_slug(slug, id)
 
     if product do
-      # An exhausted store (monthly contact cap spent) blocks ordering here
-      # too — the storefront hides the links, but direct URLs must not bypass.
+      # A paused or exhausted store blocks ordering here too — the storefront
+      # hides the links, but direct URLs must not bypass the gates.
       exhausted = Plans.exhausted?(store)
+      paused = store.is_paused
 
       {:ok,
        assign(socket,
@@ -27,7 +28,8 @@ defmodule MyoningApiWeb.ProductLive do
          slot: default_slot(product.pickup_slots),
          qty: 1,
          exhausted: exhausted,
-         blocked: soldout?(product) or exhausted
+         paused: paused,
+         blocked: soldout?(product) or exhausted or paused
        )}
     else
       {:ok,
@@ -192,9 +194,11 @@ defmodule MyoningApiWeb.ProductLive do
             <span class="font-display font-bold">{clp(@total)}</span>
           </button>
           <p :if={@blocked} class="text-center text-sm font-medium text-ink-muted">
-            {if @exhausted,
-              do: gettext("Esta tienda está completa este mes. Vuelve el primero del mes que viene."),
-              else: gettext("Producto agotado")}
+            {cond do
+              @paused -> gettext("Esta tienda está en pausa: puedes mirar el catálogo, pero no recibe pedidos por ahora.")
+              @exhausted -> gettext("Esta tienda está completa este mes. Vuelve el primero del mes que viene.")
+              true -> gettext("Producto agotado")
+            end}
           </p>
         </div>
       </div>

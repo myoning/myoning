@@ -12,11 +12,10 @@ defmodule MyoningApiWeb.BuyerStorefrontTest do
   defp buyer_conn(conn, token), do: Plug.Test.init_test_session(conn, %{"cart_token" => token})
   defp token, do: "buyer-#{System.unique_integer([:positive])}"
 
-  # Today's day name AS THE DIRECTORY COMPARES IT: open_now? matches on the
-  # first 3 letters of an UNACCENTED Spanish day (see DirectoryLive.es_day/1),
-  # so we store the unaccented spelling to keep the pill tests deterministic on
-  # any weekday. (The accent mismatch on miércoles/sábado is a real bug, with a
-  # dedicated @tag :skip repro below.)
+  # Today's day name as an owner might store it. open_now? slugify-folds the
+  # stored day before matching its 3-letter prefix (see DirectoryLive), so
+  # accented spellings work too — the accented path ("Miércoles"/"Sábado")
+  # has its own regression test below.
   @es_days_unaccented %{
     1 => "Lunes",
     2 => "Martes",

@@ -3,12 +3,14 @@ defmodule MyoningApiWeb.StorefrontLive do
   use MyoningApiWeb, :live_view
 
   alias MyoningApi.{Cart, Plans, Storefront}
+  alias MyoningApi.Storefront.Review
 
   @impl true
   def mount(%{"slug" => slug}, session, socket) do
     case Storefront.resolve_slug(slug) do
       {:active, store} ->
-        cart = Cart.items(session["cart_token"], store.id)
+        cart_token = session["cart_token"]
+        cart = Cart.items(cart_token, store.id)
         products = Storefront.list_products_for_slug(slug)
         cover = store_cover(store, products)
 
@@ -25,6 +27,13 @@ defmodule MyoningApiWeb.StorefrontLive do
            reviews: Storefront.list_reviews_for_slug(slug),
            tab: "products",
            exhausted: Plans.exhausted?(store),
+           paused: store.is_paused,
+           cart_token: cart_token,
+           # The buyer can leave one review per device per store; once they have,
+           # we hide the form behind a thank-you note.
+           already_reviewed: Storefront.reviewed_by?(store.id, cart_token),
+           # nil = form hidden; a Phoenix.HTML.Form = form open.
+           review_form: nil,
            cart_count: Cart.count(cart),
            cart_subtotal: Cart.subtotal(cart)
          )}
@@ -55,6 +64,49 @@ defmodule MyoningApiWeb.StorefrontLive do
   @impl true
   def handle_event("tab", %{"tab" => tab}, socket) do
     {:noreply, assign(socket, tab: tab)}
+  end
+
+  # Open the "write a review" form (a fresh, empty changeset).
+  def handle_event("review-open", _params, socket) do
+    {:noreply, assign(socket, review_form: blank_review_form())}
+  end
+
+  def handle_event("review-cancel", _params, socket) do
+    {:noreply, assign(socket, review_form: nil)}
+  end
+
+  # Star buttons set the rating; keep the rest of what the buyer already typed.
+  def handle_event("review-rate", %{"rating" => rating}, socket) do
+    params = Map.put(current_review_params(socket), "rating", rating)
+    {:noreply, assign(socket, review_form: build_review_form(params))}
+  end
+
+  def handle_event("review-validate", %{"review" => params}, socket) do
+    {:noreply, assign(socket, review_form: build_review_form(params, :validate))}
+  end
+
+  def handle_event("review-submit", %{"review" => params}, socket) do
+    case Storefront.create_review(socket.assigns.store, params, socket.assigns.cart_token) do
+      {:ok, %{store: store}} ->
+        {:noreply,
+         socket
+         |> assign(
+           store: store,
+           reviews: Storefront.list_reviews_for_slug(store.slug),
+           review_form: nil,
+           already_reviewed: true
+         )
+         |> put_flash(:info, gettext("¡Gracias por tu reseña!"))}
+
+      {:error, :already_reviewed} ->
+        {:noreply,
+         socket
+         |> assign(review_form: nil, already_reviewed: true)
+         |> put_flash(:error, gettext("Ya dejaste una reseña en esta tienda. ¡Gracias!"))}
+
+      {:error, %Ecto.Changeset{} = changeset} ->
+        {:noreply, assign(socket, review_form: to_form(changeset, as: :review))}
+    end
   end
 
   @impl true
@@ -141,7 +193,13 @@ defmodule MyoningApiWeb.StorefrontLive do
       </nav>
 
       <div
-        :if={@exhausted}
+        :if={@paused}
+        class="mx-4 mt-3 flex items-center gap-2 rounded-xl bg-warn-bg p-3 text-sm text-warn-ink"
+      >
+        ⏸ {gettext("Esta tienda está en pausa: puedes mirar el catálogo, pero no recibe pedidos por ahora.")}
+      </div>
+      <div
+        :if={@exhausted and not @paused}
         class="mx-4 mt-3 flex items-center gap-2 rounded-xl bg-warn-bg p-3 text-sm text-warn-ink"
       >
         ⏳ {gettext("Esta tienda está completa este mes. Vuelve el primero del mes que viene.")}
@@ -153,12 +211,30 @@ defmodule MyoningApiWeb.StorefrontLive do
           {gettext("Esta tienda aún no tiene productos publicados.")}
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <.product_card :for={p <- @products} store={@store} product={p} exhausted={@exhausted} />
+          <.product_card :for={p <- @products} store={@store} product={p} exhausted={@exhausted or @paused} />
         </div>
       </section>
 
       <%!-- Reseñas --%>
       <section :if={@tab == "reviews"} class="space-y-3 px-4 pt-4">
+        <%!-- Write a review: a CTA, the open form, or a thank-you once done. --%>
+        <p
+          :if={@already_reviewed}
+          class="rounded-2xl border border-mo-border bg-cream-soft p-4 text-center text-sm text-ink-soft"
+        >
+          {gettext("Ya dejaste una reseña en esta tienda. ¡Gracias!")}
+        </p>
+        <button
+          :if={!@already_reviewed and is_nil(@review_form)}
+          type="button"
+          phx-click="review-open"
+          class="w-full rounded-2xl border border-dashed border-caramel/60 bg-white py-3 text-sm font-semibold text-caramel-dark transition hover:bg-caramel-soft"
+        >
+          {gettext("Escribir reseña")}
+        </button>
+
+        <.review_form :if={@review_form} form={@review_form} />
+
         <div :if={@reviews == []} class="rounded-2xl border border-mo-border bg-white p-6 text-center text-ink-soft">
           {gettext("Aún no hay reseñas. ¡Sé la primera en pedir!")}
         </div>
@@ -189,7 +265,14 @@ defmodule MyoningApiWeb.StorefrontLive do
           <span :if={@store.pickup_hours}>{gettext("Horario de retiro:")} {@store.pickup_hours}</span>
         </.about_block>
         <.about_block :if={@store.policy} label={gettext("Política")}>{@store.policy}</.about_block>
-        <p class="mt-6 text-sm text-ink-muted underline">{gettext("Reportar tienda")}</p>
+        <a
+          href={"https://wa.me/56936641207?text=" <> URI.encode(gettext("Hola, quiero reportar la tienda") <> " myoning.com/" <> @store.slug)}
+          target="_blank"
+          rel="noopener"
+          class="mt-6 inline-block text-sm text-ink-muted underline transition hover:text-ink-soft"
+        >
+          {gettext("Reportar tienda")}
+        </a>
       </section>
 
       <p :if={Plans.watermark?(@store.tier)} class="mt-8 pb-2 text-center text-xs text-ink-muted">
@@ -231,6 +314,87 @@ defmodule MyoningApiWeb.StorefrontLive do
     >
       {@label}
     </button>
+    """
+  end
+
+  attr :form, Phoenix.HTML.Form, required: true
+
+  defp review_form(assigns) do
+    assigns = assign(assigns, selected: selected_rating(assigns.form))
+
+    ~H"""
+    <.form
+      for={@form}
+      phx-change="review-validate"
+      phx-submit="review-submit"
+      class="rounded-2xl border border-mo-border bg-white p-4 space-y-3"
+    >
+      <p class="font-display text-base font-semibold text-ink">{gettext("Tu reseña")}</p>
+
+      <div>
+        <%!-- Star picker: each button sets the rating; a hidden field carries it
+             to the form so validate/submit see the value. --%>
+        <input type="hidden" name="review[rating]" value={@selected} />
+        <div class="flex items-center gap-1">
+          <button
+            :for={n <- 1..5}
+            type="button"
+            phx-click="review-rate"
+            phx-value-rating={n}
+            aria-label={gettext("%{count} estrellas", count: n)}
+            class={["text-2xl leading-none transition", n <= @selected && "text-star" || "text-ink-muted hover:text-star/70"]}
+          >
+            {(n <= @selected && "★") || "☆"}
+          </button>
+        </div>
+        <p :for={msg <- Enum.map(@form[:rating].errors, &translate_review_error/1)} class="mt-1 text-xs text-danger-ink">
+          {msg}
+        </p>
+      </div>
+
+      <div>
+        <input
+          type="text"
+          name="review[author_name]"
+          value={Phoenix.HTML.Form.normalize_value("text", @form[:author_name].value)}
+          placeholder={gettext("Tu nombre")}
+          maxlength="60"
+          class="w-full rounded-xl border border-mo-border bg-white p-3 text-sm text-ink placeholder:text-ink-muted focus:border-caramel focus:outline-none"
+        />
+        <p :for={msg <- Enum.map(@form[:author_name].errors, &translate_review_error/1)} class="mt-1 text-xs text-danger-ink">
+          {msg}
+        </p>
+      </div>
+
+      <div>
+        <textarea
+          name="review[text]"
+          rows="3"
+          maxlength="500"
+          placeholder={gettext("¿Cómo fue tu experiencia?")}
+          class="w-full rounded-xl border border-mo-border bg-white p-3 text-sm text-ink placeholder:text-ink-muted focus:border-caramel focus:outline-none"
+        >{Phoenix.HTML.Form.normalize_value("textarea", @form[:text].value)}</textarea>
+        <p :for={msg <- Enum.map(@form[:text].errors, &translate_review_error/1)} class="mt-1 text-xs text-danger-ink">
+          {msg}
+        </p>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button
+          type="button"
+          phx-click="review-cancel"
+          class="flex-1 rounded-xl border border-mo-border bg-white py-2.5 text-sm font-semibold text-ink-soft transition hover:bg-cream-soft"
+        >
+          {gettext("Cancelar")}
+        </button>
+        <button
+          type="submit"
+          class="flex-1 rounded-xl bg-caramel py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-caramel-dark"
+        >
+          {gettext("Publicar reseña")}
+        </button>
+      </div>
+    </.form>
     """
   end
 
@@ -308,10 +472,50 @@ defmodule MyoningApiWeb.StorefrontLive do
   defp store_cover(_store, products),
     do: Enum.find_value(products, fn p -> if has_image?(p), do: p.image_url end)
 
+  # ---- review form -----------------------------------------------------
+
+  defp blank_review_form, do: build_review_form(%{"rating" => "5"})
+
+  defp build_review_form(params, action \\ nil) do
+    changeset = Review.public_changeset(%Review{}, params)
+    changeset = if action, do: Map.put(changeset, :action, action), else: changeset
+    to_form(changeset, as: :review)
+  end
+
+  # The values the buyer has typed into the open form, so a star tap doesn't
+  # wipe the name/text they already entered.
+  defp current_review_params(%{assigns: %{review_form: %Phoenix.HTML.Form{source: cs}}}) do
+    %{
+      "author_name" => Ecto.Changeset.get_field(cs, :author_name) || "",
+      "rating" => to_string(Ecto.Changeset.get_field(cs, :rating) || ""),
+      "text" => Ecto.Changeset.get_field(cs, :text) || ""
+    }
+  end
+
+  defp current_review_params(_socket), do: %{"rating" => "5"}
+
+  # The rating currently chosen in the open form (for the star button fill).
+  defp selected_rating(%Phoenix.HTML.Form{source: cs}) do
+    case Ecto.Changeset.get_field(cs, :rating) do
+      n when is_integer(n) -> n
+      _ -> 0
+    end
+  end
+
   defp stars(n) when is_integer(n) and n >= 0 and n <= 5,
     do: String.duplicate("★", n) <> String.duplicate("☆", 5 - n)
 
   defp stars(_), do: "★★★★★"
+
+  # Standard Phoenix Ecto error translation (the "errors" Gettext domain). The
+  # buyer storefront doesn't import AdminComponents, so it carries its own.
+  defp translate_review_error({msg, opts}) do
+    if count = opts[:count] do
+      Gettext.dngettext(MyoningApiWeb.Gettext, "errors", msg, msg, count, opts)
+    else
+      Gettext.dgettext(MyoningApiWeb.Gettext, "errors", msg, opts)
+    end
+  end
 
   # ---- localized counts ------------------------------------------------
 

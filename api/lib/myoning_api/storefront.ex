@@ -1,11 +1,14 @@
 defmodule MyoningApi.Storefront do
   @moduledoc """
-  Read-side context for the public storefront. The buyer hits this through
-  `/api/stores/:slug` and friends. No writes here yet — owner-side comes
-  in a later sprint with auth.
+  Context for the public storefront. The buyer hits this through
+  `/api/stores/:slug` and friends. Mostly read-side; the review cycle adds the
+  two writes that belong to the storefront itself — a buyer creating a review
+  (`create_review/3`) and the owner replying to one (`reply_review/3`), each of
+  which keeps the store's denormalized `rating`/`review_count` in sync.
   """
 
   import Ecto.Query, warn: false
+  alias Ecto.Multi
   alias MyoningApi.Repo
   alias MyoningApi.Storefront.{Store, Product, Review}
 
@@ -221,5 +224,144 @@ defmodule MyoningApi.Storefront do
         |> order_by(desc: :placed_at)
         |> Repo.all()
     end
+  end
+
+  @doc "A store's reviews, newest first (owner admin)."
+  def list_reviews_for_store(%Store{id: store_id}) do
+    Review
+    |> where(store_id: ^store_id)
+    |> order_by(desc: :placed_at)
+    |> Repo.all()
+  end
+
+  # ---- writes ----------------------------------------------------------
+
+  @doc """
+  Create a buyer review for `store`, keyed by their device `cart_token`.
+
+  The buyer controls only `author_name`, `rating`, `text` (validated by
+  `Review.public_changeset/2`); the server derives `author_initials`,
+  `placed_at`, `store_id` and stamps the `cart_token`. Insert + the store's
+  `rating`/`review_count` recompute run in ONE transaction so the
+  denormalized header figures never drift from the reviews table.
+
+  Anti-abuse: one review per `cart_token` per store. A second attempt returns
+  `{:error, :already_reviewed}` (a missing/blank token is treated as not
+  allowed — a review must carry a device token).
+
+  Returns `{:ok, %{review: review, store: store}}`, `{:error, changeset}` on
+  invalid input, or `{:error, :already_reviewed}`.
+  """
+  def create_review(%Store{} = store, attrs, cart_token) do
+    cond do
+      not is_binary(cart_token) or cart_token == "" ->
+        {:error, :already_reviewed}
+
+      reviewed_by?(store.id, cart_token) ->
+        {:error, :already_reviewed}
+
+      true ->
+        changeset = Review.public_changeset(%Review{}, attrs)
+
+        if changeset.valid? do
+          insert_review(store, changeset, cart_token)
+        else
+          # Surface the validation errors on the form.
+          {:error, %{changeset | action: :insert}}
+        end
+    end
+  end
+
+  defp insert_review(%Store{} = store, changeset, cart_token) do
+    name = Ecto.Changeset.get_field(changeset, :author_name)
+
+    review_changeset =
+      changeset
+      |> Ecto.Changeset.put_change(:store_id, store.id)
+      |> Ecto.Changeset.put_change(:cart_token, cart_token)
+      |> Ecto.Changeset.put_change(:author_initials, Review.initials(name))
+      |> Ecto.Changeset.put_change(:placed_at, DateTime.utc_now() |> DateTime.truncate(:second))
+      |> Ecto.Changeset.validate_required(~w(author_initials placed_at)a)
+
+    Multi.new()
+    |> Multi.insert(:review, review_changeset)
+    |> Multi.run(:store, fn repo, _changes -> recompute_store_rating(repo, store) end)
+    |> Repo.transaction()
+    |> case do
+      {:ok, %{review: review, store: store}} -> {:ok, %{review: review, store: store}}
+      {:error, :review, changeset, _} -> {:error, changeset}
+    end
+  end
+
+  @doc """
+  Has the device identified by `cart_token` already reviewed this store? Used
+  to gate the buyer's "write a review" button. A nil/blank token can't have
+  reviewed (and won't be allowed to).
+  """
+  def reviewed_by?(_store_id, token) when not is_binary(token) or token == "", do: false
+
+  def reviewed_by?(store_id, cart_token) do
+    Review
+    |> where(store_id: ^store_id, cart_token: ^cart_token)
+    |> Repo.exists?()
+  end
+
+  @doc """
+  Owner replies to a review (or clears the reply with `nil`/blank). The review
+  must belong to `store` — otherwise `{:error, :forbidden}`. Replying doesn't
+  touch the store's `rating`/`review_count`.
+
+  Returns `{:ok, review}`, `{:error, :forbidden}`, or `{:error, :not_found}`.
+  """
+  def reply_review(%Store{id: store_id} = _store, review_id, reply) when is_binary(review_id) do
+    case Repo.get(Review, review_id) do
+      nil ->
+        {:error, :not_found}
+
+      %Review{store_id: ^store_id} = review ->
+        review
+        |> Review.changeset(%{reply: normalize_reply(reply)})
+        |> Repo.update()
+
+      %Review{} ->
+        {:error, :forbidden}
+    end
+  end
+
+  # Empty/whitespace-only reply clears it back to nil.
+  defp normalize_reply(reply) when is_binary(reply) do
+    case String.trim(reply) do
+      "" -> nil
+      trimmed -> trimmed
+    end
+  end
+
+  defp normalize_reply(_), do: nil
+
+  @doc """
+  Recompute a store's denormalized `rating` (average, 1 decimal, as Decimal)
+  and `review_count` (exact count) straight from the reviews table, and
+  persist them. The single source of truth for the aggregates — both the
+  create path and any backfill use it, so the figures can't drift.
+
+  Takes a repo so it composes inside an `Ecto.Multi`; defaults to `Repo`.
+  Returns `{:ok, store}`.
+  """
+  def recompute_store_rating(repo \\ Repo, %Store{id: store_id} = store) do
+    {count, avg} =
+      Review
+      |> where(store_id: ^store_id)
+      |> select([r], {count(r.id), avg(r.rating)})
+      |> repo.one()
+
+    rating =
+      case avg do
+        nil -> Decimal.new(0)
+        %Decimal{} = d -> Decimal.round(d, 1)
+      end
+
+    store
+    |> Ecto.Changeset.change(rating: rating, review_count: count)
+    |> repo.update()
   end
 end

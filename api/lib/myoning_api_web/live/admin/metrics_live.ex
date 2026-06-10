@@ -78,6 +78,17 @@ defmodule MyoningApiWeb.Admin.MetricsLive do
             </button>
           </div>
         </div>
+
+        <div :if={!@free_upgrade and @store.tier != "diamond"} class="mt-4 border-t border-mo-border pt-3">
+          <a
+            href={"https://wa.me/56936641207?text=" <> URI.encode(gettext("Hola, quiero mejorar el plan de mi tienda") <> " myoning.com/" <> @store.slug)}
+            target="_blank"
+            rel="noopener"
+            class="text-sm font-semibold text-caramel-dark hover:underline"
+          >
+            {gettext("¿Quieres mejorar tu plan? Escríbenos →")}
+          </a>
+        </div>
       </div>
 
       <div class="grid grid-cols-2 gap-3">

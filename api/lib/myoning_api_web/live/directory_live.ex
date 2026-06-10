@@ -220,12 +220,20 @@ defmodule MyoningApiWeb.DirectoryLive do
             {gettext("¿Qué está horneando tu barrio?")}
           </h1>
         </div>
-        <.link
-          navigate={~p"/orders"}
-          class="mt-1 shrink-0 rounded-full border border-mo-border bg-white px-3 py-1.5 text-xs font-medium text-ink-soft transition hover:border-caramel hover:text-caramel-dark"
-        >
-          {gettext("Mis pedidos")}
-        </.link>
+        <div class="flex flex-col gap-2">
+          <.link
+            navigate={~p"/orders"}
+            class="mt-1 shrink-0 rounded-full border border-mo-border bg-white px-3 py-1.5 text-xs font-medium text-ink-soft transition hover:border-caramel hover:text-caramel-dark"
+          >
+            {gettext("Mis pedidos")}
+          </.link>
+          <a
+            href={if Gettext.get_locale(MyoningApiWeb.Gettext) == "en", do: "?lang=es", else: "?lang=en"}
+            class="mt-1 shrink-0 rounded-full border border-mo-border bg-white px-3 py-1.5 text-xs font-medium text-ink-soft transition hover:border-caramel hover:text-caramel-dark"
+          >
+            {if Gettext.get_locale(MyoningApiWeb.Gettext) == "en", do: "ES", else: "EN"}
+          </a>
+        </div>
       </header>
 
       <form phx-change="search" class="mb-3">

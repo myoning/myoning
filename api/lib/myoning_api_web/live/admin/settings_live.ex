@@ -67,6 +67,23 @@ defmodule MyoningApiWeb.Admin.SettingsLive do
   def handle_event("cancel-upload", %{"ref" => ref}, socket),
     do: {:noreply, cancel_upload(socket, :photo, ref)}
 
+  def handle_event("toggle-paused", _params, socket) do
+    store = socket.assigns.store
+
+    case Owner.set_paused(store, !store.is_paused) do
+      {:ok, updated} ->
+        flash =
+          if updated.is_paused,
+            do: gettext("Tienda en pausa: ya no aparece en la vitrina ni recibe pedidos."),
+            else: gettext("Tienda reactivada. ¡De vuelta a la vitrina!")
+
+        {:noreply, socket |> assign(store: updated) |> put_flash(:info, flash)}
+
+      _ ->
+        {:noreply, put_flash(socket, :error, gettext("No se pudo guardar."))}
+    end
+  end
+
   def handle_event("edit-link", _params, socket),
     do: {:noreply, assign(socket, editing_link: !socket.assigns.editing_link)}
 
@@ -248,6 +265,34 @@ defmodule MyoningApiWeb.Admin.SettingsLive do
           {gettext("Guardar cambios")}
         </button>
       </form>
+
+      <%!-- Pause / reactivate — outside the profile form on purpose. --%>
+      <div class="mt-6 rounded-2xl border border-mo-border bg-white p-4">
+        <p class="text-xs font-medium text-ink-muted">{gettext("Pausa")}</p>
+        <p :if={!@store.is_paused} class="mt-1 text-sm text-ink-soft">
+          {gettext("Tu tienda está activa: aparece en la vitrina y recibe pedidos.")}
+        </p>
+        <p :if={@store.is_paused} class="mt-1 text-sm font-medium text-warn-ink">
+          ⏸ {gettext("Tu tienda está en pausa: no aparece en la vitrina y no recibe pedidos. Tu link sigue mostrando el catálogo.")}
+        </p>
+        <button
+          :if={!@store.is_paused}
+          type="button"
+          phx-click="toggle-paused"
+          data-confirm={gettext("¿Pausar tu tienda? Dejará de aparecer en la vitrina y no recibirá pedidos hasta que la reactives.")}
+          class="mt-3 rounded-xl border border-mo-border px-4 py-2 text-sm font-semibold text-ink-soft transition hover:border-warn-ink hover:text-warn-ink"
+        >
+          {gettext("Pausar tienda")}
+        </button>
+        <button
+          :if={@store.is_paused}
+          type="button"
+          phx-click="toggle-paused"
+          class="mt-3 rounded-xl bg-caramel px-4 py-2 text-sm font-semibold text-white transition hover:bg-caramel-dark"
+        >
+          {gettext("Reactivar tienda")}
+        </button>
+      </div>
     </.admin_shell>
     """
   end

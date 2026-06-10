@@ -83,6 +83,7 @@ defmodule MyoningApiWeb.Router do
       live "/new", Admin.OnboardingLive, :new
       live "/:store_slug/orders", Admin.OrdersLive, :index
       live "/:store_slug/products", Admin.ProductsLive, :index
+      live "/:store_slug/reviews", Admin.ReviewsLive, :index
       live "/:store_slug/metrics", Admin.MetricsLive, :index
       live "/:store_slug/settings", Admin.SettingsLive, :index
     end

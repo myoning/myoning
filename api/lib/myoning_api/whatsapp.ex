@@ -74,11 +74,58 @@ defmodule MyoningApi.Whatsapp do
     request(payload)
   end
 
+  @doc """
+  Notify a store OWNER that a new order arrived. Uses a Meta-approved UTILITY
+  template (`WHATSAPP_ORDER_TEMPLATE`) with three text params:
+  {{1}} store name · {{2}} items summary ("3 ítems") · {{3}} total ("$12.500").
+
+  DORMANT until the template is created+approved in Meta Business Manager and
+  the env var is set — `{:error, :no_template}` is an expected no-op then, so
+  enabling the feature is pure configuration, no deploy.
+  """
+  @impl true
+  def send_order_notification(phone_e164, %{} = data) when is_binary(phone_e164) do
+    case order_template_name() do
+      name when is_binary(name) and byte_size(name) > 0 ->
+        payload = %{
+          "messaging_product" => "whatsapp",
+          "to" => phone_e164,
+          "type" => "template",
+          "template" => %{
+            "name" => name,
+            "language" => %{"code" => order_template_language()},
+            "components" => [
+              %{
+                "type" => "body",
+                "parameters" => [
+                  %{"type" => "text", "text" => to_string(data[:store_name])},
+                  %{"type" => "text", "text" => to_string(data[:items_label])},
+                  %{"type" => "text", "text" => to_string(data[:total_label])}
+                ]
+              }
+            ]
+          }
+        }
+
+        request(payload)
+
+      _ ->
+        Logger.info("order notification skipped: WHATSAPP_ORDER_TEMPLATE not set")
+        {:error, :no_template}
+    end
+  end
+
   defp otp_template_name,
     do: Application.get_env(:myoning_api, :whatsapp)[:otp_template]
 
   defp otp_template_language,
     do: Application.get_env(:myoning_api, :whatsapp)[:otp_template_language] || "es"
+
+  defp order_template_name,
+    do: Application.get_env(:myoning_api, :whatsapp)[:order_template]
+
+  defp order_template_language,
+    do: Application.get_env(:myoning_api, :whatsapp)[:order_template_language] || "es"
 
   defp request(payload) do
     cfg = config()

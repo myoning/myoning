@@ -23,7 +23,8 @@ defmodule MyoningApiWeb.Admin.OrdersLive do
            store: store,
            active_tab: :orders,
            page_title: gettext("Pedidos") <> " · " <> store.name,
-           statuses: Order.statuses()
+           statuses: Order.statuses(),
+           filter: nil
          )
          |> load_orders()}
 
@@ -33,7 +34,7 @@ defmodule MyoningApiWeb.Admin.OrdersLive do
   end
 
   defp load_orders(socket),
-    do: assign(socket, :orders, Orders.list_for_store(socket.assigns.store))
+    do: assign(socket, :orders, Orders.list_for_store(socket.assigns.store, status: socket.assigns.filter))
 
   @impl true
   def handle_event("status", %{"id" => id, "status" => status}, socket) do
@@ -43,6 +44,11 @@ defmodule MyoningApiWeb.Admin.OrdersLive do
     end
   end
 
+  def handle_event("filter", %{"status" => status}, socket) do
+    filter = if status == "", do: nil, else: status
+    {:noreply, socket |> assign(filter: filter) |> load_orders()}
+  end
+
   @impl true
   def handle_info({:order_changed, _id}, socket), do: {:noreply, load_orders(socket)}
 
@@ -50,6 +56,33 @@ defmodule MyoningApiWeb.Admin.OrdersLive do
   def render(assigns) do
     ~H"""
     <.admin_shell store={@store} active={:orders} title={gettext("Pedidos")} subtitle={@store.name}>
+      <%!-- Status filter chips --%>
+      <div class="mb-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          phx-click="filter"
+          phx-value-status=""
+          class={[
+            "rounded-full border px-3 py-1 text-xs font-semibold transition",
+            is_nil(@filter) && "border-caramel-dark bg-caramel-soft text-caramel-dark" || "border-mo-border bg-white text-ink-soft hover:border-caramel hover:text-caramel-dark"
+          ]}
+        >
+          {gettext("Todos")}
+        </button>
+        <button
+          :for={s <- @statuses}
+          type="button"
+          phx-click="filter"
+          phx-value-status={s}
+          class={[
+            "rounded-full border px-3 py-1 text-xs font-semibold transition",
+            @filter == s && "border-caramel-dark bg-caramel-soft text-caramel-dark" || "border-mo-border bg-white text-ink-soft hover:border-caramel hover:text-caramel-dark"
+          ]}
+        >
+          {order_status_label(s)}
+        </button>
+      </div>
+
       <.empty_state
         :if={@orders == []}
         title={gettext("Aún no hay pedidos")}
@@ -59,9 +92,12 @@ defmodule MyoningApiWeb.Admin.OrdersLive do
       <div :if={@orders != []} class="space-y-3">
         <div :for={o <- @orders} class="rounded-2xl border border-mo-border bg-white p-4">
           <div class="flex items-center justify-between gap-2">
-            <span class={["rounded-full px-2.5 py-0.5 text-xs font-bold", order_status_classes(o.status)]}>
-              {order_status_label(o.status)}
-            </span>
+            <div class="flex items-center gap-2">
+              <span class={["rounded-full px-2.5 py-0.5 text-xs font-bold", order_status_classes(o.status)]}>
+                {order_status_label(o.status)}
+              </span>
+              <span :if={o.customer_name} class="text-xs font-medium text-ink-soft">👤 {o.customer_name}</span>
+            </div>
             <span class="text-xs text-ink-muted">{fmt_date(o.placed_at)}</span>
           </div>
 

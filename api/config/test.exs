@@ -51,3 +51,8 @@ config :myoning_api, :allow_free_upgrade, true
 
 # Directory cache off: tests insert stores and must see them immediately.
 config :myoning_api, :directory_cache_ttl_ms, 0
+
+# Order notifications: run inline (deterministic) and with a fake template
+# so the dispatch path is exercised; the stub never hits the network.
+config :myoning_api, :notify_inline, true
+config :myoning_api, :whatsapp, order_template: "test_order_tpl"

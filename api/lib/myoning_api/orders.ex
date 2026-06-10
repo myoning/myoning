@@ -27,6 +27,9 @@ defmodule MyoningApi.Orders do
     fresh = Repo.get!(Store, store.id)
 
     cond do
+      fresh.is_paused ->
+        {:error, :paused}
+
       Plans.exhausted?(fresh) ->
         {:error, :exhausted}
 
@@ -52,6 +55,9 @@ defmodule MyoningApi.Orders do
             }
           end)
 
+        raw_name = opts[:customer_name]
+        customer_name = if is_binary(raw_name) and String.trim(raw_name) != "", do: String.trim(raw_name), else: nil
+
         result =
           %Order{}
           |> Order.changeset(%{
@@ -61,6 +67,7 @@ defmodule MyoningApi.Orders do
             subtotal: subtotal,
             items_hash: items_hash,
             note: opts[:note],
+            customer_name: customer_name,
             placed_at: DateTime.utc_now() |> DateTime.truncate(:second),
             items: order_items
           })
@@ -68,11 +75,65 @@ defmodule MyoningApi.Orders do
 
         with {:ok, order} <- result do
           count_lead(store)
+          notify_owner(store, order)
           broadcast_order(order)
         end
 
         result
     end
+  end
+
+  # One new order -> one WhatsApp heads-up to the store owner (the admin is
+  # not an always-open tab). Async + fail-soft: a Meta hiccup must never take
+  # an order down. DORMANT unless WHATSAPP_ORDER_TEMPLATE is configured.
+  defp notify_owner(%Store{} = store, %Order{} = order) do
+    template = Application.get_env(:myoning_api, :whatsapp)[:order_template]
+
+    if is_binary(template) and template != "" do
+      phone = notification_phone(store)
+      units = order.items |> Enum.map(& &1.qty) |> Enum.sum()
+
+      data = %{
+        store_name: store.name,
+        items_label: "#{units} #{if units == 1, do: "ítem", else: "ítems"}",
+        total_label: "$#{thousands(order.subtotal)}"
+      }
+
+      dispatch(fn -> whatsapp_impl().send_order_notification(phone, data) end)
+    end
+
+    :ok
+  end
+
+  # Staging routes ALL order-related WhatsApp to the team phone (same override
+  # the buyer's wa.me link honors); prod uses the store's own number.
+  defp notification_phone(%Store{whatsapp_phone: own}) do
+    case Application.get_env(:myoning_api, :wa_override_phone) do
+      p when is_binary(p) and p != "" -> p
+      _ -> own
+    end
+  end
+
+  defp whatsapp_impl,
+    do: Application.get_env(:myoning_api, :whatsapp_impl, MyoningApi.Whatsapp)
+
+  # Inline in tests (deterministic); supervised fire-and-forget elsewhere.
+  defp dispatch(fun) do
+    if Application.get_env(:myoning_api, :notify_inline, false) do
+      fun.()
+    else
+      Task.Supervisor.start_child(MyoningApi.TaskSupervisor, fun)
+    end
+  end
+
+  defp thousands(n) when is_integer(n) do
+    n
+    |> Integer.to_string()
+    |> String.graphemes()
+    |> Enum.reverse()
+    |> Enum.chunk_every(3)
+    |> Enum.map_join(".", &Enum.join/1)
+    |> String.reverse()
   end
 
   # Anti double-order: the same device re-sending the SAME cart (matched by
@@ -134,12 +195,18 @@ defmodule MyoningApi.Orders do
     |> Repo.update_all([])
   end
 
-  @doc "Orders for a store (owner admin), newest first."
-  def list_for_store(%Store{id: id}) do
-    Order
-    |> where(store_id: ^id)
-    |> order_by(desc: :placed_at)
-    |> preload(:items)
+  @doc "Orders for a store (owner admin), newest first. Optional second arg keyword list with `status: nil | binary`."
+  def list_for_store(%Store{id: id}, opts \\ []) do
+    query =
+      Order
+      |> where(store_id: ^id)
+      |> order_by(desc: :placed_at)
+      |> preload(:items)
+
+    case opts[:status] do
+      s when is_binary(s) and s != "" -> where(query, [o], o.status == ^s)
+      _ -> query
+    end
     |> Repo.all()
   end
 

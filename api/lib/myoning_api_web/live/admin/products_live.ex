@@ -57,7 +57,11 @@ defmodule MyoningApiWeb.Admin.ProductsLive do
 
   @impl true
   def handle_event("new", _params, socket) do
-    cs = Product.changeset(%Product{visible: true, status: "available", stock: 0}, %{})
+    # Seed empty assoc lists so `<.inputs_for>` works on a fresh product (the
+    # edit path already preloads them). Without this, the form has no
+    # association to iterate and the "+ Agregar" controls render against `nil`.
+    base = %Product{visible: true, status: "available", stock: 0, variants: [], pickup_slots: []}
+    cs = Product.changeset(base, %{})
     {:noreply, assign(socket, editing: :new, remove_photo: false, form: to_form(cs, as: :product))}
   end
 
@@ -78,7 +82,10 @@ defmodule MyoningApiWeb.Admin.ProductsLive do
     do: {:noreply, assign(socket, remove_photo: true)}
 
   def handle_event("validate", %{"product" => params}, socket) do
-    base = if socket.assigns.editing == :new, do: %Product{}, else: socket.assigns.editing
+    base =
+      if socket.assigns.editing == :new,
+        do: %Product{variants: [], pickup_slots: []},
+        else: socket.assigns.editing
 
     cs =
       base
@@ -109,6 +116,16 @@ defmodule MyoningApiWeb.Admin.ProductsLive do
     case Owner.delete_product(socket.assigns.store, id) do
       {:ok, _} -> {:noreply, socket |> put_flash(:info, gettext("Producto eliminado.")) |> reload()}
       _ -> {:noreply, put_flash(socket, :error, gettext("No se pudo eliminar."))}
+    end
+  end
+
+  def handle_event("move", %{"id" => id, "dir" => dir}, socket) do
+    direction = if dir == "up", do: :up, else: :down
+
+    case Owner.move_product(socket.assigns.store, id, direction) do
+      {:ok, _} -> {:noreply, reload(socket)}
+      {:error, :noop} -> {:noreply, socket}
+      {:error, :not_found} -> {:noreply, put_flash(socket, :error, gettext("Producto no encontrado."))}
     end
   end
 
@@ -208,7 +225,7 @@ defmodule MyoningApiWeb.Admin.ProductsLive do
 
       <div :if={@products != []} class="space-y-3">
         <div
-          :for={p <- @products}
+          :for={{p, p_idx} <- Enum.with_index(@products)}
           class={[
             "flex items-center gap-3 rounded-2xl border bg-white p-3",
             p.visible && "border-mo-border" || "border-dashed border-mo-border opacity-60"
@@ -252,6 +269,24 @@ defmodule MyoningApiWeb.Admin.ProductsLive do
             </button>
             <div class="flex items-center gap-1">
               <button
+                :if={p_idx > 0}
+                type="button"
+                phx-click="move"
+                phx-value-id={p.id}
+                phx-value-dir="up"
+                class="rounded-lg px-1.5 py-1 text-xs font-medium text-ink-soft hover:bg-cream-soft"
+                aria-label={gettext("Subir")}
+              >↑</button>
+              <button
+                :if={p_idx < length(@products) - 1}
+                type="button"
+                phx-click="move"
+                phx-value-id={p.id}
+                phx-value-dir="down"
+                class="rounded-lg px-1.5 py-1 text-xs font-medium text-ink-soft hover:bg-cream-soft"
+                aria-label={gettext("Bajar")}
+              >↓</button>
+              <button
                 type="button"
                 phx-click="edit"
                 phx-value-id={p.id}
@@ -277,6 +312,7 @@ defmodule MyoningApiWeb.Admin.ProductsLive do
         :if={@editing}
         form={@form}
         editing={@editing}
+        store={@store}
         uploads={@uploads}
         remove_photo={@remove_photo}
         status_options={@status_options}
@@ -287,6 +323,7 @@ defmodule MyoningApiWeb.Admin.ProductsLive do
 
   attr :form, :any, required: true
   attr :editing, :any, required: true
+  attr :store, :any, required: true
   attr :uploads, :any, required: true
   attr :remove_photo, :boolean, default: false
   attr :status_options, :list, required: true
@@ -295,7 +332,8 @@ defmodule MyoningApiWeb.Admin.ProductsLive do
     assigns =
       assign(assigns,
         title: if(assigns.editing == :new, do: gettext("Nuevo producto"), else: gettext("Editar producto")),
-        current_photo: assigns.editing != :new && editing_photo_url(assigns.editing)
+        current_photo: assigns.editing != :new && editing_photo_url(assigns.editing),
+        variants_enabled: MyoningApi.Plans.variants?(assigns.store.tier)
       )
 
     ~H"""
@@ -353,6 +391,76 @@ defmodule MyoningApiWeb.Admin.ProductsLive do
               {upload_error_to_string(err)}
             </p>
           </div>
+
+          <%!-- Variants + pickup slots: a paid-tier feature (Gold/Diamond). --%>
+          <div :if={@variants_enabled} class="space-y-6 border-t border-mo-border pt-4">
+            <%!-- Variantes --%>
+            <fieldset>
+              <legend class="mb-1 block text-sm font-medium text-ink-soft">{gettext("Variantes")}</legend>
+              <p class="mb-2 text-xs text-ink-muted">{gettext("Tamaños o presentaciones, cada una con su recargo.")}</p>
+
+              <div class="space-y-3">
+                <.inputs_for :let={vf} field={@form[:variants]}>
+                  <div class="rounded-xl border border-mo-border bg-white p-3">
+                    <input type="hidden" name="product[variants_sort][]" value={vf.index} />
+                    <div class="grid grid-cols-2 gap-2">
+                      <.input field={vf[:name]} label={gettext("Nombre")} placeholder={gettext("Ej: 12 porciones")} />
+                      <.input field={vf[:price_delta]} type="number" step="100" label={gettext("Recargo (CLP)")} />
+                    </div>
+                    <div class="mt-2 flex items-center justify-between">
+                      <.input field={vf[:in_stock]} type="checkbox" label={gettext("En stock")} />
+                      <label class="cursor-pointer text-xs font-medium text-danger-ink hover:underline">
+                        <input type="checkbox" name="product[variants_drop][]" value={vf.index} class="hidden" />
+                        {gettext("Quitar")}
+                      </label>
+                    </div>
+                  </div>
+                </.inputs_for>
+              </div>
+
+              <label class="mt-2 inline-block cursor-pointer text-sm font-semibold text-caramel-dark hover:underline">
+                <input type="checkbox" name="product[variants_sort][]" class="hidden" />
+                {gettext("+ Agregar variante")}
+              </label>
+              <input type="hidden" name="product[variants_drop][]" />
+            </fieldset>
+
+            <%!-- Horarios de retiro --%>
+            <fieldset>
+              <legend class="mb-1 block text-sm font-medium text-ink-soft">{gettext("Horarios de retiro")}</legend>
+              <p class="mb-2 text-xs text-ink-muted">{gettext("Cuándo puede pasar el cliente a retirar este producto.")}</p>
+
+              <div class="space-y-3">
+                <.inputs_for :let={sf} field={@form[:pickup_slots]}>
+                  <div class="rounded-xl border border-mo-border bg-white p-3">
+                    <input type="hidden" name="product[pickup_slots_sort][]" value={sf.index} />
+                    <div class="grid grid-cols-2 gap-2">
+                      <.input field={sf[:day_label]} label={gettext("Día")} placeholder={gettext("Ej: Sáb 14 jun")} />
+                      <.input field={sf[:hours]} label={gettext("Horas")} placeholder="17:00–19:00" />
+                    </div>
+                    <div class="mt-2 flex items-center justify-between">
+                      <.input field={sf[:available]} type="checkbox" label={gettext("Disponible")} />
+                      <label class="cursor-pointer text-xs font-medium text-danger-ink hover:underline">
+                        <input type="checkbox" name="product[pickup_slots_drop][]" value={sf.index} class="hidden" />
+                        {gettext("Quitar")}
+                      </label>
+                    </div>
+                  </div>
+                </.inputs_for>
+              </div>
+
+              <label class="mt-2 inline-block cursor-pointer text-sm font-semibold text-caramel-dark hover:underline">
+                <input type="checkbox" name="product[pickup_slots_sort][]" class="hidden" />
+                {gettext("+ Agregar horario")}
+              </label>
+              <input type="hidden" name="product[pickup_slots_drop][]" />
+            </fieldset>
+          </div>
+
+          <%!-- Silver: the feature is locked; point at the upgrade. --%>
+          <p :if={!@variants_enabled} class="rounded-xl border border-dashed border-mo-border bg-cream-soft p-3 text-xs text-ink-muted">
+            {gettext("Variantes y horarios de retiro están disponibles en los planes Gold y Diamond.")}
+          </p>
 
           <.input field={@form[:visible]} type="checkbox" label={gettext("Visible en la tienda")} />
 

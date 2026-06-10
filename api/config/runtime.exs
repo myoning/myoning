@@ -10,11 +10,23 @@ end
 config :myoning_api, MyoningApiWeb.Endpoint,
   http: [port: String.to_integer(System.get_env("PORT", "4000"))]
 
-config :myoning_api, :whatsapp,
-  access_token: System.get_env("WHATSAPP_ACCESS_TOKEN"),
-  phone_number_id: System.get_env("WHATSAPP_PHONE_NUMBER_ID"),
-  otp_template: System.get_env("WHATSAPP_OTP_TEMPLATE"),
-  otp_template_language: System.get_env("WHATSAPP_OTP_TEMPLATE_LANG") || "es"
+# Only keys with an actual value are set, so an absent env var never
+# DEGRADES config layered earlier (test.exs stubs a fake order template;
+# runtime running for :test too must not nil it out).
+whatsapp_env =
+  [
+    access_token: System.get_env("WHATSAPP_ACCESS_TOKEN"),
+    phone_number_id: System.get_env("WHATSAPP_PHONE_NUMBER_ID"),
+    otp_template: System.get_env("WHATSAPP_OTP_TEMPLATE"),
+    otp_template_language: System.get_env("WHATSAPP_OTP_TEMPLATE_LANG"),
+    # New-order notification to the store owner. DORMANT until a UTILITY
+    # template is approved in Meta BM and this is set (see Whatsapp moduledoc).
+    order_template: System.get_env("WHATSAPP_ORDER_TEMPLATE"),
+    order_template_language: System.get_env("WHATSAPP_ORDER_TEMPLATE_LANG")
+  ]
+  |> Enum.reject(fn {_k, v} -> is_nil(v) end)
+
+config :myoning_api, :whatsapp, whatsapp_env
 
 # Buyer-order WhatsApp override. When set (staging only), every storefront
 # "Pedir por WhatsApp" link routes to this number instead of the store's own,

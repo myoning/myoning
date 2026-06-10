@@ -17,6 +17,9 @@ defmodule MyoningApi.Application do
       MyoningApi.RateLimiter,
       # Owns the ETS table for buyer shopping carts (same reasoning).
       MyoningApi.Cart,
+      # Fire-and-forget side effects (owner WhatsApp notifications): failures
+      # must never take an order down with them.
+      {Task.Supervisor, name: MyoningApi.TaskSupervisor},
       # Start to serve requests, typically the last entry
       MyoningApiWeb.Endpoint
     ]

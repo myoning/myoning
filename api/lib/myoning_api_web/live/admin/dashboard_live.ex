@@ -16,6 +16,20 @@ defmodule MyoningApiWeb.Admin.DashboardLive do
   end
 
   @impl true
+  def handle_event("save-name", %{"display_name" => name}, socket) do
+    case MyoningApi.Auth.update_display_name(socket.assigns.current_owner, name) do
+      {:ok, owner} ->
+        {:noreply,
+         socket
+         |> assign(current_owner: owner)
+         |> put_flash(:info, gettext("Guardamos tu nombre."))}
+
+      {:error, _} ->
+        {:noreply, put_flash(socket, :error, gettext("No se pudo guardar."))}
+    end
+  end
+
+  @impl true
   def render(assigns) do
     ~H"""
     <.admin_shell
@@ -50,6 +64,23 @@ defmodule MyoningApiWeb.Admin.DashboardLive do
           {gettext("Crear mi tienda")}
         </.link>
       </.empty_state>
+
+      <form phx-submit="save-name" class="mb-4 rounded-2xl border border-mo-border bg-white p-4">
+        <label class="mb-1 block text-xs font-medium text-ink-muted">{gettext("Tu nombre")}</label>
+        <div class="flex gap-2">
+          <input
+            type="text"
+            name="display_name"
+            value={@current_owner.display_name}
+            placeholder={gettext("Como te verán tus clientes")}
+            maxlength="60"
+            class="min-w-0 flex-1 rounded-xl border border-mo-border bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-caramel focus:outline-none"
+          />
+          <button type="submit" class="shrink-0 rounded-xl bg-caramel px-4 text-sm font-semibold text-white hover:bg-caramel-dark">
+            {gettext("Guardar")}
+          </button>
+        </div>
+      </form>
 
       <div :if={@stores != []} class="space-y-3">
         <.link

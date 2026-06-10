@@ -14,4 +14,12 @@ defmodule MyoningApi.WhatsappStub do
       fun when is_function(fun, 2) -> fun.(phone, code)
     end
   end
+
+  @impl true
+  def send_order_notification(phone, data) do
+    # Tests run notifications inline (config :notify_inline), so self() IS the
+    # test process — message it for deterministic assertions.
+    send(self(), {:wa_order_notification, phone, data})
+    :ok
+  end
 end

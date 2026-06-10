@@ -56,12 +56,15 @@ defmodule MyoningApiWeb.AdminComponents do
   def admin_nav(assigns) do
     ~H"""
     <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-mo-border bg-white/95 backdrop-blur">
-      <div class="mx-auto grid max-w-2xl grid-cols-4">
+      <div class="mx-auto grid max-w-2xl grid-cols-5">
         <.nav_tab href={~p"/admin/#{@store.slug}/orders"} active={@active == :orders} label={gettext("Pedidos")}>
           <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
         </.nav_tab>
         <.nav_tab href={~p"/admin/#{@store.slug}/products"} active={@active == :products} label={gettext("Productos")}>
           <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+        </.nav_tab>
+        <.nav_tab href={~p"/admin/#{@store.slug}/reviews"} active={@active == :reviews} label={gettext("Reseñas")}>
+          <path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.563.563 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
         </.nav_tab>
         <.nav_tab href={~p"/admin/#{@store.slug}/metrics"} active={@active == :metrics} label={gettext("Métricas")}>
           <path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />

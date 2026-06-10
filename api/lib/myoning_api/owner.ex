@@ -64,11 +64,29 @@ defmodule MyoningApi.Owner do
     if product_limit_reached?(store) do
       {:error, :plan_limit}
     else
-      attrs = Map.put(attrs, "store_id", store.id)
+      attrs =
+        attrs
+        |> Map.put("store_id", store.id)
+        |> gate_variant_params(store)
 
       %Product{}
       |> Product.changeset(attrs)
       |> Repo.insert()
+    end
+  end
+
+  # Variants + pickup slots are a paid-tier feature (Plans.variants?/1). On a
+  # plan without them, strip every related key (string AND atom) before it can
+  # reach cast_assoc — so a silver store can never persist them, even via a
+  # crafted payload.
+  @variant_keys ~w(variants variants_sort variants_drop
+                   pickup_slots pickup_slots_sort pickup_slots_drop)
+  defp gate_variant_params(attrs, %Store{} = store) do
+    if Plans.variants?(store.tier) do
+      attrs
+    else
+      drop = @variant_keys ++ Enum.map(@variant_keys, &String.to_existing_atom/1)
+      Map.drop(attrs, drop)
     end
   end
 
@@ -89,16 +107,83 @@ defmodule MyoningApi.Owner do
   end
 
   @doc "Update a product the owner controls (forbidden/not_found if not theirs)."
-  def update_product(%Store{id: store_id}, product_id, attrs) do
+  def update_product(%Store{id: store_id} = store, product_id, attrs) do
     case Repo.get(Product, product_id) do
       %Product{store_id: ^store_id} = product ->
-        product |> Product.changeset(attrs) |> Repo.update()
+        # Preload the assocs so cast_assoc can diff/delete against what exists
+        # (an unloaded assoc would make cast_assoc raise). Only matters when the
+        # payload carries variant/slot keys; harmless otherwise.
+        product
+        |> Repo.preload([:variants, :pickup_slots])
+        |> Product.changeset(gate_variant_params(attrs, store))
+        |> Repo.update()
 
       %Product{} ->
         {:error, :forbidden}
 
       nil ->
         {:error, :not_found}
+    end
+  end
+
+  @doc """
+  Swap the position of a product with its neighbor in the store's ordered list.
+  Direction is `:up` (lower index) or `:down` (higher index).
+  Returns `{:ok, :moved}`, `{:error, :not_found}`, or `{:error, :noop}` when
+  already at the edge (first for :up, last for :down).
+
+  If two products share the same position value (common when position defaults
+  to 0), the entire store list is first reindexed 0..n-1 in current order,
+  then the swap is performed.
+  """
+  def move_product(%Store{} = store, product_id, dir) when dir in [:up, :down] do
+    Repo.transaction(fn ->
+      products = list_products(store)
+
+      idx = Enum.find_index(products, &(&1.id == product_id))
+
+      if is_nil(idx) do
+        Repo.rollback(:not_found)
+      else
+        neighbor_idx = if dir == :up, do: idx - 1, else: idx + 1
+
+        if neighbor_idx < 0 or neighbor_idx >= length(products) do
+          Repo.rollback(:noop)
+        else
+          product = Enum.at(products, idx)
+          neighbor = Enum.at(products, neighbor_idx)
+
+          # Normalize if positions collide (e.g. all default 0).
+          products =
+            if product.position == neighbor.position do
+              products
+              |> Enum.with_index()
+              |> Enum.each(fn {p, i} ->
+                Repo.update_all(
+                  from(pr in Product, where: pr.id == ^p.id),
+                  set: [position: i]
+                )
+              end)
+
+              # Re-fetch fresh positions after normalization.
+              list_products(store)
+            else
+              products
+            end
+
+          product = Enum.at(products, idx)
+          neighbor = Enum.at(products, neighbor_idx)
+
+          Repo.update_all(from(p in Product, where: p.id == ^product.id), set: [position: neighbor.position])
+          Repo.update_all(from(p in Product, where: p.id == ^neighbor.id), set: [position: product.position])
+
+          :moved
+        end
+      end
+    end)
+    |> case do
+      {:ok, :moved} -> {:ok, :moved}
+      {:error, reason} -> {:error, reason}
     end
   end
 
@@ -124,6 +209,18 @@ defmodule MyoningApi.Owner do
   def update_store(%Store{} = store, attrs) do
     store
     |> Store.owner_changeset(Map.drop(attrs, ["slug", :slug]))
+    |> Repo.update()
+  end
+
+  @doc """
+  Pause / reactivate the owner's store. Deliberately NOT mass-assignable
+  (`is_paused` stays out of `@owner_editable`); this is the single write path.
+  Paused = hidden from the Vitrina, browsable by direct link with a banner,
+  and ordering blocked end to end (`Orders.create_from_cart` backstops).
+  """
+  def set_paused(%Store{} = store, paused) when is_boolean(paused) do
+    store
+    |> Ecto.Changeset.change(is_paused: paused)
     |> Repo.update()
   end
 
