@@ -35,6 +35,8 @@ defmodule MyoningApi.Storefront.Product do
     |> validate_inclusion(:status, @statuses)
     |> validate_number(:price, greater_than_or_equal_to: 0)
     |> validate_number(:stock, greater_than_or_equal_to: 0)
+    |> MyoningApi.Storefront.SafeStyle.validate_image_url(:image_url)
+    |> MyoningApi.Storefront.SafeStyle.validate_colors(:gradient)
     |> assoc_constraint(:store)
   end
 end

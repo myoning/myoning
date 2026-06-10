@@ -112,6 +112,7 @@ defmodule MyoningApi.Storefront.Store do
     |> validate_format(:slug, @slug_format, message: "must be lowercase letters, digits, hyphens")
     |> validate_length(:slug, min: 2, max: 64)
     |> validate_exclusion(:slug, @reserved_slugs, message: "ese nombre está reservado")
+    |> MyoningApi.Storefront.SafeStyle.validate_image_url(:image_url)
     |> unique_constraint(:slug)
   end
 end

@@ -27,7 +27,7 @@ defmodule MyoningApiWeb.DirectoryLive do
        page_title: gettext("Vitrina") <> " · myoning",
        query: "",
        pill: nil,
-       all: with_covers(Storefront.list_stores()),
+       all: Storefront.directory_stores(),
        pills: @pills,
        category_label: nil,
        category_stores: []
@@ -106,16 +106,6 @@ defmodule MyoningApiWeb.DirectoryLive do
   defp pill_match(_, _), do: true
 
   # ---- groupings (barrio / category) ----------------------------------
-
-  # Attach each store's cover photo (first product image) for the Vitrina cards.
-  defp with_covers(stores) do
-    covers = Storefront.cover_image_map(Enum.map(stores, & &1.id))
-
-    Enum.map(stores, fn s ->
-      cover = if is_binary(s.image_url) and s.image_url != "", do: s.image_url, else: covers[s.id]
-      Map.put(s, :cover_image, cover)
-    end)
-  end
 
   defp facet_barrios(all) do
     all

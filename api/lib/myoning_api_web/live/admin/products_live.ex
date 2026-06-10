@@ -360,7 +360,11 @@ defmodule MyoningApiWeb.Admin.ProductsLive do
             <button type="button" phx-click="cancel" class="flex-1 rounded-xl border border-mo-border bg-white py-3 font-semibold text-ink-soft hover:bg-cream-soft">
               {gettext("Cancelar")}
             </button>
-            <button type="submit" class="flex-1 rounded-xl bg-caramel py-3 font-semibold text-white shadow-sm hover:bg-caramel-dark">
+            <button
+              type="submit"
+              disabled={uploading?(@uploads.photo)}
+              class="flex-1 rounded-xl bg-caramel py-3 font-semibold text-white shadow-sm hover:bg-caramel-dark disabled:cursor-wait disabled:opacity-50"
+            >
               {gettext("Guardar")}
             </button>
           </div>

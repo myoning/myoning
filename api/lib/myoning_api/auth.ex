@@ -104,6 +104,34 @@ defmodule MyoningApi.Auth do
   def get_owner(id), do: Repo.get(Owner, id)
 
   @doc """
+  Make sure the owner has a server-side session token, generating one on
+  first login. The signed admin cookie must carry the current value (see
+  `MyoningApiWeb.OwnerAuth`), which is what makes revocation possible at all.
+  """
+  def ensure_session_token(%Owner{session_token: t} = owner) when is_binary(t) and t != "",
+    do: owner
+
+  def ensure_session_token(%Owner{} = owner) do
+    owner
+    |> Ecto.Changeset.change(session_token: random_session_token())
+    |> Repo.update!()
+  end
+
+  @doc """
+  Rotate the owner's session token — instantly invalidates EVERY issued admin
+  cookie for this owner ("sign out everywhere"). Ops/recovery tool for now;
+  a UI can call it later.
+  """
+  def rotate_session_token(%Owner{} = owner) do
+    owner
+    |> Ecto.Changeset.change(session_token: random_session_token())
+    |> Repo.update!()
+  end
+
+  defp random_session_token,
+    do: Base.url_encode64(:crypto.strong_rand_bytes(16), padding: false)
+
+  @doc """
   Normalize a phone string (trim + strip whitespace) so the same number keys
   consistently across storage and rate-limit buckets. Exposed for the OTP
   controller's per-phone cap; the OTP flow normalizes internally too.

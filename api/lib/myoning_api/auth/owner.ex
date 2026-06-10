@@ -9,6 +9,9 @@ defmodule MyoningApi.Auth.Owner do
     field :phone_e164, :string
     field :display_name, :string
     field :last_login_at, :utc_datetime
+    # Server-side session version: signed cookies must carry the current value
+    # (see MyoningApiWeb.OwnerAuth). Never cast from input; set by Auth.
+    field :session_token, :string
 
     has_many :stores, MyoningApi.Storefront.Store, foreign_key: :owner_id
 

@@ -27,24 +27,24 @@ defmodule MyoningApiWeb.CartLive do
   end
 
   defp load_cart(socket) do
-    items = Cart.items(socket.assigns.cart_token, socket.assigns.store.slug)
+    items = Cart.items(socket.assigns.cart_token, socket.assigns.store.id)
     assign(socket, items: items, subtotal: Cart.subtotal(items))
   end
 
   @impl true
   def handle_event("qty", %{"key" => key, "dir" => dir}, socket) do
-    items = Cart.items(socket.assigns.cart_token, socket.assigns.store.slug)
+    items = Cart.items(socket.assigns.cart_token, socket.assigns.store.id)
 
     if cur = Enum.find(items, &(&1.key == key)) do
       new_qty = if dir == "inc", do: cur.qty + 1, else: max(cur.qty - 1, 1)
-      Cart.set_qty(socket.assigns.cart_token, socket.assigns.store.slug, key, new_qty)
+      Cart.set_qty(socket.assigns.cart_token, socket.assigns.store.id, key, new_qty)
     end
 
     {:noreply, load_cart(socket)}
   end
 
   def handle_event("remove", %{"key" => key}, socket) do
-    Cart.remove(socket.assigns.cart_token, socket.assigns.store.slug, key)
+    Cart.remove(socket.assigns.cart_token, socket.assigns.store.id, key)
     {:noreply, load_cart(socket)}
   end
 
@@ -60,7 +60,7 @@ defmodule MyoningApiWeb.CartLive do
 
     case Orders.create_from_cart(store, token, items, note: note) do
       {:ok, _order} ->
-        Cart.clear(token, store.slug)
+        Cart.clear(token, store.id)
 
         {:noreply,
          socket

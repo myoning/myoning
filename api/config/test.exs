@@ -48,3 +48,6 @@ config :myoning_api, :rate_limits,
 # assert the production guard (404).
 config :myoning_api, :allow_dev_login, true
 config :myoning_api, :allow_free_upgrade, true
+
+# Directory cache off: tests insert stores and must see them immediately.
+config :myoning_api, :directory_cache_ttl_ms, 0

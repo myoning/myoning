@@ -96,6 +96,13 @@ defmodule MyoningApiWeb.AdminComponents do
     """
   end
 
+  @doc """
+  True while any entry of a LiveView upload is still in flight. Submit
+  buttons disable on this: `consume_uploaded_entries` only returns DONE
+  entries, so saving mid-upload would silently drop the photo.
+  """
+  def uploading?(upload), do: Enum.any?(upload.entries, &(!&1.done?))
+
   @doc "Small empty-state block."
   attr :title, :string, required: true
   attr :body, :string, default: nil

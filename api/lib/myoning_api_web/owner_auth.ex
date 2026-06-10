@@ -22,17 +22,24 @@ defmodule MyoningApiWeb.OwnerAuth do
   alias MyoningApi.Auth.Owner
 
   @session_key "owner_id"
+  @token_key "owner_token"
 
   # ---- dead-view (controller) -----------------------------------------
 
   @doc """
-  Log an owner in: renew the session (fixation defense), stash their id, and
-  redirect. Pass `to:` to override the landing path (default `/admin`).
+  Log an owner in: renew the session (fixation defense), stash their id plus
+  the server-side session token, and redirect. The token is what makes
+  revocation possible — rotating it in the DB (`Auth.rotate_session_token/1`)
+  kills every issued cookie, which a purely signed session can't do.
+  Pass `to:` to override the landing path (default `/admin`).
   """
   def log_in_owner(conn, %Owner{} = owner, opts \\ []) do
+    owner = Auth.ensure_session_token(owner)
+
     conn
     |> renew_session()
     |> put_session(@session_key, owner.id)
+    |> put_session(@token_key, owner.session_token)
     |> redirect(to: opts[:to] || ~p"/admin")
   end
 
@@ -59,10 +66,10 @@ defmodule MyoningApiWeb.OwnerAuth do
   there's no valid session.
   """
   def on_mount(:ensure_owner, _params, session, socket) do
-    case load_owner(session[@session_key]) do
-      %Owner{} = owner ->
-        {:cont, Phoenix.Component.assign(socket, :current_owner, owner)}
-
+    with %Owner{} = owner <- load_owner(session[@session_key]),
+         true <- session_token_valid?(owner, session[@token_key]) do
+      {:cont, Phoenix.Component.assign(socket, :current_owner, owner)}
+    else
       _ ->
         socket =
           socket
@@ -72,6 +79,11 @@ defmodule MyoningApiWeb.OwnerAuth do
         {:halt, socket}
     end
   end
+
+  # The cookie must carry the owner's CURRENT server-side token; a rotated
+  # token (or a pre-rotation cookie) fails closed into the login screen.
+  defp session_token_valid?(%Owner{session_token: current}, from_cookie),
+    do: is_binary(current) and current != "" and from_cookie == current
 
   defp load_owner(nil), do: nil
   defp load_owner(id) when is_binary(id), do: Auth.get_owner(id)

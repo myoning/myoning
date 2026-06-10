@@ -75,7 +75,7 @@ defmodule MyoningApiWeb.ProductLive do
       slot_label: a.slot && "#{a.slot.day_label} · #{a.slot.hours}"
     }
 
-    Cart.add(a.cart_token, a.store.slug, item)
+    Cart.add(a.cart_token, a.store.id, item)
 
     {:noreply,
      socket

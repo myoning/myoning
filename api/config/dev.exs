@@ -65,3 +65,6 @@ config :phoenix, :plug_init_mode, :runtime
 # Local convenience: allow the "enter as any demo store" admin shortcut.
 config :myoning_api, :allow_dev_login, true
 config :myoning_api, :allow_free_upgrade, true
+
+# Directory cache off: dev wants instant feedback after edits.
+config :myoning_api, :directory_cache_ttl_ms, 0

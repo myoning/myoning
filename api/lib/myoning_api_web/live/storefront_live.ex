@@ -8,7 +8,7 @@ defmodule MyoningApiWeb.StorefrontLive do
   def mount(%{"slug" => slug}, session, socket) do
     case Storefront.resolve_slug(slug) do
       {:active, store} ->
-        cart = Cart.items(session["cart_token"], slug)
+        cart = Cart.items(session["cart_token"], store.id)
         products = Storefront.list_products_for_slug(slug)
         cover = store_cover(store, products)
 
@@ -39,6 +39,10 @@ defmodule MyoningApiWeb.StorefrontLive do
            store: store,
            former_slug: slug,
            until: store.former_slug_until,
+           # Pre-rendered string: HEEx change-tracking only re-renders what an
+           # assign changed, so the tick must re-assign this (re-assigning the
+           # unchanged @until would diff to nothing and freeze the countdown).
+           countdown: countdown_text(store.former_slug_until),
            page_title: gettext("Esta tienda se mudó")
          )}
 
@@ -55,9 +59,9 @@ defmodule MyoningApiWeb.StorefrontLive do
 
   @impl true
   def handle_info(:tick, socket) do
-    # Keep the "moving" countdown fresh.
+    # Keep the "moving" countdown fresh (the re-assign is what re-renders it).
     Process.send_after(self(), :tick, 60_000)
-    {:noreply, socket}
+    {:noreply, assign(socket, countdown: countdown_text(socket.assigns.until))}
   end
 
   @impl true
@@ -69,7 +73,7 @@ defmodule MyoningApiWeb.StorefrontLive do
         <h1 class="mt-3 font-display text-2xl font-bold text-ink">{gettext("Esta tienda se mudó")}</h1>
         <p class="mt-2 text-sm text-ink-soft">
           <span class="font-semibold text-ink">{@store.name}</span> {gettext("ahora vive en otro link.")}
-          {gettext("Este enlace dejará de funcionar en")} <span class="font-semibold text-ink">{countdown_text(@until)}</span>.
+          {gettext("Este enlace dejará de funcionar en")} <span class="font-semibold text-ink">{@countdown}</span>.
         </p>
         <.link
           navigate={~p"/#{@store.slug}"}

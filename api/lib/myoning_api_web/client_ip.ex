@@ -2,11 +2,12 @@ defmodule MyoningApiWeb.ClientIP do
   @moduledoc """
   Resolve the real client IP behind the Cloudflare → nginx → Phoenix chain.
 
-  `conn.remote_ip` is the nearest proxy (nginx), never the buyer. Cloudflare
-  sets `cf-connecting-ip` to the originating client and we trust it here
-  because nothing reaches Phoenix except through Cloudflare. We fall back to
-  the first hop of `x-forwarded-for`, then to `remote_ip` for completeness
-  (e.g. local/dev requests that skip the proxies).
+  Proxy headers are only honored when the request actually came through our
+  local nginx (the release binds to loopback, so the peer IS loopback in
+  every legitimate deployment). Then `cf-connecting-ip` (set by Cloudflare)
+  wins, falling back to `x-real-ip` (set by nginx itself, not forwardable by
+  the client). The raw `x-forwarded-for` header is deliberately NOT used —
+  it's the one an attacker can stuff freely to dodge per-IP rate limits.
   """
 
   import Plug.Conn, only: [get_req_header: 2]
@@ -14,30 +15,22 @@ defmodule MyoningApiWeb.ClientIP do
   @doc "Best-effort client IP as a string, for use as a rate-limit key."
   def get(conn) do
     cond do
+      not from_local_proxy?(conn) -> peer(conn)
       ip = header_value(conn, "cf-connecting-ip") -> ip
-      ip = forwarded_for(conn) -> ip
-      true -> conn.remote_ip |> :inet.ntoa() |> to_string()
+      ip = header_value(conn, "x-real-ip") -> ip
+      true -> peer(conn)
     end
   end
+
+  # The only legitimate path to Phoenix is nginx on the same host.
+  defp from_local_proxy?(%{remote_ip: ip}), do: ip in [{127, 0, 0, 1}, {0, 0, 0, 0, 0, 0, 0, 1}]
+
+  defp peer(conn), do: conn.remote_ip |> :inet.ntoa() |> to_string()
 
   defp header_value(conn, header) do
     case get_req_header(conn, header) do
       [value | _] -> trimmed_or_nil(value)
       [] -> nil
-    end
-  end
-
-  # x-forwarded-for is a comma-separated list; the first entry is the client.
-  defp forwarded_for(conn) do
-    case get_req_header(conn, "x-forwarded-for") do
-      [value | _] ->
-        value
-        |> String.split(",")
-        |> List.first()
-        |> trimmed_or_nil()
-
-      [] ->
-        nil
     end
   end
 

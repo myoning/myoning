@@ -126,7 +126,7 @@ defmodule MyoningApiWeb.OrdersTest do
   describe "buyer order flow" do
     test "tapping order records it and lists in Mis pedidos", %{conn: conn, store: store} do
       token = "buyer-#{System.unique_integer([:positive])}"
-      Cart.add(token, store.slug, cart_item("Pan amasado", 1500, 2))
+      Cart.add(token, store.id, cart_item("Pan amasado", 1500, 2))
       conn = Plug.Test.init_test_session(conn, %{"cart_token" => token})
 
       {:ok, view, _} = live(conn, ~p"/#{store.slug}/cart")

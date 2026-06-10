@@ -186,6 +186,11 @@ defmodule MyoningApiWeb.Admin.SettingsLive do
           </div>
           <div :for={entry <- @uploads.photo.entries} class="mt-2 flex items-center gap-3">
             <.live_img_preview entry={entry} class="h-16 w-16 rounded-2xl object-cover" />
+            <div class="flex-1">
+              <div class="h-1.5 w-full overflow-hidden rounded-full bg-cream-soft">
+                <div class="h-full bg-caramel" style={"width: #{entry.progress}%"}></div>
+              </div>
+            </div>
             <button type="button" phx-click="cancel-upload" phx-value-ref={entry.ref} class="text-xs text-ink-muted hover:text-ink">
               {gettext("Quitar")}
             </button>
@@ -235,7 +240,11 @@ defmodule MyoningApiWeb.Admin.SettingsLive do
         <.input field={@form[:policy]} type="textarea" label={gettext("Política de pedidos")} rows="2" placeholder={gettext("Ej: Encargos con 24h de anticipación.")} />
         <.input field={@form[:bio]} type="textarea" label={gettext("Sobre ti")} rows="3" />
 
-        <button type="submit" class="w-full rounded-xl bg-caramel py-3 font-semibold text-white shadow-sm hover:bg-caramel-dark">
+        <button
+          type="submit"
+          disabled={uploading?(@uploads.photo)}
+          class="w-full rounded-xl bg-caramel py-3 font-semibold text-white shadow-sm hover:bg-caramel-dark disabled:cursor-wait disabled:opacity-50"
+        >
           {gettext("Guardar cambios")}
         </button>
       </form>

@@ -49,6 +49,11 @@ config :myoning_api, :allow_dev_login, false
 # sets ALLOW_FREE_UPGRADE.
 config :myoning_api, :allow_free_upgrade, false
 
+# Public Vitrina snapshot cache TTL (ms). The directory is identical for all
+# anonymous visitors; a short cache turns a connection flood into ~2 queries
+# per TTL instead of 2 per mount. dev/test set 0 (always fresh).
+config :myoning_api, :directory_cache_ttl_ms, 30_000
+
 # Rate limiting (fixed-window, ETS-backed — see MyoningApi.RateLimiter).
 # Tune here; windows are in seconds. OTP sends cost money, so those limits
 # are deliberately conservative and layered (per-IP, per-phone, global).

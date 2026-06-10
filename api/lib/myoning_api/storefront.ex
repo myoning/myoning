@@ -24,6 +24,43 @@ defmodule MyoningApi.Storefront do
     |> Repo.all()
   end
 
+  @directory_cache_key {__MODULE__, :directory_snapshot}
+
+  @doc """
+  Directory stores with their cover image attached (the store's own photo,
+  else its first product photo). This is what the public Vitrina renders.
+
+  Briefly cached (`:directory_cache_ttl_ms`, 30s in prod, 0 = off in
+  dev/test): the page is identical for every anonymous visitor and LiveView
+  mounts twice per page load (dead + connected), so without a cache every
+  visit costs two full-catalog scans — free DB load for an unauthenticated
+  connection flood.
+  """
+  def directory_stores do
+    ttl = Application.get_env(:myoning_api, :directory_cache_ttl_ms, 30_000)
+    now = System.monotonic_time(:millisecond)
+
+    case ttl > 0 && :persistent_term.get(@directory_cache_key, nil) do
+      {ts, data} when now - ts < ttl ->
+        data
+
+      _ ->
+        data = compute_directory_stores()
+        if ttl > 0, do: :persistent_term.put(@directory_cache_key, {now, data})
+        data
+    end
+  end
+
+  defp compute_directory_stores do
+    stores = list_stores()
+    covers = cover_image_map(Enum.map(stores, & &1.id))
+
+    Enum.map(stores, fn s ->
+      cover = if is_binary(s.image_url) and s.image_url != "", do: s.image_url, else: covers[s.id]
+      Map.put(s, :cover_image, cover)
+    end)
+  end
+
   @doc """
   First (lowest-position) real product photo per store, as a
   `%{store_id => image_url}` map. Used as a store's cover thumbnail in the

@@ -57,7 +57,15 @@ defmodule MyoningApiWeb.ConnCase do
   """
   def log_in_owner_session(conn, owner \\ nil) do
     owner = owner || MyoningApi.Factory.insert_owner()
-    conn = Plug.Test.init_test_session(conn, %{"owner_id" => owner.id})
+    # Same shape OwnerAuth.log_in_owner writes: id + current session token.
+    owner = MyoningApi.Auth.ensure_session_token(owner)
+
+    conn =
+      Plug.Test.init_test_session(conn, %{
+        "owner_id" => owner.id,
+        "owner_token" => owner.session_token
+      })
+
     {conn, owner}
   end
 end
