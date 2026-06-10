@@ -85,8 +85,21 @@ if config_env() == :prod do
 
   config :myoning_api, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
 
+  # LiveView websocket origin allowlist. The app answers on more than one
+  # public host (myoning.com apex + api.myoning.com for the legacy JSON API),
+  # and check_origin's default (the url host only) silently kills every
+  # LiveView interaction on the other hosts — the page dead-renders fine but
+  # the socket gets 403, so buttons do nothing. CHECK_ORIGINS is a
+  # comma-separated list; default covers the canonical host + www.
+  check_origins =
+    case System.get_env("CHECK_ORIGINS") do
+      nil -> ["https://#{host}", "https://www.#{host}"]
+      raw -> raw |> String.split(",", trim: true) |> Enum.map(&String.trim/1)
+    end
+
   config :myoning_api, MyoningApiWeb.Endpoint,
     url: [host: host, port: 443, scheme: "https"],
+    check_origin: check_origins,
     http: [
       # nginx terminates TLS and proxies to us — bind to loopback only
       # so we are never reachable directly from the public internet.
