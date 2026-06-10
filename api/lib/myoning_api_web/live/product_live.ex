@@ -54,7 +54,7 @@ defmodule MyoningApiWeb.ProductLive do
   end
 
   def handle_event("qty", %{"dir" => dir}, socket) do
-    cap = max(socket.assigns.product.stock, 1)
+    cap = qty_cap(socket.assigns.product)
     qty = if dir == "inc", do: min(socket.assigns.qty + 1, cap), else: max(socket.assigns.qty - 1, 1)
     {:noreply, assign(socket, qty: qty)}
   end
@@ -82,6 +82,11 @@ defmodule MyoningApiWeb.ProductLive do
      |> put_flash(:info, gettext("Agregado: %{name}", name: a.product.name))
      |> push_navigate(to: ~p"/#{a.store.slug}")}
   end
+
+  # stock == 0 means "not managed" (soldout is a manual STATUS, not derived),
+  # so an unset stock must not silently lock buyers to qty 1 — cap generously.
+  defp qty_cap(%{stock: stock}) when is_integer(stock) and stock > 0, do: stock
+  defp qty_cap(_product), do: 99
 
   defp unit(%{product: p, variant: v}), do: p.price + ((v && v.price_delta) || 0)
 

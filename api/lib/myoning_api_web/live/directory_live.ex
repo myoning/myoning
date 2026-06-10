@@ -164,7 +164,9 @@ defmodule MyoningApiWeb.DirectoryLive do
 
   defp open_now?(%{opening_days: days}) do
     today = es_day(Date.day_of_week(Date.utc_today())) |> String.slice(0, 3)
-    Enum.any?(days, &String.starts_with?(String.downcase(&1), today))
+    # Owner data carries accents ("Miércoles", "Sábado"); slugify folds them so
+    # the match doesn't silently fail on Wednesdays/Saturdays.
+    Enum.any?(days, &String.starts_with?(MyoningApi.Slug.slugify(&1), today))
   end
 
   defp es_day(1), do: "lunes"

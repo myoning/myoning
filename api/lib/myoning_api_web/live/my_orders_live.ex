@@ -70,7 +70,10 @@ defmodule MyoningApiWeb.MyOrdersLive do
 
           <ul class="mt-2 space-y-0.5">
             <li :for={it <- o.items} class="text-sm text-ink-soft">
-              {it.qty}× {it.name}<span :if={it.variant_name} class="text-ink-muted"> · {it.variant_name}</span>
+              {it.qty}× {it.name}<span :if={it.variant_name} class="text-ink-muted"> · {it.variant_name}</span><span
+                :if={it.slot_label}
+                class="text-ink-muted"
+              > · 🕐 {it.slot_label}</span>
             </li>
           </ul>
 
