@@ -86,7 +86,7 @@ defmodule MyoningApiWeb.Admin.MetricsLive do
         <.stat label={gettext("Ventas")} value={Integer.to_string(@store.sales_count)} />
         <.stat label={gettext("Calificación")} value={"★ #{rating_str(@store.rating)}"} />
         <.stat label={gettext("Reseñas")} value={Integer.to_string(@store.review_count)} />
-        <.stat label={gettext("Contactos este mes")} value={"#{@store.leads_used}/#{@store.leads_cap}"} />
+        <.stat label={gettext("Contactos este mes")} value={"#{Plans.leads_used_now(@store)}/#{@store.leads_cap}"} />
         <.stat label={gettext("Años en el edificio")} value={Integer.to_string(@store.years_active)} />
       </div>
 

@@ -78,6 +78,51 @@ defmodule MyoningApiWeb.SlugTest do
     end
   end
 
+  describe "parked-slug protection (no squatting a moving window)" do
+    test "create_store rejects a slug parked in another store's window", %{store: store} do
+      old = store.slug
+      {:ok, _} = Owner.change_slug(store, "tortas-#{Factory.uniq()}")
+
+      squatter = Factory.insert_owner()
+
+      assert {:error, %Ecto.Changeset{} = cs} =
+               Owner.create_store(squatter, %{"slug" => old, "name" => "Okupa"})
+
+      assert cs.errors[:slug]
+      # The mover's redirect stays intact.
+      assert {:moving, moved} = Storefront.resolve_slug(old)
+      assert moved.id == store.id
+    end
+
+    test "once the window expires the slug can be claimed by a new store", %{store: store} do
+      old = store.slug
+      {:ok, s} = Owner.change_slug(store, "tortas-#{Factory.uniq()}")
+
+      past = DateTime.utc_now() |> DateTime.add(-1, :second) |> DateTime.truncate(:second)
+      Repo.update!(Ecto.Changeset.change(s, former_slug_until: past))
+
+      newcomer = Factory.insert_owner()
+      assert {:ok, claimed} = Owner.create_store(newcomer, %{"slug" => old, "name" => "Nueva"})
+      assert claimed.slug == old
+    end
+
+    test "slug_available? counts parked, reserved and malformed slugs as unavailable", %{store: store} do
+      old = store.slug
+      {:ok, _} = Owner.change_slug(store, "tortas-#{Factory.uniq()}")
+
+      refute Storefront.slug_available?(old)
+      refute Storefront.slug_available?("category")
+      refute Storefront.slug_available?("ab-")
+      assert Storefront.slug_available?("libre-#{Factory.uniq()}")
+    end
+
+    test "the changeset rejects a trailing hyphen" do
+      cs = MyoningApi.Storefront.Store.changeset(%MyoningApi.Storefront.Store{}, %{name: "X", slug: "ab-"})
+      refute cs.valid?
+      assert cs.errors[:slug]
+    end
+  end
+
   describe "storefront moving page" do
     test "the old link shows the 'se mudó' page linking to the new store", %{conn: conn, store: store} do
       old = store.slug

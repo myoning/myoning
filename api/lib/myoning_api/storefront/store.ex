@@ -22,6 +22,8 @@ defmodule MyoningApi.Storefront.Store do
     field :is_paused, :boolean, default: false
     field :leads_used, :integer, default: 0
     field :leads_cap, :integer, default: 1000
+    # Monthly window ("YYYY-MM") leads_used belongs to; see MyoningApi.Plans.
+    field :leads_period, :string
     field :tier, :string, default: "silver"
     field :opening_days, {:array, :string}, default: []
     field :pickup_hours, :string
@@ -47,8 +49,8 @@ defmodule MyoningApi.Storefront.Store do
 
   @required ~w(slug name)a
   @optional ~w(emoji description city building whatsapp_phone rating review_count
-               sales_count years_active bg_color image_url is_paused leads_used leads_cap tier
-               opening_days pickup_hours policy bio category tags owner_id
+               sales_count years_active bg_color image_url is_paused leads_used leads_cap
+               leads_period tier opening_days pickup_hours policy bio category tags owner_id
                former_slug former_slug_until slug_changed_at)a
 
   # Fields an authenticated owner is allowed to set on their own store. This is
@@ -66,7 +68,10 @@ defmodule MyoningApi.Storefront.Store do
   # shadowed or ambiguous.
   @reserved_slugs ~w(stores store orders order cart category admin login logout session dev-login new products product metrics settings hello health api assets fonts images uploads dev live robots favicon p)
 
-  @slug_format ~r/^[a-z0-9][a-z0-9-]*[a-z0-9]?$/
+  # Starts AND ends alphanumeric (the optional group must close on [a-z0-9],
+  # so a trailing hyphen like "ab-" can't slip through); single chars are cut
+  # off by the 2..64 length check.
+  @slug_format ~r/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/
 
   @doc "True if a slug is well-formed and not reserved (uniqueness checked separately)."
   def valid_slug?(slug) when is_binary(slug),

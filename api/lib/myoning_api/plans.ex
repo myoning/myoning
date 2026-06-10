@@ -31,6 +31,24 @@ defmodule MyoningApi.Plans do
   def leads_cap("diamond"), do: 1_000_000
   def leads_cap(_), do: 1_000
 
+  @doc ~S'The current monthly window for lead counting, e.g. "2026-06".'
+  def current_period, do: Calendar.strftime(Date.utc_today(), "%Y-%m")
+
+  @doc """
+  Contacts used in the CURRENT month. `leads_used` resets lazily: a count
+  stamped with an older `leads_period` reads as 0, and the next order write
+  re-stamps the new period (see `MyoningApi.Orders.count_lead/1`) — so no
+  scheduled job is needed for the monthly reset.
+  """
+  def leads_used_now(%{leads_period: period, leads_used: used}) do
+    if period == current_period(), do: used || 0, else: 0
+  end
+
+  @doc "True when the store's monthly contact cap is spent."
+  def exhausted?(%{leads_cap: cap} = store) do
+    leads_used_now(store) >= (cap || 1_000_000)
+  end
+
   @doc "Whether the storefront shows the “Hecho con myoning” badge."
   def watermark?("silver"), do: true
   def watermark?(_), do: false

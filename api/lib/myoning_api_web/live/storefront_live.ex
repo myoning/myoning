@@ -20,7 +20,7 @@ defmodule MyoningApiWeb.StorefrontLive do
            store_image: store_cover(store, products),
            reviews: Storefront.list_reviews_for_slug(slug),
            tab: "products",
-           exhausted: (store.leads_used || 0) >= (store.leads_cap || 1_000_000),
+           exhausted: Plans.exhausted?(store),
            cart_count: Cart.count(cart),
            cart_subtotal: Cart.subtotal(cart)
          )}

@@ -66,9 +66,10 @@ defmodule MyoningApiWeb.Admin.OnboardingLive do
   end
 
   # Only meaningful once the slug is otherwise valid (the changeset already
-  # flags format/reserved errors); then a DB hit tells us if it's free.
+  # flags format/reserved errors); then a DB hit tells us if it's free —
+  # counting slugs parked in a moving window, not just live ones.
   defp slug_taken?(%Ecto.Changeset{} = cs, slug) do
-    slug != "" and cs.errors[:slug] == nil and Storefront.get_store_by_slug(slug) != nil
+    slug != "" and cs.errors[:slug] == nil and Storefront.slug_taken?(slug)
   end
 
   @impl true

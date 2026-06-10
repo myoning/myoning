@@ -2,7 +2,7 @@ defmodule MyoningApiWeb.ProductLive do
   @moduledoc "Product detail at /:slug/p/:id — options + add to cart, like Flutter."
   use MyoningApiWeb, :live_view
 
-  alias MyoningApi.{Storefront, Cart}
+  alias MyoningApi.{Cart, Plans, Storefront}
 
   @impl true
   def mount(%{"slug" => slug, "id" => id}, session, socket) do
@@ -10,6 +10,10 @@ defmodule MyoningApiWeb.ProductLive do
     product = store && Storefront.get_product_for_slug(slug, id)
 
     if product do
+      # An exhausted store (monthly contact cap spent) blocks ordering here
+      # too — the storefront hides the links, but direct URLs must not bypass.
+      exhausted = Plans.exhausted?(store)
+
       {:ok,
        assign(socket,
          page_title: product.name,
@@ -19,7 +23,8 @@ defmodule MyoningApiWeb.ProductLive do
          variant: default_variant(product.variants),
          slot: default_slot(product.pickup_slots),
          qty: 1,
-         blocked: soldout?(product)
+         exhausted: exhausted,
+         blocked: soldout?(product) or exhausted
        )}
     else
       {:ok,
@@ -50,6 +55,9 @@ defmodule MyoningApiWeb.ProductLive do
     qty = if dir == "inc", do: min(socket.assigns.qty + 1, cap), else: max(socket.assigns.qty - 1, 1)
     {:noreply, assign(socket, qty: qty)}
   end
+
+  def handle_event("add", _params, %{assigns: %{blocked: true}} = socket),
+    do: {:noreply, socket}
 
   def handle_event("add", _params, %{assigns: a} = socket) do
     item = %{
@@ -175,7 +183,11 @@ defmodule MyoningApiWeb.ProductLive do
             <span>{gettext("Agregar al carrito")}{if @qty > 1, do: " · #{@qty}"}</span>
             <span class="font-display font-bold">{clp(@total)}</span>
           </button>
-          <p :if={@blocked} class="text-center text-sm font-medium text-ink-muted">{gettext("Producto agotado")}</p>
+          <p :if={@blocked} class="text-center text-sm font-medium text-ink-muted">
+            {if @exhausted,
+              do: gettext("Esta tienda está completa este mes. Vuelve el primero del mes que viene."),
+              else: gettext("Producto agotado")}
+          </p>
         </div>
       </div>
     </div>

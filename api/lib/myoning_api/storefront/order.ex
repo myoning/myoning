@@ -17,6 +17,9 @@ defmodule MyoningApi.Storefront.Order do
     field :cart_token, :string
     field :status, :string, default: "pending"
     field :subtotal, :integer, default: 0
+    # Fingerprint of the normalized line items; the anti-double-tap window
+    # matches on it so different carts with equal totals are never merged.
+    field :items_hash, :string
     field :note, :string
     field :customer_name, :string
     field :placed_at, :utc_datetime
@@ -54,7 +57,7 @@ defmodule MyoningApi.Storefront.Order do
 
   def changeset(order, attrs) do
     order
-    |> cast(attrs, [:store_id, :cart_token, :status, :subtotal, :note, :customer_name, :placed_at])
+    |> cast(attrs, [:store_id, :cart_token, :status, :subtotal, :items_hash, :note, :customer_name, :placed_at])
     |> validate_required([:store_id, :subtotal, :placed_at])
     |> validate_inclusion(:status, @statuses)
     |> validate_number(:subtotal, greater_than_or_equal_to: 0)

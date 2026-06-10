@@ -141,16 +141,33 @@ defmodule MyoningApi.Storefront do
   end
 
   @doc """
-  Public availability check for an owner picking a slug. Returns true
-  when the slug is well-formed and not already taken.
+  True when `slug` is held by any store — as its live slug OR parked as a
+  `former_slug` still inside its moving window. A renamed store's old link
+  keeps redirecting until the window ends, so nobody may claim it meanwhile
+  (squatting it would hijack the redirect, and a later rename could leave two
+  stores parked on the same former slug). The single source of truth for
+  "is this slug occupied" — creation, renames and availability all use it.
+  `except: store_id` excludes one store (a rename checking against itself).
+  """
+  def slug_taken?(slug, opts \\ []) when is_binary(slug) do
+    now = DateTime.utc_now() |> DateTime.truncate(:second)
+
+    from(s in Store,
+      where: s.slug == ^slug or (s.former_slug == ^slug and s.former_slug_until > ^now)
+    )
+    |> exclude_store(opts[:except])
+    |> Repo.exists?()
+  end
+
+  defp exclude_store(query, nil), do: query
+  defp exclude_store(query, store_id), do: where(query, [s], s.id != ^store_id)
+
+  @doc """
+  Public availability check for an owner picking a slug. True when the slug is
+  well-formed, not reserved, and not occupied (live or parked).
   """
   def slug_available?(slug) when is_binary(slug) do
-    if String.length(slug) in 2..64 and
-         Regex.match?(~r/^[a-z0-9][a-z0-9-]*[a-z0-9]$/, slug) do
-      not Repo.exists?(from s in Store, where: s.slug == ^slug)
-    else
-      false
-    end
+    Store.valid_slug?(slug) and not slug_taken?(slug)
   end
 
   @doc """

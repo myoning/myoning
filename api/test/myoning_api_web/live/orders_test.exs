@@ -70,6 +70,57 @@ defmodule MyoningApiWeb.OrdersTest do
       assert o1.id == o2.id
       assert Orders.count_for_store(store) == 1
     end
+
+    test "a DIFFERENT cart with the same subtotal is a real second order", %{store: store} do
+      token = "same-total-#{System.unique_integer([:positive])}"
+
+      {:ok, o1} = Orders.create_from_cart(store, token, [cart_item("Pan", 3000, 1)])
+      {:ok, o2} = Orders.create_from_cart(store, token, [cart_item("Queque", 1500, 2)])
+
+      assert o1.id != o2.id
+      assert Orders.count_for_store(store) == 2
+    end
+  end
+
+  describe "monthly contact cap (leads)" do
+    alias MyoningApi.Plans
+    alias MyoningApi.Storefront.Store
+
+    test "each recorded order counts one lead and stamps the period", %{store: store} do
+      {:ok, _} = Orders.create_from_cart(store, "lead-1", [cart_item("Pan", 1000, 1)])
+
+      fresh = Repo.get!(Store, store.id)
+      assert fresh.leads_used == 1
+      assert fresh.leads_period == Plans.current_period()
+      assert Plans.leads_used_now(fresh) == 1
+    end
+
+    test "a count from a previous month restarts instead of accumulating", %{store: store} do
+      Repo.update!(Ecto.Changeset.change(store, leads_used: 999, leads_period: "2020-01"))
+
+      # Stale period reads as zero…
+      assert Plans.leads_used_now(Repo.get!(Store, store.id)) == 0
+
+      # …and the next order restarts the counter at 1 under the new period.
+      {:ok, _} = Orders.create_from_cart(store, "lead-2", [cart_item("Pan", 1000, 1)])
+      fresh = Repo.get!(Store, store.id)
+      assert fresh.leads_used == 1
+      assert fresh.leads_period == Plans.current_period()
+    end
+
+    test "an exhausted store rejects new orders (direct-URL backstop)", %{store: store} do
+      Repo.update!(
+        Ecto.Changeset.change(store,
+          leads_used: store.leads_cap,
+          leads_period: Plans.current_period()
+        )
+      )
+
+      assert {:error, :exhausted} =
+               Orders.create_from_cart(store, "lead-3", [cart_item("Pan", 1000, 1)])
+
+      assert Orders.count_for_store(store) == 0
+    end
   end
 
   describe "buyer order flow" do

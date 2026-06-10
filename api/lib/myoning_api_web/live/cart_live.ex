@@ -2,7 +2,7 @@ defmodule MyoningApiWeb.CartLive do
   @moduledoc "Cart at /:slug/cart — review items, then order via WhatsApp."
   use MyoningApiWeb, :live_view
 
-  alias MyoningApi.{Cart, Orders, Storefront}
+  alias MyoningApi.{Cart, Orders, Plans, Storefront}
 
   @impl true
   def mount(%{"slug" => slug}, session, socket) do
@@ -17,6 +17,8 @@ defmodule MyoningApiWeb.CartLive do
            page_title: gettext("Carrito") <> " · " <> store.name,
            store: store,
            cart_token: session["cart_token"],
+           # Cap spent -> no ordering from here either (direct-URL bypass).
+           exhausted: Plans.exhausted?(store),
            note: ""
          )
          |> load_cart()}
@@ -63,6 +65,12 @@ defmodule MyoningApiWeb.CartLive do
          socket
          |> put_flash(:info, gettext("Registramos tu pedido 🎉 Te seguirán por WhatsApp."))
          |> push_navigate(to: ~p"/orders")}
+
+      {:error, :exhausted} ->
+        {:noreply,
+         socket
+         |> assign(exhausted: true)
+         |> put_flash(:error, gettext("Esta tienda está completa este mes. Vuelve el primero del mes que viene."))}
 
       {:error, _} ->
         {:noreply, socket}
@@ -130,8 +138,14 @@ defmodule MyoningApiWeb.CartLive do
 
       <div :if={@items != []} class="fixed inset-x-0 bottom-0 border-t border-mo-border bg-cream/95 p-4 backdrop-blur">
         <div class="mx-auto max-w-2xl">
+          <div
+            :if={@exhausted}
+            class="flex items-center gap-2 rounded-2xl bg-warn-bg px-5 py-3.5 text-sm font-medium text-warn-ink"
+          >
+            ⏳ {gettext("Esta tienda está completa este mes. Vuelve el primero del mes que viene.")}
+          </div>
           <a
-            :if={@wa_href}
+            :if={@wa_href && !@exhausted}
             id="wa-order"
             phx-hook="OrderOnTap"
             href={@wa_href}

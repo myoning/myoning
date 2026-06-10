@@ -5,7 +5,7 @@ defmodule MyoningApi.Owner do
   """
 
   import Ecto.Query, warn: false
-  alias MyoningApi.{Plans, Repo, Slug}
+  alias MyoningApi.{Plans, Repo, Slug, Storefront}
   alias MyoningApi.Storefront.{Store, Product}
   alias MyoningApi.Auth.Owner
 
@@ -29,10 +29,25 @@ defmodule MyoningApi.Owner do
 
     # owner_id is assigned here from the session, never cast from client input
     # (owner_changeset doesn't accept it), so it can't be spoofed.
-    %Store{}
-    |> Store.owner_changeset(attrs)
-    |> Ecto.Changeset.put_change(:owner_id, owner.id)
-    |> Repo.insert()
+    changeset =
+      %Store{}
+      |> Store.owner_changeset(attrs)
+      |> Ecto.Changeset.put_change(:owner_id, owner.id)
+
+    # A parked slug (someone's former_slug, still redirecting during its
+    # 30-day moving window) has no DB unique constraint backing it, so
+    # squatting must be rejected here: taking it would hijack the mover's
+    # redirect. Live-slug collisions still hit the unique index as a backstop.
+    slug = Ecto.Changeset.get_field(changeset, :slug)
+
+    if changeset.valid? and is_binary(slug) and Storefront.slug_taken?(slug) do
+      {:error,
+       changeset
+       |> Map.put(:action, :insert)
+       |> Ecto.Changeset.add_error(:slug, "has already been taken")}
+    else
+      Repo.insert(changeset)
+    end
   end
 
   @doc "Look up a store the owner can edit (404 if not theirs)."
@@ -101,10 +116,14 @@ defmodule MyoningApi.Owner do
     end
   end
 
-  @doc "Update the owner's store settings."
+  @doc """
+  Update the owner's store settings. Renames are NOT accepted here: the public
+  link must go through `change_slug/2` (the 30-day moving machine), so any
+  slug in the payload is dropped rather than silently bypassing it.
+  """
   def update_store(%Store{} = store, attrs) do
     store
-    |> Store.owner_changeset(attrs)
+    |> Store.owner_changeset(Map.drop(attrs, ["slug", :slug]))
     |> Repo.update()
   end
 
@@ -143,7 +162,7 @@ defmodule MyoningApi.Owner do
       new == store.slug -> {:error, :unchanged}
       not Store.valid_slug?(new) -> {:error, :invalid}
       bounce?(store, new, now) -> apply_slug(store, new, store.slug, now)
-      slug_taken?(new, store, now) -> {:error, :taken}
+      Storefront.slug_taken?(new, except: store.id) -> {:error, :taken}
       not stable?(store, now) -> {:error, :cooldown}
       true -> apply_slug(store, new, store.slug, now)
     end
@@ -156,15 +175,6 @@ defmodule MyoningApi.Owner do
 
   defp stable?(%Store{slug_changed_at: at}, now),
     do: DateTime.diff(now, at, :second) >= @slug_quarantine_days * 86_400
-
-  defp slug_taken?(slug, %Store{id: self_id}, now) do
-    from(s in Store,
-      where:
-        s.id != ^self_id and
-          (s.slug == ^slug or (s.former_slug == ^slug and s.former_slug_until > ^now))
-    )
-    |> Repo.exists?()
-  end
 
   defp apply_slug(store, new_current, new_former, now) do
     until = DateTime.add(now, @slug_quarantine_days * 86_400, :second)

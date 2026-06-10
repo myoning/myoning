@@ -6,12 +6,15 @@ defmodule MyoningApi.Orders do
   """
   import Ecto.Query, warn: false
 
-  alias MyoningApi.{Cart, Repo}
+  alias MyoningApi.{Cart, Plans, Repo}
   alias MyoningApi.Storefront.{Order, Store}
 
   @doc """
   Persist an order from the buyer's current cart `items` (the `Cart` item maps).
-  Returns `{:ok, order}` or `{:error, changeset}`. Empty carts are a no-op.
+  Returns `{:ok, order}`, `{:error, changeset}`, `{:error, :empty}`, or
+  `{:error, :exhausted}` when the store's monthly contact cap is spent (the UI
+  gates too; this is the backstop for direct-URL attempts). Each recorded
+  order counts one lead against the store's monthly cap.
   """
   def create_from_cart(store, cart_token, items, opts \\ [])
 
@@ -19,13 +22,19 @@ defmodule MyoningApi.Orders do
 
   def create_from_cart(%Store{} = store, cart_token, items, opts) do
     subtotal = Cart.subtotal(items)
+    items_hash = items_fingerprint(items)
+    # Fresh row for the cap check — the caller's struct may be minutes old.
+    fresh = Repo.get!(Store, store.id)
 
-    case recent_duplicate(store, cart_token, subtotal) do
-      %Order{} = existing ->
+    cond do
+      Plans.exhausted?(fresh) ->
+        {:error, :exhausted}
+
+      existing = recent_duplicate(store, cart_token, subtotal, items_hash) ->
         # Almost certainly a double-tap — reuse the just-placed order.
         {:ok, existing}
 
-      nil ->
+      true ->
         order_items =
           items
           |> Enum.with_index()
@@ -50,21 +59,29 @@ defmodule MyoningApi.Orders do
             cart_token: cart_token,
             status: "pending",
             subtotal: subtotal,
+            items_hash: items_hash,
             note: opts[:note],
             placed_at: DateTime.utc_now() |> DateTime.truncate(:second),
             items: order_items
           })
           |> Repo.insert()
 
-        with {:ok, order} <- result, do: broadcast_order(order)
+        with {:ok, order} <- result do
+          count_lead(store)
+          broadcast_order(order)
+        end
+
         result
     end
   end
 
-  # Anti double-order: the same device ordering the same total at the same store
-  # within a short window is a double-tap, not a real second order.
+  # Anti double-order: the same device re-sending the SAME cart (matched by
+  # items fingerprint, not just total) at the same store within a short window
+  # is a double-tap. A different cart that happens to cost the same is a real
+  # second order and goes through.
   @dedup_window_seconds 30
-  defp recent_duplicate(%Store{id: store_id}, cart_token, subtotal) when is_binary(cart_token) do
+  defp recent_duplicate(%Store{id: store_id}, cart_token, subtotal, items_hash)
+       when is_binary(cart_token) do
     cutoff =
       DateTime.utc_now() |> DateTime.add(-@dedup_window_seconds, :second) |> DateTime.truncate(:second)
 
@@ -72,14 +89,50 @@ defmodule MyoningApi.Orders do
     |> where(
       [o],
       o.store_id == ^store_id and o.cart_token == ^cart_token and o.subtotal == ^subtotal and
-        o.placed_at >= ^cutoff
+        o.items_hash == ^items_hash and o.placed_at >= ^cutoff
     )
     |> order_by(desc: :placed_at)
     |> limit(1)
     |> Repo.one()
   end
 
-  defp recent_duplicate(_store, _cart_token, _subtotal), do: nil
+  defp recent_duplicate(_store, _cart_token, _subtotal, _items_hash), do: nil
+
+  # Stable fingerprint of the normalized line items (order-insensitive).
+  defp items_fingerprint(items) do
+    items
+    |> Enum.map(fn it ->
+      {Map.get(it, :product_id), Map.get(it, :variant_id), Map.get(it, :slot_label), it.qty,
+       Cart.unit_price(it)}
+    end)
+    |> Enum.sort()
+    |> :erlang.term_to_binary()
+    |> then(&:crypto.hash(:sha256, &1))
+    |> Base.encode16(case: :lower)
+  end
+
+  # One recorded order = one lead against the store's monthly cap. Atomic, and
+  # period-aware: a stale `leads_period` means a new month started, so the
+  # counter restarts at 1 instead of incrementing (Plans.leads_used_now reads
+  # stale periods as 0 — that pair is the whole "no monthly job" design).
+  defp count_lead(%Store{id: store_id}) do
+    period = Plans.current_period()
+
+    from(s in Store,
+      where: s.id == ^store_id,
+      update: [
+        set: [
+          leads_used:
+            fragment(
+              "CASE WHEN leads_period = ? THEN COALESCE(leads_used, 0) + 1 ELSE 1 END",
+              ^period
+            ),
+          leads_period: ^period
+        ]
+      ]
+    )
+    |> Repo.update_all([])
+  end
 
   @doc "Orders for a store (owner admin), newest first."
   def list_for_store(%Store{id: id}) do

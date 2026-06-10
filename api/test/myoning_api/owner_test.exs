@@ -211,12 +211,15 @@ defmodule MyoningApi.OwnerTest do
       assert updated.city == "Providencia"
     end
 
-    test "rejects an invalid slug" do
+    test "ignores slug changes — renames must go through change_slug/2" do
       owner = insert_owner("+56988880020")
       {:ok, store} = Owner.create_store(owner, %{"slug" => "valid-shop", "name" => "V"})
 
-      assert {:error, %Ecto.Changeset{}} =
-               Owner.update_store(store, %{"slug" => "BAD SLUG"})
+      assert {:ok, updated} =
+               Owner.update_store(store, %{"slug" => "otro-slug", "name" => "V2"})
+
+      assert updated.slug == "valid-shop"
+      assert updated.name == "V2"
     end
 
     test "ignores owner-supplied trust/plan fields on update" do
