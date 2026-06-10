@@ -427,7 +427,8 @@ class _StorefrontDesktopViewState extends ConsumerState<StorefrontDesktopView> {
     // simple products get a one-tap quick-add. (Detail-on-desktop polish is a
     // follow-up — the demo catalog is all simple products.)
     if (p.hasVariants || p.hasSlots) {
-      context.go('/${store.slug}/p/${p.id}', extra: (store, p));
+      // `push` so back is a real pop of the detail (storefront preserved).
+      context.push('/${store.slug}/p/${p.id}', extra: (store, p));
       return;
     }
     ref.read(cartProvider.notifier).add(p);

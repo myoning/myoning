@@ -13,9 +13,11 @@ import '../screens/directory/directory_map_screen.dart';
 import '../screens/directory/directory_screen.dart';
 import '../screens/onboarding/onboarding_screen.dart';
 import '../screens/onboarding/splash_screen.dart';
+import '../util/nav_trace.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
+  observers: <NavigatorObserver>[NavTraceObserver()],
   errorBuilder: (ctx, state) =>
       Scaffold(body: EmptyStore.notFound(slug: state.uri.toString())),
   routes: [

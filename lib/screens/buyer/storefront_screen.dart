@@ -258,12 +258,11 @@ class _StorefrontScreenState extends ConsumerState<StorefrontScreen> {
   }
 
   void _openDetail(BuildContext context, Store store, Product p) {
-    // Declarative go_router sub-route (URL = /<slug>/p/<id>). Using `go` (not
-    // imperative `push`) keeps every navigation URL-driven, so the browser /
-    // edge-swipe back/forward maps 1:1 to history entries. Imperative `push`
-    // does NOT reflect in the URL on web by default, which desynced history
-    // and double-fired the back/forward gestures.
-    context.go('/${store.slug}/p/${p.id}', extra: (store, p));
+    // `push` (not `go`) so the storefront stays underneath: a browser/edge-swipe
+    // back is then a real *pop* — the storefront is preserved (scroll + state
+    // intact, no rebuild/flash) and slides back correctly. URL still reflects
+    // /<slug>/p/<id> because GoRouter.optionURLReflectsImperativeAPIs is on.
+    context.push('/${store.slug}/p/${p.id}', extra: (store, p));
   }
 }
 

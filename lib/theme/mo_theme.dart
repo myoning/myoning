@@ -1,14 +1,59 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
 import 'colors.dart';
 import 'spacing.dart';
 import 'typography.dart';
 
+/// A horizontal slide page transition with **no interactive back-gesture**.
+///
+/// On the web the browser owns the back/forward swipe. Flutter's default
+/// Cupertino transition adds its *own* edge-swipe drag gesture, which competes
+/// with the browser's — so we use this gesture-free slide instead. Combined
+/// with proper `push`/`pop` navigation (so browser-back is a real pop, not a
+/// stack rebuild), the entering page slides in from the right on push and back
+/// out to the right on pop — correct direction both ways, no flash, no
+/// competing gesture.
+class _SlidePageTransitionsBuilder extends PageTransitionsBuilder {
+  const _SlidePageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    final Animation<Offset> position = animation.drive(
+      Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero)
+          .chain(CurveTween(curve: Curves.fastOutSlowIn)),
+    );
+    return SlideTransition(position: position, child: child);
+  }
+}
+
+const PageTransitionsTheme _webPageTransitions = PageTransitionsTheme(
+  builders: <TargetPlatform, PageTransitionsBuilder>{
+    TargetPlatform.android: _SlidePageTransitionsBuilder(),
+    TargetPlatform.iOS: _SlidePageTransitionsBuilder(),
+    TargetPlatform.macOS: _SlidePageTransitionsBuilder(),
+    TargetPlatform.windows: _SlidePageTransitionsBuilder(),
+    TargetPlatform.linux: _SlidePageTransitionsBuilder(),
+    TargetPlatform.fuchsia: _SlidePageTransitionsBuilder(),
+  },
+);
+
 class MoTheme {
   static ThemeData light() {
     final base = ThemeData.light(useMaterial3: true);
     return base.copyWith(
       scaffoldBackgroundColor: MoColors.cream,
+      // Web: gesture-free slide transitions (see [_SlidePageTransitionsBuilder])
+      // so the browser owns the back/forward swipe and nothing competes. Native
+      // builds keep the platform defaults (with their own back-gesture).
+      pageTransitionsTheme:
+          kIsWeb ? _webPageTransitions : base.pageTransitionsTheme,
       colorScheme: ColorScheme.fromSeed(
         seedColor: MoColors.caramel,
         primary: MoColors.caramel,

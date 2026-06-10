@@ -1520,7 +1520,7 @@ class _MobileWeekCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () => context.go('/${store.id}'),
+      onTap: () => context.push('/${store.id}'),
       child: SizedBox(
         width: 220,
         child: Column(

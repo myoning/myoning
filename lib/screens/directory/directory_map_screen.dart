@@ -366,7 +366,7 @@ class _StoreListPane extends StatelessWidget {
               _MapStoreCard(
                 store: s,
                 selected: s.id == activeId,
-                onTap: () => context.go('/${s.id}'),
+                onTap: () => context.push('/${s.id}'),
               ),
               const SizedBox(height: 10),
             ],
@@ -753,7 +753,7 @@ class _ActivePreviewCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           GestureDetector(
-            onTap: () => context.go('/${store.id}'),
+            onTap: () => context.push('/${store.id}'),
             behavior: HitTestBehavior.opaque,
             child: Container(
               width: double.infinity,

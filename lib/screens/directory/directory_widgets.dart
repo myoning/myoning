@@ -334,7 +334,7 @@ class DirBigStoreCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => context.go('/${store.id}'),
+      onTap: () => context.push('/${store.id}'),
       behavior: HitTestBehavior.opaque,
       child: Container(
         constraints: const BoxConstraints(minHeight: 360),
@@ -457,7 +457,7 @@ class DirBigStoreCard extends StatelessWidget {
                           const SizedBox(width: MoSp.x3),
                           _WhitePillButton(
                             label: 'Entrar →',
-                            onTap: () => context.go('/${store.id}'),
+                            onTap: () => context.push('/${store.id}'),
                           ),
                         ],
                       ),
@@ -510,7 +510,7 @@ class DirSmallStoreCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => context.go('/${store.id}'),
+      onTap: () => context.push('/${store.id}'),
       behavior: HitTestBehavior.opaque,
       child: Container(
         decoration: BoxDecoration(
@@ -636,7 +636,7 @@ class DirListRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final effBadge = badge ?? store.badge;
     return GestureDetector(
-      onTap: () => context.go('/${store.id}'),
+      onTap: () => context.push('/${store.id}'),
       behavior: HitTestBehavior.opaque,
       child: Container(
         padding: EdgeInsets.symmetric(
