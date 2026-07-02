@@ -28,7 +28,10 @@ defmodule MyoningApiWeb.Admin.SettingsLive do
          |> allow_upload(:photo,
            accept: ~w(.jpg .jpeg .png .webp),
            max_entries: 1,
-           max_file_size: 6_000_000
+           max_file_size: 6_000_000,
+           # Same deadlock fix as ProductsLive: Guardar is disabled while an
+           # entry is in flight, so uploads must start on file pick.
+           auto_upload: true
          )}
 
       :error ->

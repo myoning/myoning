@@ -44,7 +44,11 @@ defmodule MyoningApiWeb.Admin.ProductsLive do
          |> allow_upload(:photo,
            accept: ~w(.jpg .jpeg .png .webp),
            max_entries: 1,
-           max_file_size: 6_000_000
+           max_file_size: 6_000_000,
+           # Upload as soon as the file is picked: the Guardar button stays
+           # disabled while an entry is in flight, so without auto_upload the
+           # entry never starts and the form can never be submitted.
+           auto_upload: true
          )}
 
       :error ->
