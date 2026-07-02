@@ -108,6 +108,7 @@ defmodule MyoningApi.Storefront.Store do
 
   defp validate(changeset) do
     changeset
+    |> update_change(:whatsapp_phone, &MyoningApi.Phone.normalize/1)
     |> validate_required(@required)
     |> validate_format(:slug, @slug_format, message: "must be lowercase letters, digits, hyphens")
     |> validate_length(:slug, min: 2, max: 64)

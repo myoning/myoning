@@ -143,9 +143,9 @@ defmodule MyoningApi.Auth do
     do: Base.url_encode64(:crypto.strong_rand_bytes(16), padding: false)
 
   @doc """
-  Normalize a phone string (trim + strip whitespace) so the same number keys
-  consistently across storage and rate-limit buckets. Exposed for the OTP
-  controller's per-phone cap; the OTP flow normalizes internally too.
+  Normalize a phone string (Chile-first — see `MyoningApi.Phone`) so the same
+  number keys consistently across storage and rate-limit buckets. Exposed for
+  the OTP controller's per-phone cap; the OTP flow normalizes internally too.
   """
   def normalize_phone(phone) when is_binary(phone), do: do_normalize_phone(phone)
 
@@ -185,11 +185,7 @@ defmodule MyoningApi.Auth do
     |> Repo.exists?()
   end
 
-  defp do_normalize_phone(phone) do
-    phone
-    |> String.trim()
-    |> String.replace(~r/\s+/, "")
-  end
+  defp do_normalize_phone(phone), do: MyoningApi.Phone.normalize(phone)
 
   defp valid_e164?(phone) do
     Regex.match?(~r/^\+\d{8,15}$/, phone)
