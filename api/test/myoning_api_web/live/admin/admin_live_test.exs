@@ -81,6 +81,13 @@ defmodule MyoningApiWeb.Admin.AdminLiveTest do
       %{conn: conn, owner: owner, store: store}
     end
 
+    test "the admin shell links back to the store list", %{conn: conn, store: store} do
+      {:ok, _view, html} = live(conn, ~p"/admin/#{store.slug}/products")
+
+      assert html =~ ~s(href="/admin")
+      assert html =~ "Mis tiendas"
+    end
+
     test "create, edit, toggle visibility, delete", %{conn: conn, store: store} do
       {:ok, view, html} = live(conn, ~p"/admin/#{store.slug}/products")
       assert html =~ "Sin productos"

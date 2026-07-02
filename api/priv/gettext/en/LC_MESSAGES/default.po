@@ -353,7 +353,7 @@ msgstr "Made to order"
 msgid "Producto agotado"
 msgstr "Out of stock"
 
-#: lib/myoning_api_web/components/admin_components.ex:63
+#: lib/myoning_api_web/components/admin_components.ex:62
 #: lib/myoning_api_web/live/admin/products_live.ex:199
 #: lib/myoning_api_web/live/storefront_live.ex:190
 #, elixir-autogen, elixir-format
@@ -458,7 +458,7 @@ msgstr "Orders arrive at this number."
 msgid "Agrega tu primer producto con su foto y precio."
 msgstr "Add your first product with its photo and price."
 
-#: lib/myoning_api_web/components/admin_components.ex:72
+#: lib/myoning_api_web/components/admin_components.ex:71
 #: lib/myoning_api_web/live/admin/settings_live.ex:25
 #: lib/myoning_api_web/live/admin/settings_live.ex:149
 #, elixir-autogen, elixir-format
@@ -825,12 +825,13 @@ msgstr "What appears under your name"
 msgid "Mi panel"
 msgstr "My dashboard"
 
+#: lib/myoning_api_web/components/admin_components.ex:33
 #: lib/myoning_api_web/live/admin/dashboard_live.ex:36
 #, elixir-autogen, elixir-format
 msgid "Mis tiendas"
 msgstr "My stores"
 
-#: lib/myoning_api_web/components/admin_components.ex:69
+#: lib/myoning_api_web/components/admin_components.ex:68
 #: lib/myoning_api_web/live/admin/metrics_live.ex:20
 #: lib/myoning_api_web/live/admin/metrics_live.ex:53
 #, elixir-autogen, elixir-format
@@ -932,7 +933,7 @@ msgstr "For a brand-new link you must wait 30 days since your last change. (You 
 msgid "Pedido actualizado."
 msgstr "Order updated."
 
-#: lib/myoning_api_web/components/admin_components.ex:60
+#: lib/myoning_api_web/components/admin_components.ex:59
 #: lib/myoning_api_web/live/admin/metrics_live.ex:95
 #: lib/myoning_api_web/live/admin/orders_live.ex:25
 #: lib/myoning_api_web/live/admin/orders_live.ex:58
@@ -1004,7 +1005,7 @@ msgstr "Remove"
 msgid "Quitar foto"
 msgstr "Remove photo"
 
-#: lib/myoning_api_web/components/admin_components.ex:66
+#: lib/myoning_api_web/components/admin_components.ex:65
 #: lib/myoning_api_web/live/admin/metrics_live.ex:99
 #: lib/myoning_api_web/live/admin/reviews_live.ex:23
 #: lib/myoning_api_web/live/admin/reviews_live.ex:56

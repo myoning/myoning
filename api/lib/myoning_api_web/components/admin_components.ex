@@ -16,7 +16,6 @@ defmodule MyoningApiWeb.AdminComponents do
   attr :active, :atom, default: nil
   attr :title, :string, default: nil
   attr :subtitle, :string, default: nil
-  attr :back, :string, default: nil
   slot :actions
   slot :inner_block, required: true
 
@@ -25,14 +24,14 @@ defmodule MyoningApiWeb.AdminComponents do
     <div class="min-h-full bg-cream pb-24">
       <header class="sticky top-0 z-30 border-b border-mo-border bg-cream/95 backdrop-blur">
         <div class="mx-auto flex max-w-2xl items-center gap-3 px-4 py-3">
-          <.link
-            :if={@back}
-            navigate={@back}
-            class="-ml-1 flex h-8 w-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-white hover:text-ink"
-          >
-            ←
-          </.link>
           <div class="min-w-0 flex-1">
+            <.link
+              :if={@store}
+              navigate={~p"/admin"}
+              class="mb-0.5 block w-fit text-xs font-medium text-ink-muted transition hover:text-ink-soft"
+            >
+              ← {gettext("Mis tiendas")}
+            </.link>
             <p :if={@subtitle} class="truncate text-xs text-ink-muted">{@subtitle}</p>
             <h1 class="truncate font-display text-lg font-bold text-ink">{@title}</h1>
           </div>
