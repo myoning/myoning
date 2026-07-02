@@ -57,6 +57,10 @@ Pendientes vivos del proyecto, en orden de impacto. Lo HECHO vive en
 
 ## ⚙️ Ops pendientes
 
+- [ ] **Backup OFFSITE**: el pg_backup diario quedó reparado el 2026-07-02
+  (llevaba meses fallando con nombres de DB de la era pre-pivot), pero los
+  dumps viven en el MISMO disco del VPS — si el disco muere, mueren con él.
+  Falta copiar a otro lado (Hetzner Storage Box / S3 / rclone a Drive).
 - [ ] Sentry (u otro) para que los errores de prod avisen solos — requiere
   crear cuenta y DSN.
 - [ ] Restringir nginx a los rangos de IP de Cloudflare (hoy el origen
