@@ -13,12 +13,15 @@ Pendientes vivos del proyecto, en orden de impacto. Lo HECHO vive en
   3. Aprobado el template: agregar `WHATSAPP_ORDER_TEMPLATE=<nombre>` a
      `.env.prod` (y `.env.staging` para probarla — ahí llega a tu teléfono
      por el override) + `systemctl restart` de los services. Sin deploy.
-- [ ] **Probar como humano el flujo completo en staging** (crear producto con
-  variantes/horarios, pausar/reactivar, dejar una reseña, responderla,
-  pedido con tu nombre) — validación de UX que ningún test reemplaza.
-- [ ] **Decidir el cierre de la ventana de rollback Flutter** (sugerido: tras
-  ~2 semanas de prod LiveView estable). Al cerrarla: borrar el árbol Flutter
-  del repo (tag `flutter-final` queda), `bin/legacy/`, y el backup del apex.
+- [ ] **Probar como humano el flujo completo** — decisión de Samuel
+  (2026-07-02): las pruebas serán DIRECTO EN PROD con el flujo 100 % real
+  (OTP de verdad a su teléfono, su tienda, pedidos que llegan a su WhatsApp),
+  porque aún no hay lanzamiento público. Staging queda como demo/laboratorio.
+  Nota: en prod no hay upgrade gratis ni dev-login (correcto) — si quiere
+  probar Gold/Diamond ahí, Claude le sube el tier por consola a pedido.
+- [ ] **Cierre de la ventana de rollback Flutter** — EN PAUSA por decisión de
+  Samuel (2026-07-02): "aún no borres nada". No borrar árbol Flutter,
+  `bin/legacy/`, backups del apex ni nada, hasta orden explícita.
 - [ ] (Opcional) Revisar en Cloudflare el **robots.txt gestionado** que
   bloquea bots de IA — decisión de negocio si quieres que ChatGPT/Perplexity
   puedan citar tiendas.
