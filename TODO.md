@@ -5,14 +5,39 @@ Pendientes vivos del proyecto, en orden de impacto. Lo HECHO vive en
 
 ## 🔑 Acciones tuyas (Samuel) — cortas y desbloquean cosas
 
-- [ ] **Crear el template de notificación en Meta** (~10 min, despierta la
-  notificación de pedidos al dueño — el código ya está listo y dormido):
-  1. Meta Business Manager → WhatsApp → Templates → crear tipo **UTILITY**.
-  2. Cuerpo sugerido: `Nuevo pedido en {{1}}: {{2}} por {{3}}. Revísalo en
-     myoning.com/admin` (3 variables: tienda · "3 ítems" · "$12.500").
-  3. Aprobado el template: agregar `WHATSAPP_ORDER_TEMPLATE=<nombre>` a
-     `.env.prod` (y `.env.staging` para probarla — ahí llega a tu teléfono
-     por el override) + `systemctl restart` de los services. Sin deploy.
+- [ ] **Crear el mensaje de "pedido nuevo" en el panel de WhatsApp** (~10 min).
+  ¿Para qué? Para que cuando un cliente haga un pedido, al dueño de la tienda
+  le llegue un WhatsApp avisándole. El código ya está listo; solo falta que
+  WhatsApp apruebe el texto del mensaje (ellos exigen aprobar cualquier
+  mensaje que una empresa manda "en frío").
+
+  **TU PARTE (en el navegador, sin nada técnico):**
+  1. Entra a **https://business.facebook.com** con tu Facebook (es el panel
+     de empresas de Meta — el mismo sitio donde en mayo verificamos MYONING
+     SPA y creamos el mensaje del código de login).
+  2. Busca en el menú **WhatsApp Manager** (a veces aparece como
+     "Administrador de WhatsApp") y elige la cuenta **MyOning**.
+  3. Entra a **Plantillas de mensajes** ("Message templates") → botón
+     **Crear plantilla**.
+  4. Te pedirá 3 cosas:
+     - **Categoría**: elige **Utilidad** (Utility) — NO Marketing.
+     - **Nombre**: escribe `pedido_nuevo` (minúsculas, sin espacios).
+     - **Idioma**: Español.
+  5. En el **cuerpo del mensaje** escribe esto (las llaves dobles se agregan
+     con el botón "Agregar variable", no las tipees a mano):
+     `Nuevo pedido en {{1}}: {{2}} por {{3}}. Revísalo en myoning.com/admin`
+  6. Meta te pedirá **ejemplos** de las variables; pon: `Las tortas de Vero`,
+     `3 ítems`, `$12.500`.
+  7. **Enviar para revisión**. La aprobación suele tardar de minutos a horas.
+  8. Cuando diga "Aprobada" → **avísame y listo, el resto es mío**.
+
+  **MI PARTE (Claude, cuando avises):** configurar el servidor para usar la
+  plantilla y hacer una prueba contigo (te haces un pedido y te llega el
+  WhatsApp). Sin deploy, 5 minutos.
+
+  **Plan B si el panel de Meta te marea**: lo hacemos juntos en una sesión —
+  me vas contando qué ves en pantalla y te guío clic por clic (o conectas la
+  extensión de Chrome y navego yo contigo mirando).
 - [ ] **Probar como humano el flujo completo** — decisión de Samuel
   (2026-07-02): las pruebas serán DIRECTO EN PROD con el flujo 100 % real
   (OTP de verdad a su teléfono, su tienda, pedidos que llegan a su WhatsApp),
@@ -22,11 +47,14 @@ Pendientes vivos del proyecto, en orden de impacto. Lo HECHO vive en
 - [ ] **Cierre de la ventana de rollback Flutter** — EN PAUSA por decisión de
   Samuel (2026-07-02): "aún no borres nada". No borrar árbol Flutter,
   `bin/legacy/`, backups del apex ni nada, hasta orden explícita.
-- [ ] (Opcional) Revisar en Cloudflare el **robots.txt gestionado** que
-  bloquea bots de IA — decisión de negocio si quieres que ChatGPT/Perplexity
-  puedan citar tiendas.
-- [ ] (Cuando onboardee el primer dueño real) **endurecer el workflow**:
-  deploys a prod con aprobación previa (nota en CLAUDE.md).
+- [ ] (Opcional, decisión de negocio) **¿Quieres que las IAs (ChatGPT,
+  Perplexity) puedan encontrar y citar las tiendas de myoning?** Hoy están
+  bloqueadas por una opción de Cloudflare (el servicio que protege el sitio).
+  Si tu respuesta es "sí, que nos encuentren", solo dímelo — lo cambiamos
+  juntos, no hay que tocar nada solo.
+- [ ] (Automático — lo aplica Claude cuando llegue el primer dueño real
+  ajeno) Endurecer el flujo: desde ese día ningún cambio entra a producción
+  sin tu visto bueno explícito.
 
 ## 🛠 Producto — siguiente tanda (por prioridad)
 
