@@ -453,11 +453,6 @@ msgstr "10,000 contacts per month"
 msgid "A este número llegan los pedidos."
 msgstr "Orders arrive at this number."
 
-#: lib/myoning_api_web/controllers/owner_session_controller.ex:53
-#, elixir-autogen, elixir-format
-msgid "Acabamos de enviarte un código. Espera unos segundos."
-msgstr "We just sent you a code. Wait a few seconds."
-
 #: lib/myoning_api_web/live/admin/products_live.ex:215
 #, elixir-autogen, elixir-format
 msgid "Agrega tu primer producto con su foto y precio."
@@ -571,6 +566,7 @@ msgid "Cuéntale al cliente qué es"
 msgstr "Tell the customer what it is"
 
 #: lib/myoning_api_web/controllers/owner_session_controller.ex:44
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:54
 #: lib/myoning_api_web/controllers/owner_session_controller.ex:73
 #, elixir-autogen, elixir-format
 msgid "Código"
@@ -1480,3 +1476,8 @@ msgstr "How was your experience?"
 #, elixir-autogen, elixir-format
 msgid "¿Quieres mejorar tu plan? Escríbenos →"
 msgstr "Want to upgrade your plan? Message us →"
+
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:53
+#, elixir-autogen, elixir-format
+msgid "Ya te enviamos un código hace un momento — escríbelo aquí."
+msgstr "We already sent you a code a moment ago — type it here."

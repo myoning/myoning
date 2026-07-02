@@ -50,8 +50,8 @@ defmodule MyoningApiWeb.OwnerSessionController do
 
       {:error, :rate_limited} ->
         conn
-        |> put_flash(:error, gettext("Acabamos de enviarte un código. Espera unos segundos."))
-        |> render_login(phone: phone)
+        |> put_flash(:info, gettext("Ya te enviamos un código hace un momento — escríbelo aquí."))
+        |> render(:verify, phone: phone, page_title: gettext("Código") <> " · myoning")
 
       {:error, _other} ->
         conn

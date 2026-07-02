@@ -453,11 +453,6 @@ msgstr ""
 msgid "A este número llegan los pedidos."
 msgstr ""
 
-#: lib/myoning_api_web/controllers/owner_session_controller.ex:53
-#, elixir-autogen, elixir-format
-msgid "Acabamos de enviarte un código. Espera unos segundos."
-msgstr ""
-
 #: lib/myoning_api_web/live/admin/products_live.ex:215
 #, elixir-autogen, elixir-format
 msgid "Agrega tu primer producto con su foto y precio."
@@ -571,6 +566,7 @@ msgid "Cuéntale al cliente qué es"
 msgstr ""
 
 #: lib/myoning_api_web/controllers/owner_session_controller.ex:44
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:54
 #: lib/myoning_api_web/controllers/owner_session_controller.ex:73
 #, elixir-autogen, elixir-format
 msgid "Código"
@@ -1479,4 +1475,9 @@ msgstr ""
 #: lib/myoning_api_web/live/admin/metrics_live.ex:89
 #, elixir-autogen, elixir-format
 msgid "¿Quieres mejorar tu plan? Escríbenos →"
+msgstr ""
+
+#: lib/myoning_api_web/controllers/owner_session_controller.ex:53
+#, elixir-autogen, elixir-format
+msgid "Ya te enviamos un código hace un momento — escríbelo aquí."
 msgstr ""
