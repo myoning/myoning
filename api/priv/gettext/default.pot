@@ -26,11 +26,6 @@ msgid_plural "%{count} ventas"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/myoning_api_web/live/directory_live.ex:400
-#, elixir-autogen, elixir-format
-msgid "Abierta"
-msgstr ""
-
 #: lib/myoning_api_web/live/directory_live.ex:82
 #, elixir-autogen, elixir-format
 msgid "Abiertas ahora"
@@ -46,7 +41,7 @@ msgstr ""
 msgid "Buscar tienda, producto, barrio…"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:222
+#: lib/myoning_api_web/live/admin/settings_live.ex:225
 #: lib/myoning_api_web/live/directory_live.ex:192
 #, elixir-autogen, elixir-format
 msgid "Categoría"
@@ -251,7 +246,7 @@ msgstr ""
 msgid "Días:"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:304
+#: lib/myoning_api_web/live/admin/products_live.ex:308
 #: lib/myoning_api_web/live/cart_live.ex:132
 #, elixir-autogen, elixir-format
 msgid "Eliminar"
@@ -354,7 +349,7 @@ msgid "Producto agotado"
 msgstr ""
 
 #: lib/myoning_api_web/components/admin_components.ex:62
-#: lib/myoning_api_web/live/admin/products_live.ex:199
+#: lib/myoning_api_web/live/admin/products_live.ex:203
 #: lib/myoning_api_web/live/storefront_live.ex:190
 #, elixir-autogen, elixir-format
 msgid "Productos"
@@ -448,19 +443,19 @@ msgstr ""
 msgid "10.000 contactos al mes"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:229
+#: lib/myoning_api_web/live/admin/settings_live.ex:232
 #, elixir-autogen, elixir-format
 msgid "A este número llegan los pedidos."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:215
+#: lib/myoning_api_web/live/admin/products_live.ex:219
 #, elixir-autogen, elixir-format
 msgid "Agrega tu primer producto con su foto y precio."
 msgstr ""
 
 #: lib/myoning_api_web/components/admin_components.ex:71
 #: lib/myoning_api_web/live/admin/settings_live.ex:25
-#: lib/myoning_api_web/live/admin/settings_live.ex:149
+#: lib/myoning_api_web/live/admin/settings_live.ex:152
 #, elixir-autogen, elixir-format
 msgid "Ajustes"
 msgstr ""
@@ -490,7 +485,7 @@ msgstr ""
 msgid "Calificación"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:154
+#: lib/myoning_api_web/live/admin/settings_live.ex:157
 #, elixir-autogen, elixir-format
 msgid "Cambiar"
 msgstr ""
@@ -505,8 +500,8 @@ msgstr ""
 msgid "Cambio inusual: ¿marcar el pedido como %{status}?"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:469
-#: lib/myoning_api_web/live/admin/settings_live.ex:154
+#: lib/myoning_api_web/live/admin/products_live.ex:473
+#: lib/myoning_api_web/live/admin/settings_live.ex:157
 #: lib/myoning_api_web/live/storefront_live.ex:388
 #, elixir-autogen, elixir-format
 msgid "Cancelar"
@@ -518,7 +513,7 @@ msgid "Cerraste sesión."
 msgstr ""
 
 #: lib/myoning_api_web/live/admin/onboarding_live.ex:132
-#: lib/myoning_api_web/live/admin/settings_live.ex:225
+#: lib/myoning_api_web/live/admin/settings_live.ex:228
 #, elixir-autogen, elixir-format
 msgid "Comuna"
 msgstr ""
@@ -560,7 +555,7 @@ msgstr ""
 msgid "Cuando un cliente pida por WhatsApp desde tu tienda, el pedido aparecerá aquí."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:358
+#: lib/myoning_api_web/live/admin/products_live.ex:362
 #, elixir-autogen, elixir-format
 msgid "Cuéntale al cliente qué es"
 msgstr ""
@@ -582,19 +577,19 @@ msgstr ""
 msgid "Código incorrecto o expirado. Pídelo de nuevo si hace falta."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:358
+#: lib/myoning_api_web/live/admin/products_live.ex:362
 #, elixir-autogen, elixir-format
 msgid "Descripción"
 msgstr ""
 
 #: lib/myoning_api_web/live/admin/onboarding_live.ex:147
-#: lib/myoning_api_web/live/admin/settings_live.ex:221
+#: lib/myoning_api_web/live/admin/settings_live.ex:224
 #, elixir-autogen, elixir-format
 msgid "Descripción corta"
 msgstr ""
 
 #: lib/myoning_api_web/live/admin/products_live.ex:20
-#: lib/myoning_api_web/live/admin/products_live.ex:442
+#: lib/myoning_api_web/live/admin/products_live.ex:446
 #, elixir-autogen, elixir-format
 msgid "Disponible"
 msgstr ""
@@ -604,33 +599,33 @@ msgstr ""
 msgid "Disponible ✓"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:232
+#: lib/myoning_api_web/live/admin/settings_live.ex:235
 #, elixir-autogen, elixir-format
 msgid "Días de atención"
 msgstr ""
 
 #: lib/myoning_api_web/live/admin/onboarding_live.ex:133
-#: lib/myoning_api_web/live/admin/settings_live.ex:226
+#: lib/myoning_api_web/live/admin/settings_live.ex:229
 #, elixir-autogen, elixir-format
 msgid "Edificio / sector"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:295
+#: lib/myoning_api_web/live/admin/products_live.ex:299
 #, elixir-autogen, elixir-format
 msgid "Editar"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:334
+#: lib/myoning_api_web/live/admin/products_live.ex:338
 #, elixir-autogen, elixir-format
 msgid "Editar producto"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:350
+#: lib/myoning_api_web/live/admin/products_live.ex:354
 #, elixir-autogen, elixir-format
 msgid "Ej: Empanada de pino"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:257
+#: lib/myoning_api_web/live/admin/settings_live.ex:260
 #, elixir-autogen, elixir-format
 msgid "Ej: Encargos con 24h de anticipación."
 msgstr ""
@@ -640,19 +635,19 @@ msgstr ""
 msgid "Ej: Las tortas de Vero"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:222
+#: lib/myoning_api_web/live/admin/settings_live.ex:225
 #, elixir-autogen, elixir-format
 msgid "Ej: Panadería, Velas, Sushi"
 msgstr ""
 
 #: lib/myoning_api_web/live/admin/onboarding_live.ex:132
-#: lib/myoning_api_web/live/admin/settings_live.ex:225
+#: lib/myoning_api_web/live/admin/settings_live.ex:228
 #, elixir-autogen, elixir-format
 msgid "Ej: Providencia"
 msgstr ""
 
 #: lib/myoning_api_web/live/admin/onboarding_live.ex:133
-#: lib/myoning_api_web/live/admin/settings_live.ex:226
+#: lib/myoning_api_web/live/admin/settings_live.ex:229
 #, elixir-autogen, elixir-format
 msgid "Ej: Torre A"
 msgstr ""
@@ -699,9 +694,9 @@ msgstr ""
 
 #: lib/myoning_api_web/live/admin/metrics_live.ex:28
 #: lib/myoning_api_web/live/admin/orders_live.ex:32
-#: lib/myoning_api_web/live/admin/products_live.ex:53
+#: lib/myoning_api_web/live/admin/products_live.ex:57
 #: lib/myoning_api_web/live/admin/reviews_live.ex:30
-#: lib/myoning_api_web/live/admin/settings_live.ex:35
+#: lib/myoning_api_web/live/admin/settings_live.ex:38
 #, elixir-autogen, elixir-format
 msgid "Esa tienda no es tuya."
 msgstr ""
@@ -711,60 +706,60 @@ msgstr ""
 msgid "Ese link ya está en uso, prueba otro."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:113
+#: lib/myoning_api_web/live/admin/settings_live.ex:116
 #, elixir-autogen, elixir-format
 msgid "Ese link ya está en uso. Prueba otro."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:108
+#: lib/myoning_api_web/live/admin/settings_live.ex:111
 #, elixir-autogen, elixir-format
 msgid "Ese ya es tu link."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:357
+#: lib/myoning_api_web/live/admin/products_live.ex:361
 #, elixir-autogen, elixir-format
 msgid "Estado"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:254
+#: lib/myoning_api_web/live/admin/settings_live.ex:257
 #, elixir-autogen, elixir-format
 msgid "Etiquetas"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:487
+#: lib/myoning_api_web/live/admin/products_live.ex:491
 #, elixir-autogen, elixir-format
 msgid "Formato no permitido (usa JPG, PNG o WebP)."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:361
+#: lib/myoning_api_web/live/admin/products_live.ex:365
 #, elixir-autogen, elixir-format
 msgid "Foto"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:364
+#: lib/myoning_api_web/live/admin/products_live.ex:368
 #, elixir-autogen, elixir-format
 msgid "Foto actual"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:193
-#: lib/myoning_api_web/live/admin/settings_live.ex:195
+#: lib/myoning_api_web/live/admin/settings_live.ex:196
+#: lib/myoning_api_web/live/admin/settings_live.ex:198
 #, elixir-autogen, elixir-format
 msgid "Foto de la tienda"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:58
+#: lib/myoning_api_web/live/admin/settings_live.ex:61
 #, elixir-autogen, elixir-format
 msgid "Guardamos los cambios."
 msgstr ""
 
 #: lib/myoning_api_web/live/admin/dashboard_live.ex:80
-#: lib/myoning_api_web/live/admin/products_live.ex:476
-#: lib/myoning_api_web/live/admin/settings_live.ex:174
+#: lib/myoning_api_web/live/admin/products_live.ex:480
+#: lib/myoning_api_web/live/admin/settings_live.ex:177
 #, elixir-autogen, elixir-format
 msgid "Guardar"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:265
+#: lib/myoning_api_web/live/admin/settings_live.ex:268
 #, elixir-autogen, elixir-format
 msgid "Guardar cambios"
 msgstr ""
@@ -779,7 +774,7 @@ msgstr ""
 msgid "Hasta 50 productos"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:249
+#: lib/myoning_api_web/live/admin/settings_live.ex:252
 #, elixir-autogen, elixir-format
 msgid "Horario de retiro"
 msgstr ""
@@ -794,22 +789,22 @@ msgstr ""
 msgid "Inicia sesión para entrar a tu panel."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:375
+#: lib/myoning_api_web/live/admin/products_live.ex:379
 #, elixir-autogen, elixir-format
 msgid "JPG, PNG o WebP · máx 6 MB"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:485
+#: lib/myoning_api_web/live/admin/products_live.ex:489
 #, elixir-autogen, elixir-format
 msgid "La imagen pesa más de 6 MB."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:111
+#: lib/myoning_api_web/live/admin/settings_live.ex:114
 #, elixir-autogen, elixir-format
 msgid "Link inválido: usa minúsculas, números y guiones (algunos nombres están reservados)."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:221
+#: lib/myoning_api_web/live/admin/settings_live.ex:224
 #, elixir-autogen, elixir-format
 msgid "Lo que aparece bajo el nombre."
 msgstr ""
@@ -848,12 +843,12 @@ msgstr ""
 msgid "No pudimos enviar el código. Intenta de nuevo en un momento."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:216
+#: lib/myoning_api_web/live/admin/settings_live.ex:219
 #, elixir-autogen, elixir-format
 msgid "No pudimos subir esa imagen (usa JPG, PNG o WebP, máx 6 MB)."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:488
+#: lib/myoning_api_web/live/admin/products_live.ex:492
 #, elixir-autogen, elixir-format
 msgid "No pudimos subir esa imagen."
 msgstr ""
@@ -863,7 +858,7 @@ msgstr ""
 msgid "No se pudo actualizar el pedido."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:111
+#: lib/myoning_api_web/live/admin/products_live.ex:115
 #, elixir-autogen, elixir-format
 msgid "No se pudo actualizar."
 msgstr ""
@@ -873,25 +868,25 @@ msgstr ""
 msgid "No se pudo cambiar el plan."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:118
+#: lib/myoning_api_web/live/admin/products_live.ex:122
 #, elixir-autogen, elixir-format
 msgid "No se pudo eliminar."
 msgstr ""
 
 #: lib/myoning_api_web/live/admin/dashboard_live.ex:28
-#: lib/myoning_api_web/live/admin/products_live.ex:168
-#: lib/myoning_api_web/live/admin/settings_live.ex:83
+#: lib/myoning_api_web/live/admin/products_live.ex:172
+#: lib/myoning_api_web/live/admin/settings_live.ex:86
 #, elixir-autogen, elixir-format
 msgid "No se pudo guardar."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:350
-#: lib/myoning_api_web/live/admin/products_live.ex:407
+#: lib/myoning_api_web/live/admin/products_live.ex:354
+#: lib/myoning_api_web/live/admin/products_live.ex:411
 #, elixir-autogen, elixir-format
 msgid "Nombre"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:220
+#: lib/myoning_api_web/live/admin/settings_live.ex:223
 #, elixir-autogen, elixir-format
 msgid "Nombre de la tienda"
 msgstr ""
@@ -906,24 +901,24 @@ msgstr ""
 msgid "Nueva tienda"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:208
+#: lib/myoning_api_web/live/admin/products_live.ex:212
 #, elixir-autogen, elixir-format
 msgid "Nuevo"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:222
-#: lib/myoning_api_web/live/admin/products_live.ex:334
+#: lib/myoning_api_web/live/admin/products_live.ex:226
+#: lib/myoning_api_web/live/admin/products_live.ex:338
 #, elixir-autogen, elixir-format
 msgid "Nuevo producto"
 msgstr ""
 
 #: lib/myoning_api_web/live/admin/products_live.ex:24
-#: lib/myoning_api_web/live/admin/products_live.ex:268
+#: lib/myoning_api_web/live/admin/products_live.ex:272
 #, elixir-autogen, elixir-format
 msgid "Oculto"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:116
+#: lib/myoning_api_web/live/admin/settings_live.ex:119
 #, elixir-autogen, elixir-format
 msgid "Para un link nuevo debes esperar 30 días desde tu último cambio. (Sí puedes volver a tu link anterior.)"
 msgstr ""
@@ -951,27 +946,27 @@ msgstr ""
 msgid "Plan cambiado a %{tier} (SOLO STG)."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:257
+#: lib/myoning_api_web/live/admin/settings_live.ex:260
 #, elixir-autogen, elixir-format
 msgid "Política de pedidos"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:353
+#: lib/myoning_api_web/live/admin/products_live.ex:357
 #, elixir-autogen, elixir-format
 msgid "Precio (CLP)"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:162
+#: lib/myoning_api_web/live/admin/products_live.ex:166
 #, elixir-autogen, elixir-format
 msgid "Producto actualizado."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:137
+#: lib/myoning_api_web/live/admin/products_live.ex:141
 #, elixir-autogen, elixir-format
 msgid "Producto creado."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:117
+#: lib/myoning_api_web/live/admin/products_live.ex:121
 #, elixir-autogen, elixir-format
 msgid "Producto eliminado."
 msgstr ""
@@ -986,21 +981,21 @@ msgstr ""
 msgid "Productos visibles"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:178
+#: lib/myoning_api_web/live/admin/settings_live.ex:181
 #, elixir-autogen, elixir-format
 msgid "Puedes volver a un link anterior cuando quieras; para uno totalmente nuevo, 30 días entre cambios."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:386
-#: lib/myoning_api_web/live/admin/products_live.ex:414
-#: lib/myoning_api_web/live/admin/products_live.ex:445
-#: lib/myoning_api_web/live/admin/settings_live.ex:212
+#: lib/myoning_api_web/live/admin/products_live.ex:390
+#: lib/myoning_api_web/live/admin/products_live.ex:418
+#: lib/myoning_api_web/live/admin/products_live.ex:449
+#: lib/myoning_api_web/live/admin/settings_live.ex:215
 #, elixir-autogen, elixir-format
 msgid "Quitar"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:366
-#: lib/myoning_api_web/live/admin/settings_live.ex:197
+#: lib/myoning_api_web/live/admin/products_live.ex:370
+#: lib/myoning_api_web/live/admin/settings_live.ex:200
 #, elixir-autogen, elixir-format
 msgid "Quitar foto"
 msgstr ""
@@ -1014,7 +1009,7 @@ msgid "Reseñas"
 msgstr ""
 
 #: lib/myoning_api_web/live/admin/onboarding_live.ex:51
-#: lib/myoning_api_web/live/admin/settings_live.ex:61
+#: lib/myoning_api_web/live/admin/settings_live.ex:64
 #, elixir-autogen, elixir-format
 msgid "Revisa los campos marcados."
 msgstr ""
@@ -1029,17 +1024,17 @@ msgstr ""
 msgid "Salir"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:202
+#: lib/myoning_api_web/live/admin/settings_live.ex:205
 #, elixir-autogen, elixir-format
 msgid "Se muestra como tu logo. JPG, PNG o WebP · máx 6 MB"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:255
+#: lib/myoning_api_web/live/admin/settings_live.ex:258
 #, elixir-autogen, elixir-format
 msgid "Separadas por coma. Ej: singluten, vegana"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:214
+#: lib/myoning_api_web/live/admin/products_live.ex:218
 #, elixir-autogen, elixir-format
 msgid "Sin productos todavía"
 msgstr ""
@@ -1050,7 +1045,7 @@ msgstr ""
 msgid "Sin sello"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:258
+#: lib/myoning_api_web/live/admin/settings_live.ex:261
 #, elixir-autogen, elixir-format
 msgid "Sobre ti"
 msgstr ""
@@ -1060,12 +1055,12 @@ msgstr ""
 msgid "Solo minúsculas, números y guiones."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:486
+#: lib/myoning_api_web/live/admin/products_live.ex:490
 #, elixir-autogen, elixir-format
 msgid "Solo una foto a la vez."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:354
+#: lib/myoning_api_web/live/admin/products_live.ex:358
 #, elixir-autogen, elixir-format
 msgid "Stock"
 msgstr ""
@@ -1081,17 +1076,17 @@ msgid "Todo lo de Gold + extras"
 msgstr ""
 
 #: lib/myoning_api_web/live/admin/onboarding_live.ex:105
-#: lib/myoning_api_web/live/admin/settings_live.ex:152
+#: lib/myoning_api_web/live/admin/settings_live.ex:155
 #, elixir-autogen, elixir-format
 msgid "Tu link"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:100
+#: lib/myoning_api_web/live/admin/settings_live.ex:103
 #, elixir-autogen, elixir-format
 msgid "Tu link ahora es myoning.com/%{slug}"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:183
+#: lib/myoning_api_web/live/admin/settings_live.ex:186
 #, elixir-autogen, elixir-format
 msgid "Tu link anterior"
 msgstr ""
@@ -1106,7 +1101,7 @@ msgstr ""
 msgid "Tu plan"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:147
+#: lib/myoning_api_web/live/admin/products_live.ex:151
 #, elixir-autogen, elixir-format
 msgid "Tu plan %{tier} permite hasta %{limit} productos. Mejóralo en Métricas para agregar más."
 msgstr ""
@@ -1136,23 +1131,23 @@ msgstr ""
 msgid "Ver todos los pedidos"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:268
+#: lib/myoning_api_web/live/admin/products_live.ex:272
 #, elixir-autogen, elixir-format
 msgid "Visible"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:465
+#: lib/myoning_api_web/live/admin/products_live.ex:469
 #, elixir-autogen, elixir-format
 msgid "Visible en la tienda"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:186
+#: lib/myoning_api_web/live/admin/settings_live.ex:189
 #, elixir-autogen, elixir-format
 msgid "Volver a"
 msgstr ""
 
 #: lib/myoning_api_web/live/admin/onboarding_live.ex:139
-#: lib/myoning_api_web/live/admin/settings_live.ex:229
+#: lib/myoning_api_web/live/admin/settings_live.ex:232
 #, elixir-autogen, elixir-format
 msgid "WhatsApp para pedidos"
 msgstr ""
@@ -1163,12 +1158,12 @@ msgid "cambiar de plan sin cobrar"
 msgstr ""
 
 #: lib/myoning_api_web/live/admin/onboarding_live.ex:115
-#: lib/myoning_api_web/live/admin/settings_live.ex:168
+#: lib/myoning_api_web/live/admin/settings_live.ex:171
 #, elixir-autogen, elixir-format
 msgid "mi-tienda"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:184
+#: lib/myoning_api_web/live/admin/settings_live.ex:187
 #, elixir-autogen, elixir-format
 msgid "redirige aquí por"
 msgstr ""
@@ -1193,7 +1188,7 @@ msgstr ""
 msgid "¿Cómo se llama tu tienda?"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:301
+#: lib/myoning_api_web/live/admin/products_live.ex:305
 #, elixir-autogen, elixir-format
 msgid "¿Eliminar \"%{name}\"? No se puede deshacer."
 msgstr ""
@@ -1233,37 +1228,37 @@ msgstr ""
 msgid "Ya quedó registrado; intenta de nuevo en un momento."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:454
+#: lib/myoning_api_web/live/admin/products_live.ex:458
 #, elixir-autogen, elixir-format
 msgid "+ Agregar horario"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:423
+#: lib/myoning_api_web/live/admin/products_live.ex:427
 #, elixir-autogen, elixir-format
 msgid "+ Agregar variante"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:431
+#: lib/myoning_api_web/live/admin/products_live.ex:435
 #, elixir-autogen, elixir-format
 msgid "Cuándo puede pasar el cliente a retirar este producto."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:438
+#: lib/myoning_api_web/live/admin/products_live.ex:442
 #, elixir-autogen, elixir-format
 msgid "Día"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:407
+#: lib/myoning_api_web/live/admin/products_live.ex:411
 #, elixir-autogen, elixir-format
 msgid "Ej: 12 porciones"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:438
+#: lib/myoning_api_web/live/admin/products_live.ex:442
 #, elixir-autogen, elixir-format
 msgid "Ej: Sáb 14 jun"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:411
+#: lib/myoning_api_web/live/admin/products_live.ex:415
 #, elixir-autogen, elixir-format
 msgid "En stock"
 msgstr ""
@@ -1276,72 +1271,72 @@ msgstr ""
 msgid "Esta tienda está en pausa: puedes mirar el catálogo, pero no recibe pedidos por ahora."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:430
+#: lib/myoning_api_web/live/admin/products_live.ex:434
 #, elixir-autogen, elixir-format
 msgid "Horarios de retiro"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:439
+#: lib/myoning_api_web/live/admin/products_live.ex:443
 #, elixir-autogen, elixir-format
 msgid "Horas"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:271
+#: lib/myoning_api_web/live/admin/settings_live.ex:274
 #, elixir-autogen, elixir-format
 msgid "Pausa"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:285
+#: lib/myoning_api_web/live/admin/settings_live.ex:288
 #, elixir-autogen, elixir-format
 msgid "Pausar tienda"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:293
+#: lib/myoning_api_web/live/admin/settings_live.ex:296
 #, elixir-autogen, elixir-format
 msgid "Reactivar tienda"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:408
+#: lib/myoning_api_web/live/admin/products_live.ex:412
 #, elixir-autogen, elixir-format
 msgid "Recargo (CLP)"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:400
+#: lib/myoning_api_web/live/admin/products_live.ex:404
 #, elixir-autogen, elixir-format
 msgid "Tamaños o presentaciones, cada una con su recargo."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:77
+#: lib/myoning_api_web/live/admin/settings_live.ex:80
 #, elixir-autogen, elixir-format
 msgid "Tienda en pausa: ya no aparece en la vitrina ni recibe pedidos."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:78
+#: lib/myoning_api_web/live/admin/settings_live.ex:81
 #, elixir-autogen, elixir-format
 msgid "Tienda reactivada. ¡De vuelta a la vitrina!"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:273
+#: lib/myoning_api_web/live/admin/settings_live.ex:276
 #, elixir-autogen, elixir-format
 msgid "Tu tienda está activa: aparece en la vitrina y recibe pedidos."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:276
+#: lib/myoning_api_web/live/admin/settings_live.ex:279
 #, elixir-autogen, elixir-format
 msgid "Tu tienda está en pausa: no aparece en la vitrina y no recibe pedidos. Tu link sigue mostrando el catálogo."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:399
+#: lib/myoning_api_web/live/admin/products_live.ex:403
 #, elixir-autogen, elixir-format
 msgid "Variantes"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:462
+#: lib/myoning_api_web/live/admin/products_live.ex:466
 #, elixir-autogen, elixir-format
 msgid "Variantes y horarios de retiro están disponibles en los planes Gold y Diamond."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/settings_live.ex:282
+#: lib/myoning_api_web/live/admin/settings_live.ex:285
 #, elixir-autogen, elixir-format
 msgid "¿Pausar tu tienda? Dejará de aparecer en la vitrina y no recibirá pedidos hasta que la reactives."
 msgstr ""
@@ -1356,7 +1351,7 @@ msgstr ""
 msgid "Aún no hay reseñas"
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:287
+#: lib/myoning_api_web/live/admin/products_live.ex:291
 #, elixir-autogen, elixir-format
 msgid "Bajar"
 msgstr ""
@@ -1401,7 +1396,7 @@ msgstr ""
 msgid "No se pudo guardar la respuesta."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:128
+#: lib/myoning_api_web/live/admin/products_live.ex:132
 #, elixir-autogen, elixir-format
 msgid "Producto no encontrado."
 msgstr ""
@@ -1426,7 +1421,7 @@ msgstr ""
 msgid "Respuesta guardada."
 msgstr ""
 
-#: lib/myoning_api_web/live/admin/products_live.ex:278
+#: lib/myoning_api_web/live/admin/products_live.ex:282
 #, elixir-autogen, elixir-format
 msgid "Subir"
 msgstr ""

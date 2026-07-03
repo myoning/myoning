@@ -374,8 +374,6 @@ defmodule MyoningApiWeb.DirectoryLive do
   attr :store, :map, required: true
 
   defp store_card(assigns) do
-    assigns = assign(assigns, :open, open_now?(assigns.store))
-
     ~H"""
     <.link
       navigate={~p"/#{@store.slug}"}
@@ -395,10 +393,7 @@ defmodule MyoningApiWeb.DirectoryLive do
         {@store.emoji}
       </div>
       <div class="p-4">
-        <div class="flex items-start justify-between gap-2">
-          <h3 class="font-display text-lg font-semibold leading-tight text-ink">{tier_mark(@store.tier)} {@store.name}</h3>
-          <span :if={@open} class="shrink-0 rounded-full bg-success-bg px-2 py-0.5 text-xs font-semibold text-success-ink">{gettext("Abierta")}</span>
-        </div>
+        <h3 class="font-display text-lg font-semibold leading-tight text-ink">{tier_mark(@store.tier)} {@store.name}</h3>
         <p class="mt-1 text-xs text-ink-muted"><span :if={@store.category}>{@store.category} · </span>{@store.city}</p>
         <p class="mt-1 text-xs text-ink-soft">★ {rating_str(@store.rating)} · {count_sales(@store.sales_count)}</p>
       </div>
@@ -409,8 +404,6 @@ defmodule MyoningApiWeb.DirectoryLive do
   attr :store, :map, required: true
 
   defp store_row(assigns) do
-    assigns = assign(assigns, :open, open_now?(assigns.store))
-
     ~H"""
     <.link
       navigate={~p"/#{@store.slug}"}
@@ -435,7 +428,6 @@ defmodule MyoningApiWeb.DirectoryLive do
           <span :if={@store.category}>{@store.category} · </span>{@store.city} · <span class="font-semibold text-ink-soft">★ {rating_str(@store.rating)}</span>
         </span>
       </span>
-      <span class={["h-2.5 w-2.5 shrink-0 rounded-full", @open && "bg-wa", !@open && "bg-mo-border"]}></span>
     </.link>
     """
   end
