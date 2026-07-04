@@ -16,7 +16,7 @@ defmodule MyoningApiWeb.DirectoryLive do
 
   # Pill ids are English (state values); labels are localized at render time
   # via pill_label/1 (a module attribute would freeze the locale at compile).
-  @pills ~w(open_now glutenfree vegan)
+  @pills ~w(glutenfree vegan)
   @barrio_colors ~w(#F5E1C8 #F5D9D0 #D9E8D3 #D3E0E8 #E8D3E0 #EDE6D0)
 
   @impl true
@@ -79,7 +79,6 @@ defmodule MyoningApiWeb.DirectoryLive do
 
   # ---- localized labels & counts --------------------------------------
 
-  defp pill_label("open_now"), do: gettext("Abiertas ahora")
   defp pill_label("glutenfree"), do: gettext("Sin gluten")
   defp pill_label("vegan"), do: gettext("Vegana")
 
@@ -100,7 +99,6 @@ defmodule MyoningApiWeb.DirectoryLive do
   end
 
   defp pill_match(nil, _), do: true
-  defp pill_match("open_now", s), do: open_now?(s)
   defp pill_match("glutenfree", s), do: "sin gluten" in (s.tags || [])
   defp pill_match("vegan", s), do: "vegano" in (s.tags || [])
   defp pill_match(_, _), do: true
@@ -160,22 +158,6 @@ defmodule MyoningApiWeb.DirectoryLive do
   defp category_emoji("Velas"), do: "🕯️"
   defp category_emoji(_), do: "🍲"
 
-  defp open_now?(%{opening_days: days}) when days in [nil, []], do: true
-
-  defp open_now?(%{opening_days: days}) do
-    today = es_day(Date.day_of_week(Date.utc_today())) |> String.slice(0, 3)
-    # Owner data carries accents ("Miércoles", "Sábado"); slugify folds them so
-    # the match doesn't silently fail on Wednesdays/Saturdays.
-    Enum.any?(days, &String.starts_with?(MyoningApi.Slug.slugify(&1), today))
-  end
-
-  defp es_day(1), do: "lunes"
-  defp es_day(2), do: "martes"
-  defp es_day(3), do: "miercoles"
-  defp es_day(4), do: "jueves"
-  defp es_day(5), do: "viernes"
-  defp es_day(6), do: "sabado"
-  defp es_day(7), do: "domingo"
 
   @impl true
   def render(%{live_action: :category} = assigns) do

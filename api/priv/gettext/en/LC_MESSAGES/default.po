@@ -11,14 +11,14 @@ msgstr ""
 "Language: en\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/myoning_api_web/live/directory_live.ex:86
+#: lib/myoning_api_web/live/directory_live.ex:85
 #, elixir-autogen, elixir-format
 msgid "%{count} tienda"
 msgid_plural "%{count} tiendas"
 msgstr[0] "%{count} store"
 msgstr[1] "%{count} stores"
 
-#: lib/myoning_api_web/live/directory_live.ex:87
+#: lib/myoning_api_web/live/directory_live.ex:86
 #: lib/myoning_api_web/live/storefront_live.ex:522
 #, elixir-autogen, elixir-format
 msgid "%{count} venta"
@@ -26,49 +26,44 @@ msgid_plural "%{count} ventas"
 msgstr[0] "%{count} sale"
 msgstr[1] "%{count} sales"
 
-#: lib/myoning_api_web/live/directory_live.ex:82
-#, elixir-autogen, elixir-format
-msgid "Abiertas ahora"
-msgstr "Open now"
-
-#: lib/myoning_api_web/live/directory_live.ex:357
+#: lib/myoning_api_web/live/directory_live.ex:339
 #, elixir-autogen, elixir-format
 msgid "Arma tu tienda y comparte tu link →"
 msgstr "Build your store and share your link →"
 
-#: lib/myoning_api_web/live/directory_live.ex:245
+#: lib/myoning_api_web/live/directory_live.ex:227
 #, elixir-autogen, elixir-format
 msgid "Buscar tienda, producto, barrio…"
 msgstr "Search stores, products, neighborhoods…"
 
 #: lib/myoning_api_web/live/admin/settings_live.ex:225
-#: lib/myoning_api_web/live/directory_live.ex:192
+#: lib/myoning_api_web/live/directory_live.ex:174
 #, elixir-autogen, elixir-format
 msgid "Categoría"
 msgstr "Category"
 
-#: lib/myoning_api_web/live/directory_live.ex:346
+#: lib/myoning_api_web/live/directory_live.ex:328
 #, elixir-autogen, elixir-format
 msgid "Cerca tuyo"
 msgstr "Near you"
 
-#: lib/myoning_api_web/live/directory_live.ex:290
+#: lib/myoning_api_web/live/directory_live.ex:272
 #, elixir-autogen, elixir-format
 msgid "Esta semana"
 msgstr "This week"
 
-#: lib/myoning_api_web/live/directory_live.ex:272
+#: lib/myoning_api_web/live/directory_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "Limpiar"
 msgstr "Clear"
 
-#: lib/myoning_api_web/live/directory_live.ex:290
+#: lib/myoning_api_web/live/directory_live.ex:272
 #, elixir-autogen, elixir-format
 msgid "Lo más pedido en tu zona"
 msgstr "Most ordered in your area"
 
 #: lib/myoning_api_web/live/cart_live.ex:108
-#: lib/myoning_api_web/live/directory_live.ex:228
+#: lib/myoning_api_web/live/directory_live.ex:210
 #: lib/myoning_api_web/live/my_orders_live.ex:21
 #: lib/myoning_api_web/live/my_orders_live.ex:43
 #: lib/myoning_api_web/live/storefront_live.ex:158
@@ -76,53 +71,53 @@ msgstr "Most ordered in your area"
 msgid "Mis pedidos"
 msgstr "My orders"
 
-#: lib/myoning_api_web/live/directory_live.ex:275
+#: lib/myoning_api_web/live/directory_live.ex:257
 #, elixir-autogen, elixir-format
 msgid "No encontramos tiendas con eso."
 msgstr "No stores match that."
 
-#: lib/myoning_api_web/live/directory_live.ex:300
+#: lib/myoning_api_web/live/directory_live.ex:282
 #, elixir-autogen, elixir-format
 msgid "Por barrio"
 msgstr "By neighborhood"
 
-#: lib/myoning_api_web/live/directory_live.ex:324
+#: lib/myoning_api_web/live/directory_live.ex:306
 #, elixir-autogen, elixir-format
 msgid "Por categoría"
 msgstr "By category"
 
-#: lib/myoning_api_web/live/directory_live.ex:83
+#: lib/myoning_api_web/live/directory_live.ex:82
 #, elixir-autogen, elixir-format
 msgid "Sin gluten"
 msgstr "Gluten-free"
 
-#: lib/myoning_api_web/live/directory_live.ex:346
+#: lib/myoning_api_web/live/directory_live.ex:328
 #, elixir-autogen, elixir-format
 msgid "Todas las tiendas"
 msgstr "All stores"
 
-#: lib/myoning_api_web/live/directory_live.ex:203
+#: lib/myoning_api_web/live/directory_live.ex:185
 #, elixir-autogen, elixir-format
 msgid "Todavía no hay tiendas en esta categoría."
 msgstr "No stores in this category yet."
 
-#: lib/myoning_api_web/live/directory_live.ex:285
+#: lib/myoning_api_web/live/directory_live.ex:267
 #, elixir-autogen, elixir-format
 msgid "Todavía no hay tiendas publicadas."
 msgstr "No stores published yet."
 
-#: lib/myoning_api_web/live/directory_live.ex:300
+#: lib/myoning_api_web/live/directory_live.ex:282
 #, elixir-autogen, elixir-format
 msgid "Tu barrio primero"
 msgstr "Your neighborhood first"
 
-#: lib/myoning_api_web/live/directory_live.ex:84
+#: lib/myoning_api_web/live/directory_live.ex:83
 #, elixir-autogen, elixir-format
 msgid "Vegana"
 msgstr "Vegan"
 
 #: lib/myoning_api_web/live/directory_live.ex:27
-#: lib/myoning_api_web/live/directory_live.ex:218
+#: lib/myoning_api_web/live/directory_live.ex:200
 #: lib/myoning_api_web/live/my_orders_live.ex:40
 #: lib/myoning_api_web/live/storefront_live.ex:152
 #, elixir-autogen, elixir-format
@@ -131,23 +126,23 @@ msgstr "Showcase"
 
 #: lib/myoning_api_web/controllers/error_html/404.html.heex:14
 #: lib/myoning_api_web/controllers/error_html/500.html.heex:14
-#: lib/myoning_api_web/live/directory_live.ex:188
+#: lib/myoning_api_web/live/directory_live.ex:170
 #: lib/myoning_api_web/live/storefront_live.ex:139
 #, elixir-autogen, elixir-format
 msgid "Volver a la vitrina"
 msgstr "Back to the showcase"
 
-#: lib/myoning_api_web/live/directory_live.ex:220
+#: lib/myoning_api_web/live/directory_live.ex:202
 #, elixir-autogen, elixir-format
 msgid "¿Qué está horneando tu barrio?"
 msgstr "What's your neighborhood baking?"
 
-#: lib/myoning_api_web/live/directory_live.ex:324
+#: lib/myoning_api_web/live/directory_live.ex:306
 #, elixir-autogen, elixir-format
 msgid "¿Qué te late?"
 msgstr "What sounds good?"
 
-#: lib/myoning_api_web/live/directory_live.ex:356
+#: lib/myoning_api_web/live/directory_live.ex:338
 #, elixir-autogen, elixir-format
 msgid "¿Vendes algo rico?"
 msgstr "Sell something tasty?"

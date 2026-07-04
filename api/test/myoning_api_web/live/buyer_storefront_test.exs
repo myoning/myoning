@@ -12,27 +12,6 @@ defmodule MyoningApiWeb.BuyerStorefrontTest do
   defp buyer_conn(conn, token), do: Plug.Test.init_test_session(conn, %{"cart_token" => token})
   defp token, do: "buyer-#{System.unique_integer([:positive])}"
 
-  # Today's day name as an owner might store it. open_now? slugify-folds the
-  # stored day before matching its 3-letter prefix (see DirectoryLive), so
-  # accented spellings work too — the accented path ("Miércoles"/"Sábado")
-  # has its own regression test below.
-  @es_days_unaccented %{
-    1 => "Lunes",
-    2 => "Martes",
-    3 => "Miercoles",
-    4 => "Jueves",
-    5 => "Viernes",
-    6 => "Sabado",
-    7 => "Domingo"
-  }
-
-  defp today_es, do: @es_days_unaccented[Date.day_of_week(Date.utc_today())]
-
-  # A day name that is NOT today (so the store reads as closed now).
-  defp other_day do
-    Enum.find(Map.values(@es_days_unaccented), &(&1 != today_es()))
-  end
-
   describe "Vitrina search (in-page filter)" do
     setup do
       tortas = Factory.insert_store(%{name: "Tortas de la Vero", slug: "se-a-#{Factory.uniq()}", city: "Providencia"})
@@ -79,32 +58,13 @@ defmodule MyoningApiWeb.BuyerStorefrontTest do
     end
   end
 
-  describe "Vitrina pills (open_now / glutenfree / vegan)" do
-    test "open_now keeps stores open today and drops the rest", %{conn: conn} do
-      open = Factory.insert_store(%{name: "Abre Hoy", slug: "on-a-#{Factory.uniq()}", opening_days: [today_es()]})
-      closed = Factory.insert_store(%{name: "Cerrada Hoy", slug: "on-b-#{Factory.uniq()}", opening_days: [other_day()]})
-
-      {:ok, view, _} = live(conn, ~p"/")
-      html = view |> element("button", "Abiertas ahora") |> render_click()
-
-      assert html =~ open.name
-      refute html =~ closed.name
-    end
-
-    # Regression for the accent bug: open_now? used to compare raw downcased
-    # day names against unaccented prefixes, so a store stored as "Miércoles"
-    # or "Sábado" read as CLOSED on exactly those days. Fixed by slugify-folding
-    # the owner's day names. Exercises the accent path only on Wed/Sat.
-    test "open_now matches an accented day name (miércoles/sábado)", %{conn: conn} do
-      accented = %{3 => "Miércoles", 6 => "Sábado"}
-      dow = Date.day_of_week(Date.utc_today())
-
-      if day = accented[dow] do
-        open = Factory.insert_store(%{name: "Acentuada Hoy", slug: "acc-#{Factory.uniq()}", opening_days: [day]})
-        {:ok, view, _} = live(conn, ~p"/")
-        html = view |> element("button", "Abiertas ahora") |> render_click()
-        assert html =~ open.name, "a store open today (#{day}) should pass the open_now pill"
-      end
+  describe "Vitrina pills (glutenfree / vegan)" do
+    # Stores are always reachable — the open_now pill was dropped on purpose
+    # (2026-07-03): the WhatsApp message can be sent any time and the owner
+    # replies when they can.
+    test "the open_now pill is gone", %{conn: conn} do
+      {:ok, _view, html} = live(conn, ~p"/")
+      refute html =~ "Abiertas ahora"
     end
 
     test "glutenfree and vegan match on the store's tags", %{conn: conn} do
